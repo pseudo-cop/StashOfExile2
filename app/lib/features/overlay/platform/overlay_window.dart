@@ -1,14 +1,28 @@
+import 'dart:ui';
+
 /// Controls the overlay window. A platform service, so the overlay cubit can
 /// be tested without a real window.
 abstract interface class OverlayWindow {
   /// Makes the window an overlay: frameless, transparent, always on top,
   /// click-through, never activated, and hidden from the taskbar.
+  ///
+  /// While click-through, mouse movement is still reported to Flutter, so
+  /// the UI can tell when the cursor is over its panel.
   void initialize();
+
+  /// Turns click-through off ([clickable] true), so the panel's buttons can
+  /// be clicked, or back on. The window never takes keyboard focus either
+  /// way.
+  void setClickable({required bool clickable});
 
   /// Shows the window next to the mouse cursor without activating it, so
   /// the game keeps keyboard focus.
   void showNearCursor();
 
-  /// Hides the window.
+  /// Hides the window and makes it click-through again.
   void hide();
+
+  /// The mouse cursor's position in the window, in logical pixels (the
+  /// same coordinates as the Flutter UI). Null when it cannot be read.
+  Offset? cursorInWindow();
 }

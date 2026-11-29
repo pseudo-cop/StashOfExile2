@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
@@ -42,15 +43,55 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     }
 
     _window.showNearCursor();
-    _hideTimer = Timer(autoHide, hide);
+    _isPointerOverPanel = false;
+    _startHideTimer();
   }
 
-  /// Hides the overlay.
+  bool _isPointerOverPanel = false;
+
+  /// Call when the mouse enters ([isOver] true) or leaves the panel.
+  /// [panelRect] is the panel's area in the window, in logical pixels.
+  ///
+  /// While the mouse is over the panel, the window accepts clicks (for the
+  /// close button) and the auto-hide is paused; it restarts in full when the
+  /// mouse leaves.
+  ///
+  /// A leave is ignored while the real cursor is still inside [panelRect].
+  /// Windows reports a false leave right after the window turns clickable:
+  /// Flutter asked to be told when the mouse leaves while the window was
+  /// still click-through, and Windows does not count a click-through window
+  /// as being under the cursor. Without this check the window would flip
+  /// back to click-through and clicks would go to the game.
+  void setPointerOverPanel({required bool isOver, Rect? panelRect}) {
+    if (state is OverlayHidden || isOver == _isPointerOverPanel) return;
+    if (!isOver && panelRect != null) {
+      final cursor = _window.cursorInWindow();
+      if (cursor != null && panelRect.contains(cursor)) {
+        _log.fine('Ignored a mouse leave: the cursor is still on the panel');
+        return;
+      }
+    }
+    _isPointerOverPanel = isOver;
+    _window.setClickable(clickable: isOver);
+    if (isOver) {
+      _hideTimer?.cancel();
+    } else {
+      _startHideTimer();
+    }
+  }
+
+  /// Hides the overlay, for example from its close button.
   void hide() {
     _hideTimer?.cancel();
     _hideTimer = null;
+    _isPointerOverPanel = false;
     _window.hide();
     emit(const OverlayHidden());
+  }
+
+  void _startHideTimer() {
+    _hideTimer?.cancel();
+    _hideTimer = Timer(autoHide, hide);
   }
 
   @override
