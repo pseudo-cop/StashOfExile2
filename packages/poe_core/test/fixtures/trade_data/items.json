@@ -1,0 +1,39 @@
+{
+  "result": [
+    {
+      "id": "accessory",
+      "label": "Accessories",
+      "entries": [
+        {
+          "type": "Crimson Amulet"
+        },
+        {
+          "type": "Gold Amulet"
+        },
+        {
+          "type": "Gold Ring",
+          "text": "Andvarius Gold Ring",
+          "name": "Andvarius",
+          "flags": {
+            "unique": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "armour",
+      "label": "Armour",
+      "entries": [
+        {
+          "type": "Furtive Wraps",
+          "text": "Hand of Wisdom and Action Furtive Wraps (Legacy)",
+          "name": "Hand of Wisdom and Action",
+          "disc": "legacy",
+          "flags": {
+            "unique": true
+          }
+        }
+      ]
+    }
+  ]
+}

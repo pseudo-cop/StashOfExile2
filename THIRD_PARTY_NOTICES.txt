@@ -9,6 +9,11 @@ repository, and the licence text.
 ------------------------------------------------------------------------------
 No third-party code or data files are included yet.
 
+Test data: test_data/items/ holds item texts copied from the game, and
+packages/poe_core/test/fixtures/trade_data/ holds short excerpts of responses from the Path of Exile trade
+site's public data endpoints (/api/trade2/data/*), used only as test inputs. This content belongs to
+Grinding Gear Games.
+
 When a data file or code from another project is added (for example data from RePoE, Exiled Exchange 2,
 Path of Building PoE2 or poe.ninja), add an entry here in the same change.
 

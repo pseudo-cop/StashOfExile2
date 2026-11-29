@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/core/platform/app_paths.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
 import 'package:stashofexile2/features/item_capture/platform/recording_item_text_source.dart';
 import 'package:stashofexile2/features/item_capture/platform/win32_item_text_source.dart';
@@ -33,12 +34,36 @@ void configureDependencies() {
     ..registerLazySingleton<OverlayWindow>(NativeOverlayWindow.new)
     ..registerLazySingleton(PriceCheckHotkey.new)
     ..registerLazySingleton(AppTray.new)
+    // Data.
+    ..registerLazySingleton(_openCacheDatabase, dispose: (db) => db.close())
+    ..registerLazySingleton(createTradeDio)
+    ..registerLazySingleton<StatDataRepository>(
+      () => StatDataRepositoryImpl(
+        remote: StatDataRemoteDataSource(getIt()),
+        local: StatDataLocalDataSource(getIt()),
+      ),
+    )
     // Use cases.
     ..registerFactory(() => CaptureItemText(getIt()))
+    ..registerFactory(() => LoadStatData(getIt()))
     // Cubits.
     ..registerLazySingleton(
       () => OverlayCubit(captureItemText: getIt(), window: getIt()),
     );
+}
+
+/// Opens `cache.db` in the app data folder, or an in-memory database when
+/// there is no such folder (the cache is then rebuilt on every start).
+CacheDatabase _openCacheDatabase() {
+  final dir = appDataDirectory();
+  if (dir == null) {
+    _log.warning('LOCALAPPDATA is not set; the trade data cache is in memory');
+    return CacheDatabase.inMemory();
+  }
+  dir.createSync(recursive: true);
+  final file = File('${dir.path}${Platform.pathSeparator}cache.db');
+  _log.info('Cache database: ${file.path}');
+  return CacheDatabase.open(file);
 }
 
 ItemTextSource _itemTextSource() {
