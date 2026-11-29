@@ -1,17 +1,87 @@
-# stashofexile2
+# StashOfExile2 (Dart rebuild)
 
-A new Flutter project.
+A Windows desktop companion and overlay for **Path of Exile 2**, rebuilt in Dart and Flutter.
 
-## Getting Started
+> **Status: early development.** Nothing here is usable yet. For the working app, use the current [StashOfExile2](https://github.com/StashOfExile/StashOfExile2) release.
 
-This project is a starting point for a Flutter application.
+## What this is
 
-A few resources to get you started if this is your first Flutter project:
+[StashOfExile2](https://github.com/StashOfExile/StashOfExile2) is an existing Python app for Path of Exile 2: price checks, bulk pricing, exchange rates, helpers over the game, league planning and a searchable copy of the game's data. This repository rebuilds it from the ground up in Dart, with a cleaner architecture, a tested core library and a Flutter UI.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The rebuild starts with a few features and adds the rest of the original app over time.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### First features
+
+1. **Price check overlay.** Hover an item in game, press a hotkey, and see trade prices in an overlay that never takes focus from the game.
+2. **Exchange rates.** Currency rates and a converter.
+3. **Cheaper price paths.** Use poe.ninja data where it is enough, instead of a trade search.
+4. **Crafting helpers.**
+
+### Later, from the original app
+
+- Bulk pricing, favorites and market insights
+- Mod Lab: rating mods by base
+- Stash wealth and stash search (regex) strings
+- League tools: League Plan, Map Profit, Farming Strategies, Calendar, Patch Notes
+- Codex: Game Search, Map Library
+- Overlay helpers: session timer, notes, Ritual, Expedition, Breach, Campaign helper, trade whispers and more
+
+The [roadmap](CLAUDE.md#roadmap) has the order of work.
+
+## Game policy
+
+The rebuild keeps the original app's strict reading of GGG's third-party tool policy:
+
+- Item data comes only from the clipboard, after the game's own item copy, triggered by one key press.
+- One key press is one action. Nothing chains game actions or plays the game for you.
+- The app never reads game memory, injects into the game process, or changes the game client.
+- Trade site requests respect its rate limits and send a descriptive User-Agent.
+
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Path of Exile 2 is a trademark of Grinding Gear Games.
+
+## Requirements
+
+- Windows 10 or 11
+- Path of Exile 2 in **windowed fullscreen** (borderless). Exclusive fullscreen hides overlays.
+- For development: Flutter 3.47.9 or newer (Dart 3.13.7 or newer), and Visual Studio with the "Desktop development with C++" workload
+
+## Repository layout
+
+This is a [Dart workspace](https://dart.dev/tools/pub/workspaces):
+
+| Path | Contents |
+|---|---|
+| `packages/poe_core/` | Pure Dart core: item parser, trade query builder, trade client, rate limiter, models. No Flutter. |
+| `app/` | Flutter Windows app: overlay window, hotkeys, clipboard, UI. |
+| `test_data/items/` | Real in-game item texts, used as parser test fixtures. |
+
+## Development
+
+From the repository root:
+
+```sh
+flutter pub get                 # resolve the whole workspace
+dart analyze app packages/poe_core
+```
+
+Run the app:
+
+```sh
+cd app
+flutter run -d windows
+```
+
+Tests:
+
+```sh
+cd packages/poe_core && dart test
+cd app && flutter test
+```
+
+Generated code (`*.g.dart`, `*.freezed.dart`) is not committed. After checkout, or after changing a model, run this in the package that holds the models:
+
+```sh
+dart run build_runner build --delete-conflicting-outputs
+```
+
+Project rules, architecture and the roadmap are in [CLAUDE.md](CLAUDE.md).
