@@ -1,0 +1,106 @@
+{
+  "itemClass": "Boots",
+  "rarity": "rare",
+  "name": "Vengeance Spur",
+  "typeLine": "Ornate Greaves",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 70,
+    "strength": 89
+  },
+  "properties": [
+    "Armour: 333 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Stout",
+      "tier": 5,
+      "tags": [
+        "Life"
+      ],
+      "lines": [
+        {
+          "text": "+64 to maximum Life",
+          "values": [
+            "64 (60-69)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Rhino's",
+      "tier": 3,
+      "lines": [
+        {
+          "text": "30% increased Armour",
+          "values": [
+            "30 (27-32)"
+          ]
+        },
+        {
+          "text": "+54 to Stun Threshold",
+          "values": [
+            "54 (41-63)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Furring",
+      "tier": 1,
+      "tags": [
+        "Armour",
+        "Elemental"
+      ],
+      "lines": [
+        {
+          "text": "+40% of Armour also applies to Elemental Damage",
+          "values": [
+            "40 (38-43)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Granite Skin",
+      "tier": 6,
+      "lines": [
+        {
+          "text": "+113 to Stun Threshold",
+          "values": [
+            "113 (98-124)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Tzteosh",
+      "tier": 1,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+42% to Fire Resistance",
+          "values": [
+            "42 (41-45)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Veiled",
+      "lines": [
+        "Desecrated Prefix"
+      ]
+    }
+  ]
+}

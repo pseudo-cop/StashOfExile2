@@ -1,0 +1,111 @@
+{
+  "itemClass": "Belts",
+  "rarity": "rare",
+  "name": "Golem Snare",
+  "typeLine": "Plate Belt",
+  "itemLevel": 80,
+  "requirements": {
+    "level": 48
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Armour"
+      ],
+      "lines": [
+        {
+          "text": "+167 to Armour",
+          "values": [
+            "167 (140-180)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "implicit",
+      "tags": [
+        "Charm"
+      ],
+      "lines": [
+        {
+          "text": "Has 3 Charm Slots",
+          "values": [
+            "3 (1-3)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Rotund",
+      "tier": 4,
+      "tags": [
+        "Life"
+      ],
+      "lines": [
+        {
+          "text": "+88 to maximum Life",
+          "values": [
+            "88 (85-99)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Thorny",
+      "tier": 7,
+      "tags": [
+        "Damage",
+        "Physical"
+      ],
+      "lines": [
+        {
+          "text": "1 to 3 Physical Thorns damage",
+          "values": [
+            "1 (1-2)",
+            "3 (3-4)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Maelstrom",
+      "tier": 3,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+33% to Lightning Resistance",
+          "values": [
+            "33 (31-35)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Volcano",
+      "tier": 3,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "isCrafted": true,
+      "lines": [
+        {
+          "text": "+34% to Fire Resistance",
+          "values": [
+            "34 (31-35)"
+          ]
+        }
+      ]
+    }
+  ]
+}

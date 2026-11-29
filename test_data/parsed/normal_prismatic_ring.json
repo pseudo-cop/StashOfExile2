@@ -1,0 +1,29 @@
+{
+  "itemClass": "Rings",
+  "rarity": "normal",
+  "typeLine": "Prismatic Ring",
+  "itemLevel": 79,
+  "requirements": {
+    "level": 35
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Cold",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+10% to all Elemental Resistances",
+          "values": [
+            "10 (7-10)"
+          ]
+        }
+      ]
+    }
+  ]
+}

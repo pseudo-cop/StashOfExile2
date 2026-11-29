@@ -1,0 +1,22 @@
+{
+  "itemClass": "Rings",
+  "rarity": "unique",
+  "name": "Kalandra's Touch",
+  "typeLine": "Ring",
+  "itemLevel": 80,
+  "modifiers": [
+    {
+      "kind": "unique",
+      "lines": [
+        {
+          "text": "Reflects opposite Ring",
+          "isUnscalable": true
+        }
+      ]
+    }
+  ],
+  "isMirrored": true,
+  "textSections": [
+    "Power is a matter of perspective."
+  ]
+}

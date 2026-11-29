@@ -1,0 +1,10 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Preserved Cranium",
+  "stackSize": "1/20",
+  "textSections": [
+    "Desecrates a Rare Jewel",
+    "Right click this item then left click a Rare item to apply it."
+  ]
+}

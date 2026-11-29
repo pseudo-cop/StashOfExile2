@@ -1,0 +1,13 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Ancient Jawbone",
+  "stackSize": "4/20",
+  "properties": [
+    "Minimum Modifier Level: 40"
+  ],
+  "textSections": [
+    "Desecrates a Rare Weapon or Quiver",
+    "Right click this item then left click a Rare item to apply it.\nShift click to unstack."
+  ]
+}

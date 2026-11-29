@@ -1,0 +1,10 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Preserved Jawbone",
+  "stackSize": "12/20",
+  "textSections": [
+    "Desecrates a Rare Weapon or Quiver",
+    "Right click this item then left click a Rare item to apply it.\nShift click to unstack."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "itemClass": "Charms",
+  "rarity": "normal",
+  "typeLine": "Thawing Charm",
+  "itemLevel": 81,
+  "requirements": {
+    "level": 12
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        {
+          "text": "Used when you become Frozen",
+          "isUnscalable": true
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Lasts 3 Seconds\nConsumes 40 of 40 Charges on use\nCurrently has 0 Charges\nGrants Immunity to Freeze",
+    "Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters."
+  ]
+}

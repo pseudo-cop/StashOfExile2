@@ -1,0 +1,10 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Vaal Orb",
+  "stackSize": "17/20",
+  "textSections": [
+    "Modifies an item unpredictably and Corrupts it",
+    "Right click this item then left click an item to corrupt it. Corrupted items cannot be modified again.\nShift click to unstack."
+  ]
+}

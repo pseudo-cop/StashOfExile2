@@ -1,0 +1,121 @@
+{
+  "itemClass": "Helmets",
+  "rarity": "rare",
+  "name": "Entropy Veil",
+  "typeLine": "Imperial Greathelm",
+  "itemLevel": 84,
+  "quality": {
+    "percent": 20
+  },
+  "requirements": {
+    "level": 80,
+    "strength": 110
+  },
+  "properties": [
+    "Armour: 552 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Regal",
+      "tier": 4,
+      "tags": [
+        "Mana",
+        "Armour"
+      ],
+      "lines": [
+        {
+          "text": "23% increased Armour",
+          "values": [
+            "23 (21-26)"
+          ]
+        },
+        {
+          "text": "+20 to maximum Mana",
+          "values": [
+            "20 (17-20)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Collector's",
+      "tier": 2,
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "15% increased Rarity of Items found",
+          "values": [
+            "15 (12-15)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Aqua",
+      "tier": 5,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+76 to maximum Mana",
+          "values": [
+            "76 (65-79)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Archaeology",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "15% increased Rarity of Items found",
+          "values": [
+            "15 (15-18)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Ephij",
+      "tier": 1,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+44% to Lightning Resistance",
+          "values": [
+            "44 (41-45)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Ice",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Cold",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+40% to Cold Resistance",
+          "values": [
+            "40 (36-40)"
+          ]
+        }
+      ]
+    }
+  ]
+}

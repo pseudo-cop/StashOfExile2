@@ -1,0 +1,9 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Cryptic Key",
+  "textSections": [
+    "Opens an unopened Strongbox allowing it to be opened an additional time",
+    "Right click this item then left click a Strongbox to open it. May only be used once per Strongbox.\nShift click to unstack."
+  ]
+}

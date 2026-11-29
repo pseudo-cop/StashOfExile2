@@ -1,0 +1,54 @@
+{
+  "itemClass": "Amulets",
+  "rarity": "magic",
+  "typeLine": "Mnemonic Solar Amulet of the Virtuoso",
+  "itemLevel": 80,
+  "requirements": {
+    "level": 60
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        {
+          "text": "+10 to Spirit",
+          "values": [
+            "10 (10-15)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Mnemonic",
+      "tier": 1,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "8% increased maximum Mana",
+          "values": [
+            "8 (7-8)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Virtuoso",
+      "tier": 1,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+33 to Intelligence",
+          "values": [
+            "33 (31-33)"
+          ]
+        }
+      ]
+    }
+  ]
+}

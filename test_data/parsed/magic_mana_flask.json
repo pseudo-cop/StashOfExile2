@@ -1,0 +1,46 @@
+{
+  "itemClass": "Mana Flasks",
+  "rarity": "magic",
+  "typeLine": "Turbid Ultimate Mana Flask of the Abundant",
+  "itemLevel": 65,
+  "requirements": {
+    "level": 60
+  },
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Turbid",
+      "tier": 2,
+      "tags": [
+        "Life",
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "90% increased Mana Recovered",
+          "values": [
+            "90 (85-92)"
+          ]
+        },
+        "Removes 15% of Mana Recovered from Life when used"
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Abundant",
+      "tier": 2,
+      "lines": [
+        {
+          "text": "55% increased Charges",
+          "values": [
+            "55 (55-62)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Recovers 589 (augmented) Mana over 3 Seconds\nConsumes 10 of 116 (augmented) Charges on use\nCurrently has 116 Charges",
+    "Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters."
+  ]
+}

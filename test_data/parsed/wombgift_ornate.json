@@ -1,0 +1,15 @@
+{
+  "itemClass": "Wombgifts",
+  "rarity": "currency",
+  "typeLine": "Ornate Wombgift",
+  "itemLevel": 80,
+  "requirements": {
+    "other": [
+      "1364 Hiveblood"
+    ]
+  },
+  "textSections": [
+    "Can grow into an Amulet on the Genesis Tree",
+    "Place this item into the amulet womb on the Genesis Tree. Right click to retrieve from the Genesis Tree."
+  ]
+}

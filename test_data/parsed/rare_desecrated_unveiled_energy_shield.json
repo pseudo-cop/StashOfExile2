@@ -1,0 +1,126 @@
+{
+  "itemClass": "Body Armours",
+  "rarity": "rare",
+  "name": "Behemoth Shell",
+  "typeLine": "Vile Robe",
+  "itemLevel": 80,
+  "quality": {
+    "percent": 20
+  },
+  "requirements": {
+    "level": 65,
+    "intelligence": 116
+  },
+  "sockets": [
+    "S",
+    "S"
+  ],
+  "properties": [
+    "Energy Shield: 478 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "36% increased Armour, Evasion and Energy Shield"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Queen's",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "+61 to Spirit",
+          "values": [
+            "61 (57-61)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Unassailable",
+      "tier": 2,
+      "tags": [
+        "Energy Shield"
+      ],
+      "lines": [
+        {
+          "text": "97% increased Energy Shield",
+          "values": [
+            "97 (92-100)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Rapturous",
+      "tier": 2,
+      "tags": [
+        "Life"
+      ],
+      "lines": [
+        {
+          "text": "+195 to maximum Life",
+          "values": [
+            "195 (190-199)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Ice",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Cold",
+        "Resistance"
+      ],
+      "isFractured": true,
+      "lines": [
+        {
+          "text": "+39% to Cold Resistance",
+          "values": [
+            "39 (36-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Amanamu",
+      "tier": 1,
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "12% increased Spirit Reservation Efficiency of Skills",
+          "values": [
+            "12 (6-12)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Furnace",
+      "tier": 4,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+29% to Fire Resistance",
+          "values": [
+            "29 (26-30)"
+          ]
+        }
+      ]
+    }
+  ],
+  "isFractured": true
+}

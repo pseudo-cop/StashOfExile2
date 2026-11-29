@@ -1,0 +1,71 @@
+{
+  "itemClass": "Tablet",
+  "rarity": "rare",
+  "name": "Cyclopean Writ",
+  "typeLine": "Abyss Tablet",
+  "itemLevel": 80,
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        "Adds Abysses to a Map",
+        "1 use remaining"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Brimming",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Map has 25% increased number of Rare Monsters",
+          "values": [
+            "25 (25-35)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Abounding",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Map has 15% increased Monster Rarity",
+          "values": [
+            "15 (15-20)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Depths",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Abysses in Map have 16% increased chance to lead to an Abyssal Depths",
+          "values": [
+            "16 (10-20)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Ossification",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "24% increased chance for Desecrated Currency from Abysses in Map",
+          "values": [
+            "24 (20-30)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Can be used in a personal Map Device to add modifiers to a Map."
+  ]
+}

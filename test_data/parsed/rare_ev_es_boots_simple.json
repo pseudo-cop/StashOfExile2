@@ -1,0 +1,105 @@
+{
+  "itemClass": "Boots",
+  "rarity": "rare",
+  "name": "Havoc Tread",
+  "typeLine": "Daggerfoot Shoes",
+  "itemLevel": 83,
+  "requirements": {
+    "level": 80,
+    "dexterity": 57,
+    "intelligence": 57
+  },
+  "properties": [
+    "Evasion Rating: 373 (augmented)",
+    "Energy Shield: 119 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Gentian",
+      "tier": 2,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+97 to maximum Mana",
+          "values": [
+            "97 (90-104)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Evanescent",
+      "tier": 3,
+      "tags": [
+        "Evasion",
+        "Energy Shield"
+      ],
+      "lines": [
+        {
+          "text": "75% increased Evasion and Energy Shield",
+          "values": [
+            "75 (68-79)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Cherub's",
+      "tier": 1,
+      "tags": [
+        "Evasion",
+        "Energy Shield"
+      ],
+      "lines": [
+        {
+          "text": "+73 to Evasion Rating",
+          "values": [
+            "73 (65-78)"
+          ]
+        },
+        {
+          "text": "+25 to maximum Energy Shield",
+          "values": [
+            "25 (22-25)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Ephij",
+      "tier": 1,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+44% to Lightning Resistance",
+          "values": [
+            "44 (41-45)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Archaeology",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "18% increased Rarity of Items found",
+          "values": [
+            "18 (15-18)"
+          ]
+        }
+      ]
+    }
+  ]
+}

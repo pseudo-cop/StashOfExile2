@@ -1,0 +1,77 @@
+{
+  "itemClass": "Gloves",
+  "rarity": "unique",
+  "name": "Facebreaker",
+  "typeLine": "Stocky Mitts",
+  "itemLevel": 79,
+  "properties": [
+    "Armour: 15",
+    "Physical Damage: 170-228 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "unique",
+      "tags": [
+        "Damage",
+        "Physical",
+        "Attack"
+      ],
+      "lines": [
+        "Has +8 to +12 Physical damage, +3 to +4 per Boss's Face Broken"
+      ]
+    },
+    {
+      "kind": "unique",
+      "lines": [
+        {
+          "text": "31% increased Stun Buildup",
+          "values": [
+            "31 (30-50)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Damage",
+        "Physical",
+        "Attack"
+      ],
+      "lines": [
+        "1% more Unarmed Damage per 5 Strength"
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Attack"
+      ],
+      "lines": [
+        "+0.3 metres to Melee Strike Range while Unarmed"
+      ]
+    },
+    {
+      "kind": "unique",
+      "lines": [
+        {
+          "text": "+1 to Armour per Strength",
+          "isUnscalable": true
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "lines": [
+        "Can Attack as though using a One Handed Mace while both of your hand slots are empty",
+        {
+          "text": "Unarmed Attacks that would use an Equipped One Hand Mace's damage use this Item's damage",
+          "isUnscalable": true
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "\"You think us savages?\" mused the Red Wolf, as\nhe pulled teeth from the Eternal's skull. \"I will\nshow your kind the way of tooth and claw.\""
+  ]
+}

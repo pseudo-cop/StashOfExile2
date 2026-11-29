@@ -1,0 +1,13 @@
+{
+  "itemClass": "Foci",
+  "rarity": "normal",
+  "typeLine": "Sacred Focus",
+  "itemLevel": 79,
+  "requirements": {
+    "level": 75,
+    "intelligence": 103
+  },
+  "properties": [
+    "Energy Shield: 81"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "itemClass": "Wombgifts",
+  "rarity": "currency",
+  "typeLine": "Lavish Wombgift",
+  "itemLevel": 80,
+  "requirements": {
+    "other": [
+      "852 Hiveblood"
+    ]
+  },
+  "textSections": [
+    "Can grow into a Currency item on the Genesis Tree",
+    "Place this item into the currency womb on the Genesis Tree. Right click to retrieve from the Genesis Tree."
+  ]
+}

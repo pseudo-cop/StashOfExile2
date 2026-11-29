@@ -1,0 +1,9 @@
+{
+  "itemClass": "Uncut Support Gems",
+  "rarity": "currency",
+  "typeLine": "Uncut Support Gem (Level 5)",
+  "textSections": [
+    "Creates a Support Gem",
+    "Right Click to engrave a Support Gem."
+  ]
+}

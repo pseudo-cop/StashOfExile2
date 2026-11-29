@@ -1,0 +1,148 @@
+{
+  "itemClass": "Rings",
+  "rarity": "rare",
+  "name": "Empyrean Hold",
+  "typeLine": "Mnemonic Ring",
+  "itemLevel": 80,
+  "quality": {
+    "percent": 20,
+    "kind": "Mana Modifiers"
+  },
+  "requirements": {
+    "level": 56
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Mana"
+      ],
+      "qualityIncreasePercent": 20,
+      "lines": [
+        {
+          "text": "5% increased maximum Mana",
+          "values": [
+            "5 (4-6)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Gentian",
+      "tier": 5,
+      "tags": [
+        "Mana"
+      ],
+      "isDesecrated": true,
+      "qualityIncreasePercent": 20,
+      "lines": [
+        {
+          "text": "+100 to maximum Mana",
+          "values": [
+            "100 (90-104)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Stout",
+      "tier": 4,
+      "tags": [
+        "Life"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+68 to maximum Life",
+          "values": [
+            "68 (60-69)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Coursing",
+      "tier": 3,
+      "tags": [
+        "Damage",
+        "Elemental",
+        "Lightning"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "18% increased Lightning Damage",
+          "values": [
+            "18 (18-22)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Squall",
+      "tier": 7,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+14% to Lightning Resistance",
+          "values": [
+            "14 (11-15)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Ice",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Cold",
+        "Resistance"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+39% to Cold Resistance",
+          "values": [
+            "39 (36-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Kaleidoscope",
+      "tier": 3,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Cold",
+        "Lightning",
+        "Resistance"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+11% to all Elemental Resistances",
+          "values": [
+            "11 (9-11)"
+          ]
+        }
+      ]
+    }
+  ],
+  "isCorrupted": true,
+  "textSections": [
+    "Build the mind, so that it may serve."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "itemClass": "Body Armours",
+  "rarity": "magic",
+  "typeLine": "Hardened Heavy Plate of Haast",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 65,
+    "strength": 90
+  },
+  "properties": [
+    "Armour: 768 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Hardened",
+      "tier": 1,
+      "tags": [
+        "Armour"
+      ],
+      "lines": [
+        {
+          "text": "+88 to Armour",
+          "values": [
+            "88 (76-95)"
+          ]
+        },
+        {
+          "text": "42% increased Armour",
+          "values": [
+            "42 (39-42)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Haast",
+      "tier": 1,
+      "tags": [
+        "Elemental",
+        "Cold",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+43% to Cold Resistance",
+          "values": [
+            "43 (41-45)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Scroll of Wisdom",
+  "stackSize": "175/40",
+  "textSections": [
+    "Identifies an item",
+    "Right click this item then left click an unidentified item to apply it.\nShift click to unstack."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "itemClass": "Augment",
+  "rarity": "currency",
+  "typeLine": "Snake Idol",
+  "stackSize": "8/10",
+  "properties": [
+    "Gloves: 8% increased Curse Magnitudes",
+    "Sceptres: Allies in your Presence have 10% increased Attack Speed"
+  ],
+  "textSections": [
+    "Place into an empty Augment Socket in Gloves or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.\nShift click to unstack."
+  ],
+  "unparsedLines": [
+    "Idol"
+  ]
+}

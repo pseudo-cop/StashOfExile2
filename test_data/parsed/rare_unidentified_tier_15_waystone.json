@@ -1,0 +1,10 @@
+{
+  "itemClass": "Waystones",
+  "rarity": "rare",
+  "typeLine": "Waystone (Tier 15)",
+  "itemLevel": 81,
+  "isUnidentified": true,
+  "textSections": [
+    "Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once."
+  ]
+}

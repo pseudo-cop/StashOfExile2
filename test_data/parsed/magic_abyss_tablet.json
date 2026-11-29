@@ -1,0 +1,44 @@
+{
+  "itemClass": "Tablet",
+  "rarity": "magic",
+  "typeLine": "Abounding Abyss Tablet of Ossification",
+  "itemLevel": 81,
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        "Adds Abysses to a Map",
+        "10 uses remaining"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Abounding",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Map has 17% increased Monster Rarity",
+          "values": [
+            "17 (15-20)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Ossification",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "21% increased chance for Desecrated Currency from Abysses in Map",
+          "values": [
+            "21 (20-30)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Can be used in a personal Map Device to add modifiers to a Map."
+  ]
+}

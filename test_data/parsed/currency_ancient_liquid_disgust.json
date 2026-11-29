@@ -1,0 +1,18 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Ancient Liquid Disgust",
+  "stackSize": "2/10",
+  "properties": [
+    "Ruby: Notable Passive Skills in Radius also grant (3-5)% increased Life Regeneration rate",
+    "Sapphire: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill",
+    "Emerald: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill"
+  ],
+  "textSections": [
+    "Right click this item then left click a Rare Time-Lost Jewel to apply it.\nShift click to unstack."
+  ],
+  "unparsedLines": [
+    "Removes a random modifer and Augments a Rare Time-Lost Jewel with a",
+    "new guaranteed Crafted modifier"
+  ]
+}

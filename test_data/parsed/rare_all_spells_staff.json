@@ -1,0 +1,100 @@
+{
+  "itemClass": "Staves",
+  "rarity": "rare",
+  "name": "Rift Song",
+  "typeLine": "Paralysing Staff",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 62,
+    "intelligence": 88
+  },
+  "grantedSkills": [
+    "Level 19 Enervating Nova"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Glyphic",
+      "tier": 2,
+      "tags": [
+        "Damage",
+        "Caster"
+      ],
+      "lines": [
+        {
+          "text": "189% increased Spell Damage",
+          "values": [
+            "189 (189-208)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Infernal",
+      "tier": 2,
+      "tags": [
+        "Damage",
+        "Elemental",
+        "Fire"
+      ],
+      "lines": [
+        {
+          "text": "Gain 50% of Damage as Extra Fire Damage",
+          "values": [
+            "50 (49-54)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Philosopher",
+      "tier": 4,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+23 to Intelligence",
+          "values": [
+            "23 (21-24)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Consumption",
+      "tier": 4,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "Gain 19 Mana per enemy killed",
+          "values": [
+            "19 (15-20)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Sorcerer",
+      "tier": 1,
+      "tags": [
+        "Caster",
+        "Gem"
+      ],
+      "lines": [
+        {
+          "text": "+6 to Level of all Spell Skills",
+          "values": [
+            "6 (5-6)"
+          ]
+        }
+      ]
+    }
+  ]
+}

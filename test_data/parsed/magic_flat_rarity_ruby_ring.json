@@ -1,0 +1,60 @@
+{
+  "itemClass": "Rings",
+  "rarity": "magic",
+  "typeLine": "Electrocuting Ruby Ring of Archaeology",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 60
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+23% to Fire Resistance",
+          "values": [
+            "23 (20-30)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Electrocuting",
+      "tier": 1,
+      "tags": [
+        "Damage",
+        "Elemental",
+        "Lightning",
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "Adds 1 to 69 Lightning damage to Attacks",
+          "values": [
+            "1 (1-4)",
+            "69 (60-71)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Archaeology",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "16% increased Rarity of Items found",
+          "values": [
+            "16 (15-18)"
+          ]
+        }
+      ]
+    }
+  ]
+}

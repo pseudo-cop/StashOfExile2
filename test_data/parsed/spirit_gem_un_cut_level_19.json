@@ -1,0 +1,9 @@
+{
+  "itemClass": "Uncut Spirit Gems",
+  "rarity": "currency",
+  "typeLine": "Uncut Spirit Gem (Level 19)",
+  "textSections": [
+    "Creates a Persistent Skill Gem or Level an existing gem to Level 19",
+    "Right Click to engrave a Persistent Skill Gem."
+  ]
+}

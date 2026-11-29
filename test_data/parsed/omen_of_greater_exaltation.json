@@ -1,0 +1,10 @@
+{
+  "itemClass": "Omen",
+  "rarity": "currency",
+  "typeLine": "Omen of Greater Exaltation",
+  "stackSize": "34/10",
+  "textSections": [
+    "While this item is active in your inventory your next\nExalted Orb will add two random modifiers",
+    "Right click this item in your inventory to set it to be active. This item is consumed when triggered.\nShift click to unstack."
+  ]
+}

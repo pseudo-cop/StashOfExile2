@@ -1,0 +1,132 @@
+{
+  "itemClass": "Rings",
+  "rarity": "rare",
+  "name": "Eagle Nail",
+  "typeLine": "Mnemonic Ring",
+  "itemLevel": 79,
+  "quality": {
+    "percent": 20,
+    "kind": "Mana Modifiers"
+  },
+  "requirements": {
+    "level": 57
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Mana"
+      ],
+      "qualityIncreasePercent": 20,
+      "lines": [
+        {
+          "text": "5% increased maximum Mana",
+          "values": [
+            "5 (4-6)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Hoarder's",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "19% increased Rarity of Items found",
+          "values": [
+            "19 (16-19)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Opalescent",
+      "tier": 6,
+      "tags": [
+        "Mana"
+      ],
+      "qualityIncreasePercent": 20,
+      "lines": [
+        {
+          "text": "+83 to maximum Mana",
+          "values": [
+            "83 (80-89)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Essences",
+      "tags": [
+        "Mana"
+      ],
+      "isCrafted": true,
+      "qualityIncreasePercent": 20,
+      "lines": [
+        {
+          "text": "6% increased maximum Mana",
+          "values": [
+            "6 (4-6)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Savant",
+      "tier": 2,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+30 to Intelligence",
+          "values": [
+            "30 (28-30)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Consumption",
+      "tier": 2,
+      "tags": [
+        "Mana"
+      ],
+      "qualityIncreasePercent": 20,
+      "lines": [
+        {
+          "text": "Gain 20 Mana per enemy killed",
+          "values": [
+            "20 (15-20)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Tempest",
+      "tier": 4,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+27% to Lightning Resistance",
+          "values": [
+            "27 (26-30)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Build the mind, so that it may serve."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "itemClass": "Two Hand Maces",
+  "rarity": "magic",
+  "typeLine": "Merciless Fanatic Greathammer of the Leviathan",
+  "itemLevel": 86,
+  "requirements": {
+    "level": 78,
+    "strength": 156
+  },
+  "properties": [
+    "Physical Damage: 281-381 (augmented)",
+    "Critical Hit Chance: 5.00%",
+    "Attacks per Second: 1.05"
+  ],
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "Strikes deal Splash Damage",
+          "isUnscalable": true
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Merciless",
+      "tier": 1,
+      "tags": [
+        "Damage",
+        "Physical",
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "178% increased Physical Damage",
+          "values": [
+            "178 (170-179)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Leviathan",
+      "tier": 2,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+30 to Strength",
+          "values": [
+            "30 (28-30)"
+          ]
+        }
+      ]
+    }
+  ]
+}

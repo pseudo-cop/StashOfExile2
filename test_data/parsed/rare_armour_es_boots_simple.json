@@ -1,0 +1,84 @@
+{
+  "itemClass": "Boots",
+  "rarity": "rare",
+  "name": "Blood Urge",
+  "typeLine": "Cryptic Leggings",
+  "itemLevel": 80,
+  "requirements": {
+    "level": 80,
+    "strength": 57,
+    "intelligence": 57
+  },
+  "properties": [
+    "Armour: 134",
+    "Energy Shield: 37"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Cheetah's",
+      "tier": 2,
+      "tags": [
+        "Speed"
+      ],
+      "lines": [
+        "30% increased Movement Speed"
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Magma",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+40% to Fire Resistance",
+          "values": [
+            "40 (36-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Impedance",
+      "tier": 3,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Ailment"
+      ],
+      "lines": [
+        {
+          "text": "50% reduced Shock duration on you",
+          "values": [
+            "50 (46-50)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Maelstrom",
+      "tier": 3,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+33% to Lightning Resistance",
+          "values": [
+            "33 (31-35)"
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "~b/o 10 chaos"
+}

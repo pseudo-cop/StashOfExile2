@@ -1,0 +1,128 @@
+{
+  "itemClass": "Gloves",
+  "rarity": "rare",
+  "name": "Honour Claw",
+  "typeLine": "Runeforged Sirenscale Gloves",
+  "itemLevel": 80,
+  "quality": {
+    "percent": 20
+  },
+  "requirements": {
+    "level": 80,
+    "intelligence": 97
+  },
+  "sockets": [
+    "S"
+  ],
+  "properties": [
+    "Energy Shield: 98 (augmented)",
+    "Runic Ward: 154 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "18% increased Armour, Evasion and Energy Shield"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Blazing",
+      "tier": 1,
+      "tags": [
+        "Energy Shield"
+      ],
+      "lines": [
+        {
+          "text": "+48 to maximum Energy Shield",
+          "values": [
+            "48 (48-60)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Robust",
+      "tier": 4,
+      "tags": [
+        "Life"
+      ],
+      "lines": [
+        {
+          "text": "+70 to maximum Life",
+          "values": [
+            "70 (70-84)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Gentian",
+      "tier": 2,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+100 to maximum Mana",
+          "values": [
+            "100 (90-104)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Ice",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Cold",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+40% to Cold Resistance",
+          "values": [
+            "40 (36-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Magma",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+37% to Fire Resistance",
+          "values": [
+            "37 (36-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Archaeology",
+      "tier": 1,
+      "isCrafted": true,
+      "lines": [
+        {
+          "text": "17% increased Rarity of Items found",
+          "values": [
+            "17 (15-18)"
+          ]
+        }
+      ]
+    }
+  ]
+}

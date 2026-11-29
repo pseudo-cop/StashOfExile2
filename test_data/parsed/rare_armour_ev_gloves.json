@@ -1,0 +1,110 @@
+{
+  "itemClass": "Gloves",
+  "rarity": "rare",
+  "name": "Sol Hand",
+  "typeLine": "Plate Gauntlets",
+  "itemLevel": 57,
+  "requirements": {
+    "level": 45,
+    "strength": 31,
+    "dexterity": 31
+  },
+  "sockets": [
+    "S"
+  ],
+  "properties": [
+    "Armour: 64",
+    "Evasion Rating: 58"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "+9 to Strength"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Reliable",
+      "tier": 8,
+      "tags": [
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "+50 to Accuracy Rating",
+          "values": [
+            "50 (33-60)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Rotund",
+      "tier": 3,
+      "tags": [
+        "Life"
+      ],
+      "lines": [
+        {
+          "text": "+86 to maximum Life",
+          "values": [
+            "86 (85-99)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Cobalt",
+      "tier": 8,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+22 to maximum Mana",
+          "values": [
+            "22 (15-24)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Tempest",
+      "tier": 4,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+26% to Lightning Resistance",
+          "values": [
+            "26 (26-30)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Ease",
+      "tier": 3,
+      "tags": [
+        "Attack",
+        "Speed"
+      ],
+      "lines": [
+        {
+          "text": "10% increased Attack Speed",
+          "values": [
+            "10 (8-10)"
+          ]
+        }
+      ]
+    }
+  ]
+}

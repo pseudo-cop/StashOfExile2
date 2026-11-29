@@ -1,0 +1,13 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Ancient Rib",
+  "stackSize": "1/20",
+  "properties": [
+    "Minimum Modifier Level: 40"
+  ],
+  "textSections": [
+    "Desecrates a Rare Armour",
+    "Right click this item then left click a Rare item to apply it."
+  ]
+}

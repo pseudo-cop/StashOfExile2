@@ -1,0 +1,102 @@
+{
+  "itemClass": "Amulets",
+  "rarity": "rare",
+  "name": "Mind Clasp",
+  "typeLine": "Lapis Amulet",
+  "itemLevel": 81,
+  "requirements": {
+    "level": 60
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+11 to Intelligence",
+          "values": [
+            "11 (10-15)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Aqua",
+      "tier": 8,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+78 to maximum Mana",
+          "values": [
+            "78 (65-79)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Perceptive",
+      "tier": 2,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "5% increased maximum Mana",
+          "values": [
+            "5 (5-6)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Titan",
+      "tier": 1,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+32 to Strength",
+          "values": [
+            "32 (31-33)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Overseer",
+      "tier": 1,
+      "tags": [
+        "Minion",
+        "Gem"
+      ],
+      "lines": [
+        "+3 to Level of all Minion Skills"
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Phantom",
+      "tier": 1,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+31 to Dexterity",
+          "values": [
+            "31 (31-33)"
+          ]
+        }
+      ]
+    }
+  ]
+}

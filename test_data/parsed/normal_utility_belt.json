@@ -1,0 +1,31 @@
+{
+  "itemClass": "Belts",
+  "rarity": "normal",
+  "typeLine": "Utility Belt",
+  "itemLevel": 79,
+  "requirements": {
+    "level": 55
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        "20% of Flask Recovery applied Instantly"
+      ]
+    },
+    {
+      "kind": "implicit",
+      "tags": [
+        "Charm"
+      ],
+      "lines": [
+        {
+          "text": "Has 1 Charm Slot",
+          "values": [
+            "1 (1-3)"
+          ]
+        }
+      ]
+    }
+  ]
+}

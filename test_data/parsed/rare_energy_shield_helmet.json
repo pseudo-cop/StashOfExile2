@@ -1,0 +1,141 @@
+{
+  "itemClass": "Helmets",
+  "rarity": "rare",
+  "name": "Rapture Cowl",
+  "typeLine": "Ancestral Tiara",
+  "itemLevel": 80,
+  "quality": {
+    "percent": 20
+  },
+  "requirements": {
+    "level": 80,
+    "intelligence": 110
+  },
+  "sockets": [
+    "S",
+    "S"
+  ],
+  "properties": [
+    "Energy Shield: 550 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "18% increased Armour, Evasion and Energy Shield"
+      ]
+    },
+    {
+      "kind": "rune",
+      "lines": [
+        "5% increased maximum Mana"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Dazzling",
+      "tier": 1,
+      "tags": [
+        "Energy Shield"
+      ],
+      "isFractured": true,
+      "lines": [
+        {
+          "text": "+72 to maximum Energy Shield",
+          "values": [
+            "72 (61-73)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Unassailable",
+      "tier": 1,
+      "tags": [
+        "Energy Shield"
+      ],
+      "lines": [
+        {
+          "text": "93% increased Energy Shield",
+          "values": [
+            "93 (92-100)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Angel's",
+      "tier": 1,
+      "tags": [
+        "Mana",
+        "Energy Shield"
+      ],
+      "lines": [
+        {
+          "text": "42% increased Energy Shield",
+          "values": [
+            "42 (39-42)"
+          ]
+        },
+        {
+          "text": "+36 to maximum Mana",
+          "values": [
+            "36 (33-39)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Furnace",
+      "tier": 4,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+29% to Fire Resistance",
+          "values": [
+            "29 (26-30)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Tempest",
+      "tier": 4,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+26% to Lightning Resistance",
+          "values": [
+            "26 (26-30)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Despot",
+      "tier": 1,
+      "tags": [
+        "Minion",
+        "Gem"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        "+2 to Level of all Minion Skills"
+      ]
+    }
+  ],
+  "isFractured": true
+}

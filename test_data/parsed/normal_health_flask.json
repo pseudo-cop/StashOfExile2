@@ -1,0 +1,20 @@
+{
+  "itemClass": "Life Flasks",
+  "rarity": "normal",
+  "typeLine": "Superior Ultimate Life Flask",
+  "itemLevel": 61,
+  "quality": {
+    "percent": 6
+  },
+  "requirements": {
+    "level": 60
+  },
+  "textSections": [
+    "Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters."
+  ],
+  "unparsedLines": [
+    "Recovers 975 (augmented) Life over 3 Seconds",
+    "Consumes 10 of 75 Charges on use",
+    "Currently has 75 Charges"
+  ]
+}

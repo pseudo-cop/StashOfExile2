@@ -1,0 +1,83 @@
+{
+  "itemClass": "Jewels",
+  "rarity": "rare",
+  "name": "Carrion Solace",
+  "typeLine": "Time-Lost Sapphire",
+  "itemLevel": 80,
+  "properties": [
+    "Radius: Small"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Acrimonious",
+      "tier": 1,
+      "tags": [
+        "Damage",
+        "Ailment"
+      ],
+      "lines": [
+        {
+          "text": "Notable Passive Skills in Radius also grant 4% increased Magnitude of Ailments you inflict",
+          "values": [
+            "4 (3-7)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Authoritative",
+      "tier": 1,
+      "tags": [
+        "Damage",
+        "Minion"
+      ],
+      "lines": [
+        {
+          "text": "Small Passive Skills in Radius also grant Minions deal 1% increased Damage",
+          "values": [
+            "1 (1-2)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Continuation",
+      "tier": 1,
+      "tags": [
+        "Caster",
+        "Curse"
+      ],
+      "lines": [
+        {
+          "text": "Small Passive Skills in Radius also grant 3% increased Curse Duration",
+          "values": [
+            "3 (2-4)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Potency",
+      "tier": 1,
+      "tags": [
+        "Damage",
+        "Critical"
+      ],
+      "lines": [
+        {
+          "text": "Notable Passive Skills in Radius also grant 7% increased Critical Damage Bonus",
+          "values": [
+            "7 (5-10)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket."
+  ]
+}

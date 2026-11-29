@@ -1,0 +1,78 @@
+{
+  "itemClass": "Jewels",
+  "rarity": "rare",
+  "name": "Honour Ichor",
+  "typeLine": "Emerald",
+  "itemLevel": 80,
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Soaring",
+      "tier": 1,
+      "tags": [
+        "Speed"
+      ],
+      "lines": [
+        {
+          "text": "7% increased Projectile Speed",
+          "values": [
+            "7 (4-8)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Engaging",
+      "tier": 1,
+      "tags": [
+        "Damage",
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "11% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds",
+          "values": [
+            "11 (10-20)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Alacrity",
+      "tier": 1,
+      "tags": [
+        "Attack",
+        "Speed"
+      ],
+      "lines": [
+        {
+          "text": "4% increased Attack Speed",
+          "values": [
+            "4 (2-4)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Blinding",
+      "tier": 1,
+      "tags": [
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "6% chance to Blind Enemies on Hit with Attacks",
+          "values": [
+            "6 (3-7)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket."
+  ]
+}
