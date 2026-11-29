@@ -1,0 +1,41 @@
+{
+  "query": {
+    "status": {
+      "option": "securable"
+    },
+    "name": "Kalandra's Touch",
+    "type": "Ring",
+    "stats": [
+      {
+        "type": "and",
+        "filters": []
+      }
+    ],
+    "filters": {
+      "type_filters": {
+        "filters": {
+          "rarity": {
+            "option": "unique"
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "indexed": {
+            "option": "3days"
+          }
+        }
+      }
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}

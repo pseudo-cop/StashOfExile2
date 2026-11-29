@@ -1,0 +1,34 @@
+{
+  "query": {
+    "status": {
+      "option": "securable"
+    },
+    "type": "Sekhema Sandals",
+    "stats": [
+      {
+        "type": "and",
+        "filters": [
+          {
+            "id": "explicit.stat_3299347043",
+            "value": {
+              "min": 50
+            },
+            "disabled": false
+          }
+        ]
+      }
+    ],
+    "filters": {
+      "type_filters": {
+        "filters": {
+          "rarity": {
+            "option": "rare"
+          }
+        }
+      }
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}
