@@ -135,7 +135,7 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
   - Stat values: a "reduced"/"less" roll is stored as a negative value of the "increased"/"more" stat; a range stat (`Adds # to #`) is compared by its average.
   - Standard has few listings; default searches to the current league.
   - Fractured and desecrated modifiers have their own stats (`fractured.stat_…`, `desecrated.stat_…`, same number as the explicit stat). A fractured modifier is also indexed as explicit: `fractured.stat_1050105434 ≥ 40` alone and together with `explicit.stat_1050105434 ≥ 40` both found 4651 listings (2026-11-29). Desecrated hit the 10 000 cap both ways, so it is assumed to work the same. The search form's Fractured/Desecrated toggle switches a filter between the two ids (`StatFilter.origin`).
-  - Search page: `https://www.pathofexile.com/trade2/search/poe2/{league}/{search id}` (the format Exiled Exchange 2 opens). The site answers scripted requests with a Cloudflare check, so it is not verified from tools; check it in a browser.
+  - Search page: `https://www.pathofexile.com/trade2/search/poe2/{league}/{search id}` (the format Exiled Exchange 2 opens). Scripted requests get a Cloudflare check, but the link opens the search in a browser (checked in game, 2026-11-29).
   - Listing status (`query.status.option`): `securable` (instant buyout, the site's default), `available`, `online`, `onlineleague` and `any` are all accepted anonymously (checked 2026-11-29); `online` and `onlineleague` return far fewer results. The user picks one in the settings (`ListingStatus`).
 
 ## License
