@@ -128,7 +128,8 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 - **Verified against the live site (2026-11-29):**
   - Anonymous search works: `POST /api/trade2/search/poe2/{league}` answered 200 with only our `User-Agent`, no cookie. The browser's Cloudflare check applies to the web page, not the API.
   - Request body shape: see `packages/poe_core/test/fixtures/trade_search/` (one request captured from the site itself, one builder request the site accepted). Response: `{id, complexity, result: [≤100 listing ids], total}`.
-  - Search rate limits come in headers, for example `X-Rate-Limit-Ip: 5:10:60,15:60:300,30:300:1800,600:21600:3600` (requests:period s:lockout s) and `X-Rate-Limit-Ip-State` (current counts). Phase 3's request queue must follow these.
+  - Rate limits come in headers per policy: search (`trade-search-request-limit`), for example `X-Rate-Limit-Ip: 5:10:60,15:60:300,30:300:1800,600:21600:3600` (requests:period s:lockout s), and fetch (`trade-fetch-request-limit`), `12:4:10,16:12:300,50:300:300,1000:21600:1800`; `X-Rate-Limit-Ip-State` has the current counts. `RateLimitInterceptor` (in `createTradeDio`) keeps one `RateLimiter` per policy, follows these headers and `Retry-After`, and fails fast with `TradeRateLimitedException` instead of waiting more than 5 s.
+  - Fetch: `GET /api/trade2/fetch/{up to 10 ids}?query={search id}` works anonymously; each result has `listing.price {type, amount, currency}`, `listing.indexed` and `listing.account.online`. Seller names and stash details are not read or stored.
   - Stat values: a "reduced"/"less" roll is stored as a negative value of the "increased"/"more" stat; a range stat (`Adds # to #`) is compared by its average.
   - Standard has few listings; default searches to the current league.
 
@@ -155,7 +156,7 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text. *(Done; not yet tested inside the game.)*
 1. Item parser in `poe_core`, with 30+ real fixtures. *(Done: `ItemTextParser` / `ParseItemText`, 95 fixtures with goldens. Not structured yet: slot-specific effects such as `Shields: …` on runes and idols are plain properties; flask and charm effect lines are kept as text.)*
 2. Stat data cache and trade query builder. *(2a done: trade stats, items and leagues downloaded from `/api/trade2/data/*`, cached in SQLite, refreshed after 24 h, offline fallback to the cache. 2b done: `StatMatcher` maps modifier lines to trade stat ids and `BaseTypeResolver` finds an item's base or unique; 221 of 223 fixture modifier lines matched (99.1%), the 2 left have no trade stat. `dart run tool/match_fixtures.dart <copy of cache.db>` reports the coverage. 2c done: `BuildTradeQuery` turns a parsed item into a `TradeSearchQuery`, and `toSearchRequestDto` into the site's request body; `dart run tool/build_queries.dart <cache.db> [fixture]` prints them.)*
-3. Trade client with rate limiting.
+3. Trade client with rate limiting. *(Done: `SearchListings` / `TradeSearchRepositoryImpl` search, then fetch the cheapest listings; `dart run tool/price_fixture.dart <cache.db> <fixture> [league]` prices a fixture live.)*
 4. Price checker MVP: hotkey -> price in the overlay.
 5. Daily-use polish: settings, league handling, mod-filter toggles, installer, auto-update.
 6. More features (currency exchange, cheaper price paths like poe.ninja, crafting helpers).

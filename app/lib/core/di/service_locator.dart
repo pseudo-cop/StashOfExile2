@@ -43,9 +43,13 @@ void configureDependencies() {
         local: StatDataLocalDataSource(getIt()),
       ),
     )
+    ..registerLazySingleton<TradeSearchRepository>(
+      () => TradeSearchRepositoryImpl(TradeSearchRemoteDataSource(getIt())),
+    )
     // Use cases.
     ..registerFactory(() => CaptureItemText(getIt()))
     ..registerFactory(() => LoadStatData(getIt()))
+    ..registerFactory(() => SearchListings(getIt()))
     // Cubits.
     ..registerLazySingleton(
       () => OverlayCubit(captureItemText: getIt(), window: getIt()),

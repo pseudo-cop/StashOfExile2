@@ -1,0 +1,62 @@
+{
+  "result": [
+    {
+      "id": "5262f7a57f03115a94c4fc7fa5afe5b6d1a7e5687bc8a3d7d7cf59f3d03ece53",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2026-09-09T19:48:38Z",
+        "stash": {
+          "name": "Stash",
+          "x": 0,
+          "y": 0
+        },
+        "price": {
+          "type": "~b/o",
+          "amount": 3,
+          "currency": "transmute"
+        },
+        "fee": 51308,
+        "account": {
+          "name": "ExampleSeller1",
+          "online": null
+        }
+      },
+      "item": {
+        "name": "Damnation Core",
+        "typeLine": "Siege Crossbow",
+        "baseType": "Siege Crossbow",
+        "rarity": "Rare",
+        "ilvl": 83
+      }
+    },
+    {
+      "id": "179e1dac315831adc7c7e5cd6e536aec2c357f31fe9005c53411d9bf123d3a0d",
+      "listing": {
+        "method": "psapi",
+        "indexed": "2026-06-02T17:31:43Z",
+        "stash": {
+          "name": "Stash",
+          "x": 0,
+          "y": 0
+        },
+        "price": {
+          "type": "~b/o",
+          "amount": 1,
+          "currency": "exalted"
+        },
+        "fee": 42548,
+        "account": {
+          "name": "ExampleSeller2",
+          "online": null
+        }
+      },
+      "item": {
+        "name": "Golem Core",
+        "typeLine": "Siege Crossbow",
+        "baseType": "Siege Crossbow",
+        "rarity": "Rare",
+        "ilvl": 80
+      }
+    }
+  ]
+}

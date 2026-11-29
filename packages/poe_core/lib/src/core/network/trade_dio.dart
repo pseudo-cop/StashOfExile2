@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:poe_core/src/core/network/rate_limit_interceptor.dart';
 
 /// Base URL of the official trade site.
 const tradeBaseUrl = 'https://www.pathofexile.com';
@@ -8,13 +9,16 @@ const defaultTradeUserAgent = 'StashOfExile2-Dart/0.1';
 
 /// Creates the [Dio] client for the trade site.
 ///
-/// Rate limiting and retries are added as interceptors by the trade client
-/// (Phase 3); the data endpoints used here are not rate limited.
-Dio createTradeDio({String userAgent = defaultTradeUserAgent}) => Dio(
+/// Search and fetch requests go through a [RateLimitInterceptor]; the data
+/// endpoints are not rate limited.
+Dio createTradeDio({
+  String userAgent = defaultTradeUserAgent,
+  RateLimitInterceptor? rateLimits,
+}) => Dio(
   BaseOptions(
     baseUrl: tradeBaseUrl,
     headers: {'User-Agent': userAgent},
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
   ),
-);
+)..interceptors.add(rateLimits ?? RateLimitInterceptor());
