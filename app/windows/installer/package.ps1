@@ -13,6 +13,10 @@
 
 .PARAMETER SkipInstaller
   Only make the zip.
+
+.NOTES
+  Also writes dist/SHA256SUMS.txt: one `<sha256>  <file>` line per package,
+  the format `sha256sum -c` reads.
 #>
 [CmdletBinding()]
 param(
@@ -26,6 +30,21 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 $appDir = Join-Path $repoRoot 'app'
 $distDir = Join-Path $repoRoot 'dist'
 $releaseDir = Join-Path $appDir 'build\windows\x64\runner\Release'
+
+# Writes SHA256SUMS.txt for the packages of this version in dist/.
+function Write-Checksums {
+  $lines = Get-ChildItem $distDir -File |
+    Where-Object { $_.Name -like "StashOfExile2-$version-*" } |
+    Sort-Object Name |
+    ForEach-Object {
+      "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+    }
+  $sums = Join-Path $distDir 'SHA256SUMS.txt'
+  [IO.File]::WriteAllText($sums, (($lines -join "`n") + "`n"),
+    [Text.UTF8Encoding]::new($false))
+  Write-Host "Wrote $sums"
+  $lines | ForEach-Object { Write-Host "  $_" }
+}
 
 $versionLine = Select-String -Path (Join-Path $appDir 'pubspec.yaml') `
   -Pattern '^version:\s*(\d+\.\d+\.\d+)' | Select-Object -First 1
@@ -64,7 +83,10 @@ Compress-Archive -Path $staging -DestinationPath $zip
 Remove-Item -Recurse -Force $staging
 Write-Host "Wrote $zip"
 
-if ($SkipInstaller) { return }
+if ($SkipInstaller) {
+  Write-Checksums
+  return
+}
 
 $iscc = (Get-Command 'ISCC.exe' -ErrorAction SilentlyContinue)?.Source
 if (-not $iscc) {
@@ -80,3 +102,5 @@ if (-not $iscc) { throw 'Inno Setup 6 (ISCC.exe) not found.' }
   "/DOutputDir=$distDir" (Join-Path $PSScriptRoot 'stashofexile2.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed.' }
 Write-Host "Wrote $(Join-Path $distDir "$name-setup.exe")"
+
+Write-Checksums

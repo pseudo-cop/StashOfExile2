@@ -11,6 +11,8 @@ Download the latest version from [Releases](https://github.com/pseudo-cop/StashO
 - **`StashOfExile2-<version>-setup.exe`**: the installer. It installs for your Windows user only (no administrator rights), adds a Start menu entry and an uninstaller.
 - **`StashOfExile2-<version>-windows-x64.zip`**: the portable version. Unzip it anywhere and run `stashofexile2.exe`.
 
+Each release lists the files' SHA-256 checksums in its notes and in `SHA256SUMS.txt`. To check a download, run `Get-FileHash .\StashOfExile2-<version>-setup.exe` in PowerShell and compare the result.
+
 The builds are not code-signed yet, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**.
 
 **Updates:** from 0.2.0 on, the app checks for a new version when it starts (you can turn this off in Settings). When one is out, the tray menu shows **Update to x.y.z…** and the settings show an **Install** button: the app downloads the installer, checks it against the release's SHA-256, closes and installs it, and starts again. Nothing is downloaded until you click. The portable version opens the download page instead.
@@ -120,7 +122,7 @@ The version lives in `app/pubspec.yaml` (`version: 0.1.0+1`). To publish a relea
    git push origin v0.1.0
    ```
 
-The [Release workflow](.github/workflows/release.yml) then analyzes, tests, builds the zip and the installer, and publishes a GitHub Release with both. The tag must match the pubspec version. To build the packages locally (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer; `-SkipInstaller` makes only the zip):
+The [Release workflow](.github/workflows/release.yml) then analyzes, tests, builds the zip and the installer, and publishes a GitHub Release with both and `SHA256SUMS.txt`; the notes start with the checksums, followed by the merged pull requests. The tag must match the pubspec version. To build the packages locally (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer; `-SkipInstaller` makes only the zip):
 
 ```powershell
 ./app/windows/installer/package.ps1
