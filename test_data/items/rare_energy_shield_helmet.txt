@@ -1,0 +1,32 @@
+Item Class: Helmets
+Rarity: Rare
+Rapture Cowl
+Ancestral Tiara
+--------
+Quality: +20% (augmented)
+Energy Shield: 550 (augmented)
+--------
+Requires: Level 80, 110 (augmented) Int
+--------
+Sockets: S S 
+--------
+Item Level: 80
+--------
+18% increased Armour, Evasion and Energy Shield (rune)
+5% increased maximum Mana (rune)
+--------
+{ Fractured Prefix Modifier "Dazzling" (Tier: 1) — Energy Shield }
++72(61-73) to maximum Energy Shield
+{ Prefix Modifier "Unassailable" (Tier: 1) — Energy Shield }
+93(92-100)% increased Energy Shield
+{ Prefix Modifier "Angel's" (Tier: 1) — Mana, Energy Shield }
+42(39-42)% increased Energy Shield
++36(33-39) to maximum Mana
+{ Suffix Modifier "of the Furnace" (Tier: 4) — Elemental, Fire, Resistance }
++29(26-30)% to Fire Resistance
+{ Suffix Modifier "of the Tempest" (Tier: 4) — Elemental, Lightning, Resistance }
++26(26-30)% to Lightning Resistance
+{ Desecrated Suffix Modifier "of the Despot" (Tier: 1) — Minion, Gem }
++2 to Level of all Minion Skills
+--------
+Fractured Item

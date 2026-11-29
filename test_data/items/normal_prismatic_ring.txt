@@ -1,0 +1,10 @@
+Item Class: Rings
+Rarity: Normal
+Prismatic Ring
+--------
+Requires: Level 35
+--------
+Item Level: 79
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Lightning, Resistance }
++10(7-10)% to all Elemental Resistances

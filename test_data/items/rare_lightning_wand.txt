@@ -1,0 +1,32 @@
+Item Class: Wands
+Rarity: Rare
+Dragon Song
+Attuned Wand
+--------
+Requires: Level 64
+--------
+Sockets: S 
+--------
+Item Level: 82
+--------
++1 to Level of all Spell Skills (rune)
+--------
+Grants Skill: Level 18 Mana Drain
+--------
+{ Fractured Crafted Prefix Modifier "Verisium" — Mana }
++184(142-188) to maximum Mana
++1 to Level of all Spell Skills
+{ Desecrated Prefix Modifier "Amanamu's" (Tier: 1) — Damage, Elemental, Fire, Cold, Lightning }
+80(74-89)% increased Elemental Damage
+{ Prefix Modifier "Archmage's" (Tier: 2) — Mana, Damage, Caster }
+42(40-44)% increased Spell Damage
++39(38-41) to maximum Mana
+{ Suffix Modifier "of Thunder" (Tier: 1) — Elemental, Lightning, Caster, Gem }
++5 to Level of all Lightning Spell Skills
+{ Suffix Modifier "of the Virtuoso" (Tier: 1) — Attribute }
++31(31-33) to Intelligence
+{ Crafted Suffix Modifier "of the Stars" }
+30(26-31)% increased Cast Speed
+Gain 11(7-11)% of Elemental Damage as Extra Cold Damage
+--------
+Fractured Item

@@ -1,0 +1,23 @@
+Item Class: Boots
+Rarity: Rare
+Havoc Tread
+Daggerfoot Shoes
+--------
+Evasion Rating: 373 (augmented)
+Energy Shield: 119 (augmented)
+--------
+Requires: Level 80, 57 (augmented) Dex, 57 (augmented) Int
+--------
+Item Level: 83
+--------
+{ Prefix Modifier "Gentian" (Tier: 2) — Mana }
++97(90-104) to maximum Mana
+{ Prefix Modifier "Evanescent" (Tier: 3) — Evasion, Energy Shield }
+75(68-79)% increased Evasion and Energy Shield
+{ Prefix Modifier "Cherub's" (Tier: 1) — Evasion, Energy Shield }
++73(65-78) to Evasion Rating
++25(22-25) to maximum Energy Shield
+{ Suffix Modifier "of Ephij" (Tier: 1) — Elemental, Lightning, Resistance }
++44(41-45)% to Lightning Resistance
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+18(15-18)% increased Rarity of Items found

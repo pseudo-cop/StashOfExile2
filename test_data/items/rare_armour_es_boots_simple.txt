@@ -1,0 +1,22 @@
+Item Class: Boots
+Rarity: Rare
+Blood Urge
+Cryptic Leggings
+--------
+Armour: 134
+Energy Shield: 37
+--------
+Requires: Level 80, 57 (augmented) Str, 57 (augmented) Int
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Cheetah's" (Tier: 2) — Speed }
+30% increased Movement Speed
+{ Suffix Modifier "of Magma" (Tier: 2) — Elemental, Fire, Resistance }
++40(36-40)% to Fire Resistance
+{ Suffix Modifier "of the Impedance" (Tier: 3) — Elemental, Lightning, Ailment }
+50(46-50)% reduced Shock duration on you
+{ Suffix Modifier "of the Maelstrom" (Tier: 3) — Elemental, Lightning, Resistance }
++33(31-35)% to Lightning Resistance
+--------
+Note: ~b/o 10 chaos

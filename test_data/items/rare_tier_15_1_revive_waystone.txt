@@ -1,0 +1,26 @@
+Item Class: Waystones
+Rarity: Rare
+Insane Remnant
+Waystone (Tier 15)
+--------
+Revives Available: 1 (augmented)
+Item Rarity: +12% (augmented)
+Pack Size: +17% (augmented)
+Monster Rarity: +18% (augmented)
+Monster Effectiveness: +13% (augmented)
+Waystone Drop Chance: +80% (augmented)
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Thunderous" (Tier: 1) }
+Monsters deal 17(15-19)% of Damage as Extra Lightning
+{ Prefix Modifier "Impacting" (Tier: 1) }
+Monsters have 94(90-100)% increased Stun Buildup
+{ Prefix Modifier "Fleeting" (Tier: 1) }
+Monsters have 11(10-15)% increased Attack, Cast and Movement Speed
+{ Suffix Modifier "of Fatigue" (Tier: 1) }
+Players have 30(30-25)% less Cooldown Recovery Rate
+{ Suffix Modifier "of Obstruction" (Tier: 1) }
+Monsters take 28(26-30)% reduced Extra Damage from Critical Hits
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.

@@ -1,0 +1,25 @@
+Item Class: Helmets
+Rarity: Rare
+Entropy Veil
+Imperial Greathelm
+--------
+Quality: +20% (augmented)
+Armour: 552 (augmented)
+--------
+Requires: Level 80, 110 (augmented) Str
+--------
+Item Level: 84
+--------
+{ Prefix Modifier "Regal" (Tier: 4) — Mana, Armour }
+23(21-26)% increased Armour
++20(17-20) to maximum Mana
+{ Desecrated Prefix Modifier "Collector's" (Tier: 2) }
+15(12-15)% increased Rarity of Items found
+{ Prefix Modifier "Aqua" (Tier: 5) — Mana }
++76(65-79) to maximum Mana
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+15(15-18)% increased Rarity of Items found
+{ Suffix Modifier "of Ephij" (Tier: 1) — Elemental, Lightning, Resistance }
++44(41-45)% to Lightning Resistance
+{ Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++40(36-40)% to Cold Resistance

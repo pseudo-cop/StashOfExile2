@@ -52,6 +52,7 @@ test_data/items/                 # Real in-game item texts used as parser fixtur
   - The runner (`app/windows/runner/flutter_window.cpp`) does not show the window on the first frame; Dart shows it on the hotkey.
 - **Hotkey:** Ctrl+D (the original app's price check key) via `hotkey_manager`. Windows auto-repeats global hotkeys while held, so every hotkey goes through `SinglePressGate` (poe_core) to keep one action per physical key press.
 - **Logs:** `%LOCALAPPDATA%\StashOfExile2Dart\logs\app.log`, rotated at 1 MB with 3 backups. Kept apart from the original app's `%APPDATA%\StashOfExile2`.
+- **Tray:** `AppTray` (`tray_manager`) adds a notification-area icon whose menu has Quit. Quit removes the icon and unregisters the hotkey before the process exits.
 ### Clean Architecture rules (per feature)
 
 Dependencies point inward: `presentation -> domain <- data`. The domain layer depends on nothing else.
@@ -89,6 +90,7 @@ Dependencies point inward: `presentation -> domain <- data`. The domain layer de
 | Overlay window | `window_manager` (^0.6.0) |
 | Global hotkeys | `hotkey_manager` (^0.3.0) |
 | Win32 calls | `win32` + `ffi` |
+| Tray icon | `tray_manager` (^0.8.3) |
 
 `window_manager` 0.7 and `hotkey_manager` 0.4 need Flutter 3.50; stay on 0.6 / 0.3 until the SDK floor is raised.
 
@@ -108,6 +110,7 @@ Dependencies point inward: `presentation -> domain <- data`. The domain layer de
 
 - **Tests are required for all `poe_core` logic**: parser, query builder, trade client, rate limiter, models.
 - Parser tests are fixture-driven: each file in `test_data/items/` has an expected-output test. When a new item shape breaks the parser, add the item text as a fixture first, then fix the parser. Do not edit or delete existing fixtures except to correct them from a real in-game copy.
+- Fixture file names: `<rarity or kind>_<what is notable>.txt`, no `'` or `%` (spell out `pct`).- Collecting fixtures: run the app with `--dart-define=SAVE_CAPTURES=true` (VS Code launch config "app: save captures to test_data/items"). In debug builds only, each Ctrl+D capture is saved unchanged to `test_data/items/new_<rarity>_<name>.txt`, skipping text that is already a fixture. Review and rename the `new_*` files before committing.
 - Trade client tests use mocked HTTP responses (no live calls in tests).
 - Run `poe_core` tests with plain `dart test`.
 - Bloc tests (`bloc_test`) for each Bloc/Cubit that has non-trivial behavior.
@@ -162,3 +165,4 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 
 - Which package holds the drift database setup (`poe_core` data layer is the default, but drift's native SQLite setup on Windows may favor the app package; decide during Phase 2).
 - Git branching and commit message conventions, and CI setup.
+- Which item copy the overlay sends: plain Ctrl+C (what it sends today) or the advanced Ctrl+Alt+C (tiers, ranges, prefix/suffix headers). Most fixtures so far have the advanced format. Decide at the start of Phase 1 by comparing a plain and an advanced copy of the same item.

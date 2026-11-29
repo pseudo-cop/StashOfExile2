@@ -1,0 +1,28 @@
+Item Class: Boots
+Rarity: Rare
+Demon Tread
+Sekhema Sandals
+--------
+Quality: +20% (augmented)
+Energy Shield: 211 (augmented)
+--------
+Requires: Level 80, 104 (augmented) Int
+--------
+Sockets: S 
+--------
+Item Level: 82
+--------
+18% increased Armour, Evasion and Energy Shield (rune)
+--------
+{ Prefix Modifier "Gentian" (Tier: 2) — Mana }
++90(90-104) to maximum Mana
+{ Prefix Modifier "Cheetah's" (Tier: 2) — Speed }
+30% increased Movement Speed
+{ Prefix Modifier "Unassailable" (Tier: 1) — Energy Shield }
+94(92-100)% increased Energy Shield
+{ Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++38(36-40)% to Cold Resistance
+{ Suffix Modifier "of the Lightning" (Tier: 2) — Elemental, Lightning, Resistance }
++37(36-40)% to Lightning Resistance
+{ Suffix Modifier "of Tzteosh" (Tier: 1) — Elemental, Fire, Resistance }
++41(41-45)% to Fire Resistance

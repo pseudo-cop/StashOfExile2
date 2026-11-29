@@ -1,0 +1,8 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Cryptic Key
+--------
+Opens an unopened Strongbox allowing it to be opened an additional time
+--------
+Right click this item then left click a Strongbox to open it. May only be used once per Strongbox.
+Shift click to unstack.

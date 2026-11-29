@@ -1,0 +1,32 @@
+Item Class: Sceptres
+Rarity: Rare
+Pain Breaker
+Shrine Sceptre
+--------
+Spirit: 178 (augmented)
+--------
+Requires: Level 60, 16 (augmented) Str, 36 (augmented) Int
+--------
+Sockets: S 
+--------
+Item Level: 79
+--------
+15% increased Spirit (rune)
+--------
+Grants Skill: Level 17 Purity of Lightning
+--------
+{ Desecrated Prefix Modifier "Diplomat's" (Tier: 2) }
+32(31-34)% increased Spirit
++40(38-41) to maximum Mana
+{ Desecrated Prefix Modifier "Opalescent" (Tier: 5) — Mana }
++80(80-89) to maximum Mana
+{ Desecrated Prefix Modifier "Baron's" (Tier: 7) }
+31(27-32)% increased Spirit
+{ Desecrated Suffix Modifier "of Immortality" (Tier: 1) — Life }
+Allies in your Presence Regenerate 32.5(29.1-33) Life per second
+{ Desecrated Suffix Modifier "of Euphoria" (Tier: 2) — Mana }
+52(50-59)% increased Mana Regeneration Rate
+{ Desecrated Suffix Modifier "of the Student" (Tier: 7) — Attribute }
++11(9-12) to Intelligence
+--------
+Corrupted

@@ -1,0 +1,16 @@
+Item Class: Augment
+Rarity: Currency
+Breath of Aldur
+--------
+Stack Size: 1/10
+Rune
+--------
+Socket-bound (rune)
+--------
+Weapon: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers
+--------
+The first runes ever carved by the hand of man refused
+to cool. Aldur trekked to the highest peak of the tallest
+mountain, bringing his sword to the primordial snows.
+--------
+Place into an empty Augment Socket in a Rare Weapon to apply its effect to that item. Transforms modifiers upon socketing, further added modifiers will not be transformed. Once socketed it cannot be retrieved or replaced.
