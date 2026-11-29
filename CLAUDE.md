@@ -114,6 +114,11 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 - Cache stat/item data locally (drift) and refresh occasionally instead of fetching it on every search.
 - Do not depend on users providing a session cookie (`POESESSID`) for the core price checker. Check whether anonymous requests are enough before adding any cookie-based feature.
 
+## License
+
+- The project is **AGPL-3.0** (`LICENSE`), the same as the original Python StashOfExile2 it rebuilds. Porting code or data from the original is allowed.
+- When adding third-party code or data files (for example from RePoE, Exiled Exchange 2, Path of Building PoE2), add an entry with its source and license to `THIRD_PARTY_NOTICES.txt` in the same change. Only use sources whose license is compatible with AGPL-3.0; ask if unsure.
+
 ## Game policy constraints
 
 - Only use the clipboard and simulated keypresses to get item data. **Never read game memory, inject into the game process, or automate gameplay actions.**

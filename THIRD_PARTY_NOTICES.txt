@@ -1,0 +1,16 @@
+StashOfExile2 (Dart rebuild) is licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+
+It is a rebuild of StashOfExile2 (https://github.com/StashOfExile/StashOfExile2), which is also licensed under
+the GNU AGPL v3.0. Code and ideas ported from that project remain under the AGPL v3.0.
+
+The third-party parts listed below keep their own licences. Each entry says what was used, where it lives in this
+repository, and the licence text.
+
+------------------------------------------------------------------------------
+No third-party code or data files are included yet.
+
+When a data file or code from another project is added (for example data from RePoE, Exiled Exchange 2,
+Path of Building PoE2 or poe.ninja), add an entry here in the same change.
+
+Game data and game text belong to Grinding Gear Games and are not covered by this repository's licence.
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

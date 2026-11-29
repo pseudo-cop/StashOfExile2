@@ -37,8 +37,6 @@ The rebuild keeps the original app's strict reading of GGG's third-party tool po
 - The app never reads game memory, injects into the game process, or changes the game client.
 - Trade site requests respect its rate limits and send a descriptive User-Agent.
 
-This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Path of Exile 2 is a trademark of Grinding Gear Games.
-
 ## Requirements
 
 - Windows 10 or 11
@@ -85,3 +83,11 @@ dart run build_runner build --delete-conflicting-outputs
 ```
 
 Project rules, architecture and the roadmap are in [CLAUDE.md](CLAUDE.md).
+
+## License
+
+The code is free software under the **GNU Affero General Public License v3.0** ([LICENSE](LICENSE)), the same license as the original [StashOfExile2](https://github.com/StashOfExile/StashOfExile2). You can use, change and share it. Anything made from it must stay under the same license, with its source, including a changed version that people use over a network.
+
+Third-party code and data keep their own licenses, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Game data belongs to Grinding Gear Games and isn't covered by this license.
+
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Path of Exile 2 is a trademark of Grinding Gear Games.
