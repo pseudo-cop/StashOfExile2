@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 
@@ -14,22 +15,99 @@ class OverlayPage extends StatelessWidget {
     return BlocBuilder<OverlayCubit, OverlayViewState>(
       builder: (context, state) => switch (state) {
         OverlayHidden() || OverlayCapturing() => const SizedBox.shrink(),
-        OverlayShowingItem(:final itemText) => _Panel(
-          // A new panel per capture, so each one starts translucent.
-          key: ObjectKey(state),
-          child: Text(
-            itemText,
-            style: const TextStyle(fontFamily: 'Consolas', fontSize: 13),
-          ),
+        // A new panel per capture, so each one starts translucent; updates
+        // within a capture (searching, then prices) keep the same panel.
+        OverlayPriceCheck() => _Panel(
+          key: ValueKey(('check', state.captureId)),
+          child: PriceCheckView(state: state),
         ),
-        OverlayFailure(:final message) => _Panel(
-          key: ObjectKey(state),
+        OverlayFailure(:final message, :final captureId) => _Panel(
+          key: ValueKey(('failure', captureId)),
           child: Text(message, style: const TextStyle(fontSize: 14)),
         ),
       },
     );
   }
 }
+
+/// The price check: the item, then the search status or the prices.
+class PriceCheckView extends StatelessWidget {
+  /// Creates the view for [state].
+  const new({required this.state, super.key});
+
+  /// The price check to show.
+  final OverlayPriceCheck state;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final item = state.item;
+    final muted = TextStyle(color: theme.colorScheme.onSurfaceVariant);
+    return Column(
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
+      children: [
+        if (item.name case final name?)
+          Text(name, style: theme.textTheme.titleMedium),
+        Text(
+          item.typeLine,
+          style: item.name == null
+              ? theme.textTheme.titleMedium
+              : theme.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 8),
+        ...switch (state.status) {
+          .searching => [
+            Text('Searching ${state.league}...', style: muted),
+          ],
+          .failed => [Text(state.message ?? 'The price check failed.')],
+          .done => _prices(state.result!, theme, muted),
+        },
+        if (state.built.unmatched.isNotEmpty)
+          Padding(
+            padding: const .only(top: 6),
+            child: Text(
+              '${state.built.unmatched.length} line(s) not searched',
+              style: muted.copyWith(fontSize: 12),
+            ),
+          ),
+      ],
+    );
+  }
+
+  List<Widget> _prices(
+    TradeSearchResult result,
+    ThemeData theme,
+    TextStyle muted,
+  ) {
+    if (result.total == 0) {
+      return [Text('No listings in ${result.league}.')];
+    }
+    final groups = summarizePrices(result.listings);
+    final filters = state.built.query.stats.where((f) => !f.disabled).length;
+    return [
+      for (final (index, group) in groups.indexed)
+        Text(
+          '${formatAmount(group.amount)} ${group.currency}'
+          '${group.count > 1 ? '  x${group.count}' : ''}',
+          style: index == 0
+              ? theme.textTheme.titleLarge
+              : theme.textTheme.bodyLarge,
+        ),
+      const SizedBox(height: 6),
+      Text(
+        '${result.total} listing(s) in ${result.league}'
+        '${filters > 0 ? ' - $filters stat filter(s)' : ''}',
+        style: muted.copyWith(fontSize: 12),
+      ),
+    ];
+  }
+}
+
+/// `2.0` as `2`, `0.5` as `0.5`.
+String formatAmount(double amount) => amount == amount.truncateToDouble()
+    ? amount.toInt().toString()
+    : amount.toString();
 
 /// The panel's opacity until the mouse first moves over it, so a fresh
 /// overlay does not hide much of the game.

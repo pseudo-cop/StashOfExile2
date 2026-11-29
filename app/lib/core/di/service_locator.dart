@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/core/config/trade_config.dart';
 import 'package:stashofexile2/core/platform/app_paths.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
 import 'package:stashofexile2/features/item_capture/platform/recording_item_text_source.dart';
@@ -50,9 +51,17 @@ void configureDependencies() {
     ..registerFactory(() => CaptureItemText(getIt()))
     ..registerFactory(() => LoadStatData(getIt()))
     ..registerFactory(() => SearchListings(getIt()))
+    // Keeps the trade data and stat matcher in memory: one per app.
+    ..registerLazySingleton(() => PreparePriceCheck(loadStatData: getIt()))
     // Cubits.
     ..registerLazySingleton(
-      () => OverlayCubit(captureItemText: getIt(), window: getIt()),
+      () => OverlayCubit(
+        captureItemText: getIt(),
+        preparePriceCheck: getIt(),
+        searchListings: getIt(),
+        window: getIt(),
+        league: defaultTradeLeague,
+      ),
     );
 }
 
