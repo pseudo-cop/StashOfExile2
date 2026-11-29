@@ -159,10 +159,10 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 - **Version control:** all code lives in git, including every future feature. Conventions (branching, commit message style) and CI are still to be settled.
 - **Lints:** `very_good_analysis`, plus `strict-casts`, `strict-inference` and `strict-raw-types` in `analysis_options.yaml`.
 - **Generated code is not committed.** `*.g.dart` and `*.freezed.dart` are in `.gitignore`; run `build_runner` after checkout.
+- **Item copy:** the overlay sends the game's advanced copy, **Ctrl+Alt+C**, so every capture carries modifier kinds, tiers, tags and roll ranges whatever the player's settings. The parser targets that format, and stays fail-soft for text without those headers.
 - **Dependency injection:** `get_it`. Registration happens in the composition root in `app/lib/core`; `poe_core` does not depend on `get_it`.
 
 ## Open decisions (not yet decided)
 
 - Which package holds the drift database setup (`poe_core` data layer is the default, but drift's native SQLite setup on Windows may favor the app package; decide during Phase 2).
 - Git branching and commit message conventions, and CI setup.
-- Which item copy the overlay sends: plain Ctrl+C (what it sends today) or the advanced Ctrl+Alt+C (tiers, ranges, prefix/suffix headers). Most fixtures so far have the advanced format. Decide at the start of Phase 1 by comparing a plain and an advanced copy of the same item.
