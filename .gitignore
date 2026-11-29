@@ -50,3 +50,6 @@ app.*.map.json
 # Generated code (regenerate with: dart run build_runner build --delete-conflicting-outputs)
 *.g.dart
 *.freezed.dart
+
+# Release packages (app/windows/installer/package.ps1)
+/dist/

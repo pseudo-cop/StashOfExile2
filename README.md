@@ -2,7 +2,18 @@
 
 A Windows desktop companion and overlay for **Path of Exile 2**, rebuilt in Dart and Flutter.
 
-> **Status: early development.** Nothing here is usable yet. For the working app, use the current [StashOfExile2](https://github.com/StashOfExile/StashOfExile2) release.
+> **Status: early development (0.1.0).** The price check overlay works; everything else from the original app is still to come. For the full app, use the current [StashOfExile2](https://github.com/StashOfExile/StashOfExile2) release.
+
+## Install
+
+Download the latest version from [Releases](https://github.com/pseudo-cop/StashOfExile2/releases):
+
+- **`StashOfExile2-<version>-setup.exe`**: the installer. It installs for your Windows user only (no administrator rights), adds a Start menu entry and an uninstaller.
+- **`StashOfExile2-<version>-windows-x64.zip`**: the portable version. Unzip it anywhere and run `stashofexile2.exe`.
+
+The builds are not code-signed yet, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**.
+
+Using it: run Path of Exile 2 in windowed fullscreen, hover an item and press **Ctrl+D** for its prices, or **Ctrl+Alt+D** to adjust the search before it runs. The app lives in the notification area (tray); right-click its icon and choose **Quit** to close it. Logs and the trade data cache are in `%LOCALAPPDATA%\StashOfExile2Dart`.
 
 ## What this is
 
@@ -94,6 +105,26 @@ Generated code (`*.g.dart`, `*.freezed.dart`) is not committed. After checkout, 
 ```sh
 dart run build_runner build --delete-conflicting-outputs
 ```
+
+### Releasing
+
+The version lives in `app/pubspec.yaml` (`version: 0.1.0+1`). To publish a release:
+
+1. Raise the version in `app/pubspec.yaml`, and the User-Agent in `packages/poe_core/lib/src/core/network/trade_dio.dart`, and merge that to `main`.
+2. Tag `main` and push the tag:
+
+   ```sh
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+The [Release workflow](.github/workflows/release.yml) then analyzes, tests, builds the zip and the installer, and publishes a GitHub Release with both. The tag must match the pubspec version. To build the packages locally (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer; `-SkipInstaller` makes only the zip):
+
+```powershell
+./app/windows/installer/package.ps1
+```
+
+They are written to `dist/`.
 
 Project rules, architecture and the roadmap are in [CLAUDE.md](CLAUDE.md).
 

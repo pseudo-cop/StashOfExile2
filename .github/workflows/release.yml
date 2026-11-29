@@ -1,0 +1,135 @@
+# Builds the Windows packages and publishes a GitHub Release.
+#
+# Push a tag that matches app/pubspec.yaml's version, for example v0.1.0:
+#   git tag v0.1.0 && git push origin v0.1.0
+# A pull request that changes the packaging, or running it by hand
+# (workflow_dispatch), builds and tests the packages and keeps them as a
+# workflow artifact, without publishing a release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - app/windows/installer/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      FLUTTER_VERSION: 3.47.9
+      FLUTTER_ROOT_DIR: C:\flutter
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Flutter SDK
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.FLUTTER_ROOT_DIR }}
+          key: flutter-${{ env.FLUTTER_VERSION }}-windows
+
+      - name: Install Flutter ${{ env.FLUTTER_VERSION }}
+        run: |
+          if (-not (Test-Path "$env:FLUTTER_ROOT_DIR\bin\flutter.bat")) {
+            git clone --depth 1 --branch $env:FLUTTER_VERSION `
+              https://github.com/flutter/flutter.git $env:FLUTTER_ROOT_DIR
+          }
+          "$env:FLUTTER_ROOT_DIR\bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      - name: Flutter version
+        run: |
+          flutter config --no-analytics
+          flutter --version
+
+      - name: Read the version
+        id: version
+        run: |
+          $line = Select-String -Path app/pubspec.yaml -Pattern '^version:\s*(\d+\.\d+\.\d+)'
+          $version = $line.Matches[0].Groups[1].Value
+          "version=$version" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match app/pubspec.yaml version $version (expected v$version)."
+          }
+          Write-Host "Version $version"
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Generate code
+        run: |
+          Push-Location packages/poe_core
+          dart run build_runner build --delete-conflicting-outputs
+          if ($LASTEXITCODE -ne 0) { throw 'build_runner failed in poe_core' }
+          Pop-Location
+          Push-Location app
+          dart run build_runner build
+          if ($LASTEXITCODE -ne 0) { throw 'build_runner failed in app' }
+          Pop-Location
+
+      - name: Analyze
+        run: |
+          Push-Location packages/poe_core
+          dart analyze --fatal-infos
+          if ($LASTEXITCODE -ne 0) { throw 'dart analyze failed' }
+          Pop-Location
+          Push-Location app
+          flutter analyze --fatal-infos
+          if ($LASTEXITCODE -ne 0) { throw 'flutter analyze failed' }
+          Pop-Location
+
+      - name: Test
+        run: |
+          Push-Location packages/poe_core
+          dart test
+          if ($LASTEXITCODE -ne 0) { throw 'poe_core tests failed' }
+          Pop-Location
+          Push-Location app
+          flutter test
+          if ($LASTEXITCODE -ne 0) { throw 'app tests failed' }
+          Pop-Location
+
+      - name: Install Inno Setup
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
+          }
+
+      - name: Build packages
+        run: ./app/windows/installer/package.ps1
+
+      - name: Keep the packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: StashOfExile2-${{ steps.version.outputs.version }}-windows
+          path: |
+            dist/*.zip
+            dist/*.exe
+          if-no-files-found: error
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            "dist/StashOfExile2-$env:VERSION-windows-x64.zip" `
+            "dist/StashOfExile2-$env:VERSION-setup.exe" `
+            --title "StashOfExile2 $env:VERSION" `
+            --generate-notes

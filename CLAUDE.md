@@ -155,12 +155,12 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 
 ## Roadmap
 
-0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text. *(Done; not yet tested inside the game.)*
+0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text. *(Done; tested in game.)*
 1. Item parser in `poe_core`, with 30+ real fixtures. *(Done: `ItemTextParser` / `ParseItemText`, 95 fixtures with goldens. Not structured yet: slot-specific effects such as `Shields: …` on runes and idols are plain properties; flask and charm effect lines are kept as text.)*
 2. Stat data cache and trade query builder. *(2a done: trade stats, items and leagues downloaded from `/api/trade2/data/*`, cached in SQLite, refreshed after 24 h, offline fallback to the cache. 2b done: `StatMatcher` maps modifier lines to trade stat ids and `BaseTypeResolver` finds an item's base or unique; 221 of 223 fixture modifier lines matched (99.1%), the 2 left have no trade stat. `dart run tool/match_fixtures.dart <copy of cache.db>` reports the coverage. 2c done: `BuildTradeQuery` turns a parsed item into a `TradeSearchQuery`, and `toSearchRequestDto` into the site's request body; `dart run tool/build_queries.dart <cache.db> [fixture]` prints them.)*
 3. Trade client with rate limiting. *(Done: `SearchListings` / `TradeSearchRepositoryImpl` search, then fetch the cheapest listings; `dart run tool/price_fixture.dart <cache.db> <fixture> [league]` prices a fixture live.)*
-4. Price checker MVP: hotkey -> price in the overlay. *(Done: Ctrl+D shows the item, "Searching…", then grouped prices and the listing count, with messages for non-items, missing trade data, no listings, rate limits and network errors. Ctrl+Alt+D opens the editable search form.)*
-5. Daily-use polish: settings, league handling, mod-filter toggles, installer, auto-update.
+4. Price checker MVP: hotkey -> price in the overlay. *(Done: Ctrl+D shows the item, "Searching…", then grouped prices and the listing count, with messages for non-items, missing trade data, no listings, rate limits and network errors. Ctrl+Alt+D opens the editable search form. Tested in game.)*
+5. Daily-use polish: settings, league handling, mod-filter toggles, installer, auto-update. *(Installer done: tagged releases publish a zip and an Inno Setup installer, see Decided.)*
 6. More features (currency exchange, cheaper price paths like poe.ninja, crafting helpers).
 
 ## Decided
@@ -172,8 +172,9 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 - **Database:** drift lives entirely in `poe_core` (`core/database/cache_database.dart`). `sqlite3` 3.x bundles SQLite through build hooks (`sqlite3.dll` ships with the app; `dart test` works too), so no Flutter plugin is needed. The app only opens the file: `%LOCALAPPDATA%\StashOfExile2Dart\cache.db`. Bump `schemaVersion` and add an `onUpgrade` step for every schema change; cache tables may simply be rebuilt.
 - **Item copy:** the overlay sends the game's advanced copy, **Ctrl+Alt+C**, so every capture carries modifier kinds, tiers, tags and roll ranges whatever the player's settings. The parser targets that format, and stays fail-soft for text without those headers.
 - **Trade league:** price checks search **Forbidden Rites** (`app/lib/core/config/trade_config.dart`) until a league setting exists.
+- **Versioning and releases:** the app version is `version:` in `app/pubspec.yaml` (semver, starting at 0.1.0); the trade User-Agent (`defaultTradeUserAgent`) carries the same version. Pushing a tag `v<version>` runs `.github/workflows/release.yml` on a Windows runner: analyze, test, then `app/windows/installer/package.ps1` builds a portable zip and an Inno Setup installer (`app/windows/installer/stashofexile2.iss`, per-user install, fixed `AppId`: never change it) and publishes both as a GitHub Release. The workflow fails if the tag and the pubspec version differ. Builds are not code-signed. MSIX is not used for now.
 - **Dependency injection:** `get_it`. Registration happens in the composition root in `app/lib/core`; `poe_core` does not depend on `get_it`.
 
 ## Open decisions (not yet decided)
 
-- Git branching and commit message conventions, and CI setup.
+- Git branching and commit message conventions, and CI on pull requests (only the release workflow exists).
