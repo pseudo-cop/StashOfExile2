@@ -1,0 +1,111 @@
+import 'package:poe_core/src/features/item_parser/domain/entities/parsed_item.dart';
+import 'package:poe_core/src/features/stat_data/domain/entities/stat_data.dart';
+import 'package:poe_core/src/features/trade_query/domain/entities/stat_match.dart';
+import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_query.dart';
+
+/// Turns a parsed item and its matched stats into a [TradeSearchQuery].
+///
+/// Defaults, per kind of item:
+/// - Unique: name and base type; its modifiers are added as switched-off
+///   filters the user can turn on.
+/// - Normal, magic, rare equipment: base type, any non-unique rarity, and a
+///   filter per matched modifier line with [rollFraction] of the item's roll
+///   as the bound. Rune lines are switched off: runes can be replaced.
+/// - Anything else (currency, gems, and so on): base type only.
+///
+/// The corrupted state of equipment and uniques is copied from the item.
+class TradeQueryBuilder {
+  /// Creates the builder. [rollFraction] is the share of each roll used as
+  /// the filter bound, so similar items are found too.
+  const new({this.rollFraction = 0.9});
+
+  /// The share of the item's roll used as the filter bound.
+  final double rollFraction;
+
+  static const Set<ItemRarity> _equipmentRarities = {
+    ItemRarity.normal,
+    ItemRarity.magic,
+    ItemRarity.rare,
+  };
+
+  /// Builds the search for [item]. [baseType] is the item's resolved base
+  /// type, and [matches] its matched modifier lines.
+  BuiltTradeQuery build(
+    ParsedItem item, {
+    required TradeItemEntry? baseType,
+    required StatMatchResult matches,
+  }) {
+    if (item.rarity == ItemRarity.unique) {
+      return BuiltTradeQuery(
+        query: TradeSearchQuery(
+          name: baseType?.name ?? item.name,
+          type: baseType?.type ?? item.typeLine,
+          rarity: .unique,
+          corrupted: item.isCorrupted,
+          stats: [
+            for (final match in matches.matched)
+              _filter(match, disabled: true),
+          ],
+        ),
+        unmatched: matches.unmatched,
+        isBaseTypeKnown: baseType != null,
+      );
+    }
+
+    if (_equipmentRarities.contains(item.rarity)) {
+      // A magic item's name carries its affixes, so without a resolved base
+      // type there is no type to search for.
+      final type =
+          baseType?.type ??
+          (item.rarity == ItemRarity.magic ? null : item.typeLine);
+      return BuiltTradeQuery(
+        query: TradeSearchQuery(
+          type: type,
+          rarity: .nonUnique,
+          corrupted: item.isCorrupted,
+          stats: [
+            for (final match in matches.matched)
+              _filter(match, disabled: match.modifier.kind == .rune),
+          ],
+        ),
+        unmatched: matches.unmatched,
+        isBaseTypeKnown: baseType != null,
+      );
+    }
+
+    return BuiltTradeQuery(
+      query: TradeSearchQuery(type: baseType?.type ?? item.typeLine),
+      isBaseTypeKnown: baseType != null,
+    );
+  }
+
+  StatFilter _filter(MatchedStat match, {required bool disabled}) {
+    final value = _itemValue(match.values);
+    final bound = value == null ? null : _bound(value);
+    return StatFilter(
+      id: match.stat.id,
+      text: match.stat.text,
+      itemValue: value,
+      min: bound != null && value! >= 0 ? bound : null,
+      max: bound != null && value! < 0 ? bound : null,
+      disabled: disabled,
+    );
+  }
+
+  /// The value the trade site compares: the single number, or the average
+  /// of a range like `Adds 1 to 69`.
+  static double? _itemValue(List<double> values) => values.isEmpty
+      ? null
+      : values.reduce((a, b) => a + b) / values.length;
+
+  /// [rollFraction] of [value], rounded toward zero so the bound never
+  /// excludes the item itself: whole numbers stay whole, others keep one
+  /// decimal.
+  double _bound(double value) {
+    final scaled = value * rollFraction;
+    if (value == value.truncateToDouble()) {
+      return scaled.truncateToDouble();
+    }
+    return (scaled * 10).truncateToDouble() / 10;
+  }
+}

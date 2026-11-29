@@ -1,0 +1,35 @@
+import 'package:poe_core/src/features/item_parser/domain/entities/parsed_item.dart';
+import 'package:poe_core/src/features/stat_data/domain/entities/stat_data.dart';
+import 'package:poe_core/src/features/trade_query/domain/base_type_resolver.dart';
+import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_query.dart';
+import 'package:poe_core/src/features/trade_query/domain/stat_matcher.dart';
+import 'package:poe_core/src/features/trade_query/domain/trade_query_builder.dart';
+
+/// Builds the trade search for a parsed item: resolves its base type,
+/// matches its modifier lines to trade stats, and applies the builder's
+/// defaults.
+class BuildTradeQuery {
+  /// Creates the use case over the trade reference data.
+  ///
+  /// Building the matcher indexes every stat, so create this once per
+  /// [StatData] and reuse it.
+  new(
+    StatData data, {
+    this._builder = const TradeQueryBuilder(),
+  }) : _resolver = BaseTypeResolver(data.items),
+       _matcher = StatMatcher(data.stats);
+
+  final BaseTypeResolver _resolver;
+  final StatMatcher _matcher;
+  final TradeQueryBuilder _builder;
+
+  /// Builds the search for [item].
+  BuiltTradeQuery call(ParsedItem item) {
+    final baseType = _resolver.resolve(item);
+    return _builder.build(
+      item,
+      baseType: baseType,
+      matches: _matcher.match(item, baseType: baseType),
+    );
+  }
+}

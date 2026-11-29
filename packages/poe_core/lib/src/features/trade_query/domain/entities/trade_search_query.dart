@@ -1,0 +1,110 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:poe_core/src/features/trade_query/domain/entities/stat_match.dart';
+
+part 'trade_search_query.freezed.dart';
+
+/// A trade search, independent of the trade site's JSON: what the overlay
+/// shows as editable filters and what the trade client sends.
+@freezed
+abstract class TradeSearchQuery with _$TradeSearchQuery {
+  /// Creates a search.
+  const factory({
+    /// Which listings to include.
+    @Default(ListingStatus.securable) ListingStatus status,
+
+    /// The unique's name, such as `Kalandra's Touch`.
+    String? name,
+
+    /// The base type, such as `Ring`.
+    String? type,
+
+    /// The rarity filter.
+    RarityFilter? rarity,
+
+    /// Whether the item must be corrupted (true), must not be (false), or
+    /// either (null).
+    bool? corrupted,
+
+    /// The stat filters, in the item's modifier order.
+    @Default(<StatFilter>[]) List<StatFilter> stats,
+  }) = _TradeSearchQuery;
+}
+
+/// Which listings a search includes (`status` on the trade site).
+enum ListingStatus {
+  /// Instant buyout listings: the trade site's own default.
+  securable,
+
+  /// Sellers who are online.
+  online,
+
+  /// Sellers who are online in the league.
+  onlineLeague,
+
+  /// Every listing that is still available.
+  available,
+
+  /// Every listing.
+  any,
+}
+
+/// The trade site's rarity filter.
+enum RarityFilter {
+  /// Normal items.
+  normal,
+
+  /// Magic items.
+  magic,
+
+  /// Rare items.
+  rare,
+
+  /// Unique items.
+  unique,
+
+  /// Any rarity except unique.
+  nonUnique,
+}
+
+/// One stat filter, such as `# to maximum Life` with a minimum of 90.
+@freezed
+abstract class StatFilter with _$StatFilter {
+  /// Creates a stat filter.
+  const factory({
+    /// The trade stat id, such as `explicit.stat_3299347043`.
+    required String id,
+
+    /// The trade stat text, such as `# to maximum Life`, for display.
+    required String text,
+
+    /// The lowest value to search for.
+    double? min,
+
+    /// The highest value to search for.
+    double? max,
+
+    /// Whether the filter is switched off: kept in the query so the user can
+    /// turn it on, but not applied.
+    @Default(false) bool disabled,
+
+    /// The item's own value for this stat, for display.
+    double? itemValue,
+  }) = _StatFilter;
+}
+
+/// A built search and the item lines it could not turn into filters.
+@freezed
+abstract class BuiltTradeQuery with _$BuiltTradeQuery {
+  /// Creates the result.
+  const factory({
+    /// The search.
+    required TradeSearchQuery query,
+
+    /// Modifier lines with no trade stat; they are not in the search.
+    @Default(<UnmatchedLine>[]) List<UnmatchedLine> unmatched,
+
+    /// Whether the item's base type was found in the trade data. When
+    /// false, a magic item's search has no type.
+    @Default(true) bool isBaseTypeKnown,
+  }) = _BuiltTradeQuery;
+}
