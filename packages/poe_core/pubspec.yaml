@@ -1,0 +1,12 @@
+name: poe_core
+description: Pure Dart core for the PoE2 price checker (domain and data layers).
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.7
+
+resolution: workspace
+dev_dependencies:
+  test: ^1.31.1
+  very_good_analysis: ^11.0.0

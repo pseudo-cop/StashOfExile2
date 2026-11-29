@@ -89,6 +89,7 @@ Planned for the overlay work (verify current plugin state before relying on them
 ## Code rules
 
 - **Strict lints.** Enable strict analyzer modes (`strict-casts`, `strict-inference`, `strict-raw-types`) on top of `very_good_analysis`. Fix lint warnings; do not silence them with `// ignore:` unless there is a written reason in the same line.
+- **Use modern Dart syntax wherever it applies.** For example, dot shorthands (`padding: .all(8)`, `mainAxisAlignment: .center`, `color: .fromARGB(...)`), `new` constructor shorthand (`const new({super.key})`), switch expressions, patterns and records. Run `dart fix --apply` to pick up migrations the analyzer suggests.
 - **Models are immutable** (freezed). Never mutate a model in place.
 - **Generated code** (`*.freezed.dart`, `*.g.dart`, drift output): never edit by hand. Regenerate with `dart run build_runner build --delete-conflicting-outputs`.
 - **Error handling:** `poe_core` throws typed exceptions (for example a rate-limit exception, an API error exception, a parse exception). Blocs catch them and map them to explicit error states. Do not swallow exceptions silently. Do not let raw exceptions reach widgets.
@@ -112,6 +113,11 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 - **Respect rate limits.** Read the rate-limit headers from responses and drive the request queue from them. Do not hard-code delays as the only protection. Never retry in a tight loop.
 - Cache stat/item data locally (drift) and refresh occasionally instead of fetching it on every search.
 - Do not depend on users providing a session cookie (`POESESSID`) for the core price checker. Check whether anonymous requests are enough before adding any cookie-based feature.
+
+## License
+
+- The project is **AGPL-3.0** (`LICENSE`), the same as the original Python StashOfExile2 it rebuilds. Porting code or data from the original is allowed.
+- When adding third-party code or data files (for example from RePoE, Exiled Exchange 2, Path of Building PoE2), add an entry with its source and license to `THIRD_PARTY_NOTICES.txt` in the same change. Only use sources whose license is compatible with AGPL-3.0; ask if unsure.
 
 ## Game policy constraints
 
