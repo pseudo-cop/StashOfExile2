@@ -80,5 +80,43 @@ void main() {
       ],
       verify: (_) => expect(window.hidden, 1),
     );
+
+    group('mouse over the panel', () {
+      test('makes the window clickable, then click-through again', () async {
+        final cubit = build();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+
+        cubit
+          ..setPointerOverPanel(isOver: true)
+          ..setPointerOverPanel(isOver: true)
+          ..setPointerOverPanel(isOver: false);
+
+        expect(window.clickable, [true, false]);
+      });
+
+      test('is ignored while the overlay is hidden', () {
+        final cubit = build();
+        addTearDown(cubit.close);
+
+        cubit.setPointerOverPanel(isOver: true);
+
+        expect(window.clickable, isEmpty);
+      });
+
+      test('pauses auto-hide until the mouse leaves', () async {
+        final cubit = build(autoHide: const Duration(milliseconds: 20));
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+
+        cubit.setPointerOverPanel(isOver: true);
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+        expect(cubit.state, isA<OverlayShowingItem>());
+
+        cubit.setPointerOverPanel(isOver: false);
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+        expect(cubit.state, const OverlayHidden());
+      });
+    });
   });
 }

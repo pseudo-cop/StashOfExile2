@@ -22,6 +22,9 @@ class FakeOverlayWindow implements OverlayWindow {
   /// How often the overlay was hidden.
   int hidden = 0;
 
+  /// Every `setClickable` value, in order.
+  final clickable = <bool>[];
+
   @override
   void initialize() {}
 
@@ -30,4 +33,7 @@ class FakeOverlayWindow implements OverlayWindow {
 
   @override
   void hide() => hidden++;
+
+  @override
+  void setClickable({required bool clickable}) => this.clickable.add(clickable);
 }

@@ -42,15 +42,40 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     }
 
     _window.showNearCursor();
-    _hideTimer = Timer(autoHide, hide);
+    _isPointerOverPanel = false;
+    _startHideTimer();
   }
 
-  /// Hides the overlay.
+  bool _isPointerOverPanel = false;
+
+  /// Call when the mouse enters ([isOver] true) or leaves the panel.
+  ///
+  /// While the mouse is over the panel, the window accepts clicks (for the
+  /// close button) and the auto-hide is paused; it restarts in full when the
+  /// mouse leaves.
+  void setPointerOverPanel({required bool isOver}) {
+    if (state is OverlayHidden || isOver == _isPointerOverPanel) return;
+    _isPointerOverPanel = isOver;
+    _window.setClickable(clickable: isOver);
+    if (isOver) {
+      _hideTimer?.cancel();
+    } else {
+      _startHideTimer();
+    }
+  }
+
+  /// Hides the overlay, for example from its close button.
   void hide() {
     _hideTimer?.cancel();
     _hideTimer = null;
+    _isPointerOverPanel = false;
     _window.hide();
     emit(const OverlayHidden());
+  }
+
+  void _startHideTimer() {
+    _hideTimer?.cancel();
+    _hideTimer = Timer(autoHide, hide);
   }
 
   @override

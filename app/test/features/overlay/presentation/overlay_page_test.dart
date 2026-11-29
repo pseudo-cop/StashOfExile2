@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_page.dart';
+import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 
 import '../../../helpers/fakes.dart';
 
@@ -57,6 +58,18 @@ void main() {
 
       expect(find.textContaining('Nothing was copied'), findsOneWidget);
       cubit.hide();
+    });
+
+    testWidgets('the close button hides the overlay', (tester) async {
+      await pumpPage(tester);
+      await cubit.captureItem();
+      await tester.pump();
+
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pump();
+
+      expect(cubit.state, const OverlayHidden());
+      expect(find.byType(Text), findsNothing);
     });
   });
 }

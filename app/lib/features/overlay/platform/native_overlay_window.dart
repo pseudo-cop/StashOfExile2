@@ -52,9 +52,7 @@ class NativeOverlayWindow implements OverlayWindow {
       ..isNonActivating = true
       ..backgroundColor = Colors.transparent.toNative()
       ..setSize(size.toNative(), false);
-    if (!_window.setIgnoreMouseEvents(true, false)) {
-      _log.warning('Could not make the overlay click-through');
-    }
+    setClickable(clickable: false);
     _checkExtendedStyles();
   }
 
@@ -92,7 +90,20 @@ class NativeOverlayWindow implements OverlayWindow {
   }
 
   @override
-  void hide() => _window.hide();
+  void hide() {
+    _window.hide();
+    setClickable(clickable: false);
+  }
+
+  @override
+  void setClickable({required bool clickable}) {
+    // Click-through keeps forwarding mouse movement (`forward: true`), so
+    // Flutter's MouseRegion still sees the cursor enter and leave the panel.
+    final ok = clickable
+        ? _window.setIgnoreMouseEvents(false, false)
+        : _window.setIgnoreMouseEvents(true, true);
+    if (!ok) _log.warning('Could not set the overlay clickable: $clickable');
+  }
 
   /// Places the overlay right of the cursor, or left of it when there is no
   /// room, kept inside the work area of the cursor's monitor. Physical pixels.
