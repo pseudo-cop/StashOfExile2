@@ -47,6 +47,11 @@ test_data/items/                 # Real in-game item texts used as parser fixtur
 - **State management:** Bloc / Cubit (`flutter_bloc`). UI widgets read state from Blocs and send events or call Cubit methods. No business logic in widgets.
 - **Data flow:** hotkey -> copy item -> `poe_core` parser -> query builder -> trade client -> Bloc state -> overlay UI.
 - **Overlay:** implemented in Dart by setting Win32 window styles on the Flutter window (`window_manager` for window options, `win32` via FFI for extended styles). No separate overlay framework or process. The overlay must be transparent, always on top, click-through, and must never steal keyboard focus from the game (`WS_EX_NOACTIVATE`, show without activating).
+  - `window_manager` 0.6 is built on `nativeapi`: use its native API (`WindowManager.instance.getCurrent()`), not the deprecated `legacy.dart` bridge. It sets the overlay styles itself (`isNonActivating`, `isFocusable`, `setIgnoreMouseEvents`, `showInactive`, a transparent `backgroundColor`).
+  - `win32` covers what `nativeapi` does not: `SendInput` for the game's copy shortcut, `GetClipboardSequenceNumber`, positioning in physical pixels, and checking the extended styles at startup (logged).
+  - The runner (`app/windows/runner/flutter_window.cpp`) does not show the window on the first frame; Dart shows it on the hotkey.
+- **Hotkey:** Ctrl+D (the original app's price check key) via `hotkey_manager`. Windows auto-repeats global hotkeys while held, so every hotkey goes through `SinglePressGate` (poe_core) to keep one action per physical key press.
+- **Logs:** `%LOCALAPPDATA%\StashOfExile2Dart\logs\app.log`, rotated at 1 MB with 3 backups. Kept apart from the original app's `%APPDATA%\StashOfExile2`.
 ### Clean Architecture rules (per feature)
 
 Dependencies point inward: `presentation -> domain <- data`. The domain layer depends on nothing else.
@@ -81,8 +86,11 @@ Dependencies point inward: `presentation -> domain <- data`. The domain layer de
 | Logging | `logging` |
 | Dependency injection | `get_it` (app only) |
 | Lints | `very_good_analysis` |
+| Overlay window | `window_manager` (^0.6.0) |
+| Global hotkeys | `hotkey_manager` (^0.3.0) |
+| Win32 calls | `win32` + `ffi` |
 
-Planned for the overlay work (verify current plugin state before relying on them): `window_manager`, `hotkey_manager`, `win32`.
+`window_manager` 0.7 and `hotkey_manager` 0.4 need Flutter 3.50; stay on 0.6 / 0.3 until the SDK floor is raised.
 
 **Do not add any dependency (including dev dependencies) without asking first.**
 
@@ -134,7 +142,7 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 
 ## Roadmap
 
-0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text.
+0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text. *(Done; not yet tested inside the game.)*
 1. Item parser in `poe_core`, with 30+ real fixtures.
 2. Stat data cache and trade query builder.
 3. Trade client with rate limiting.

@@ -1,0 +1,118 @@
+import 'dart:ffi' hide Size;
+import 'dart:math' as math;
+
+import 'package:ffi/ffi.dart';
+import 'package:flutter/material.dart';
+import 'package:logging/logging.dart';
+import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
+import 'package:win32/win32.dart';
+import 'package:window_manager/window_manager.dart';
+
+/// [OverlayWindow] on top of `window_manager` (window options) and `win32`
+/// (positioning in physical pixels, and checking the extended styles).
+class NativeOverlayWindow implements OverlayWindow {
+  /// Creates the overlay window controller. [size] is in logical pixels.
+  new({this.size = const Size(440, 560)});
+
+  /// Size of the overlay window, in logical pixels.
+  final Size size;
+
+  /// Gap between the cursor and the overlay, in physical pixels.
+  static const _cursorGap = 16;
+
+  static final _log = Logger('overlay');
+
+  late final Window _window;
+  late final HWND _hwnd;
+
+  @override
+  void initialize() {
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      throw StateError('No native window: the Flutter view has no window.');
+    }
+    _window = window
+      ..setFrameless(true)
+      ..isResizable = false
+      ..isVisibleInTaskbar = false
+      ..isAlwaysOnTop = true
+      ..isFocusable = false
+      ..isNonActivating = true
+      ..backgroundColor = Colors.transparent.toNative()
+      ..setSize(size.toNative(), false);
+    if (!_window.setIgnoreMouseEvents(true, false)) {
+      _log.warning('Could not make the overlay click-through');
+    }
+    _hwnd = HWND(_window.nativeObject);
+    _checkExtendedStyles();
+  }
+
+  @override
+  void showNearCursor() {
+    final (x, y) = _positionNearCursor();
+    final moved = SetWindowPos(
+      _hwnd,
+      HWND_TOPMOST,
+      x,
+      y,
+      0,
+      0,
+      SWP_NOSIZE | SWP_NOACTIVATE,
+    );
+    if (!moved.value) _log.warning('SetWindowPos failed: ${moved.error}');
+    _window.showInactive();
+  }
+
+  @override
+  void hide() => _window.hide();
+
+  /// Places the overlay right of the cursor, or left of it when there is no
+  /// room, kept inside the work area of the cursor's monitor. Physical pixels.
+  (int, int) _positionNearCursor() {
+    return using((arena) {
+      final cursor = arena<POINT>();
+      GetCursorPos(cursor);
+      final windowRect = arena<RECT>();
+      GetWindowRect(_hwnd, windowRect);
+      final width = windowRect.ref.right - windowRect.ref.left;
+      final height = windowRect.ref.bottom - windowRect.ref.top;
+
+      final info = arena<MONITORINFO>()..ref.cbSize = sizeOf<MONITORINFO>();
+      final monitor = MonitorFromPoint(cursor.ref, MONITOR_DEFAULTTONEAREST);
+      if (!GetMonitorInfo(monitor, info)) {
+        return (cursor.ref.x + _cursorGap, cursor.ref.y);
+      }
+      final work = info.ref.rcWork;
+
+      var x = cursor.ref.x + _cursorGap;
+      if (x + width > work.right) x = cursor.ref.x - _cursorGap - width;
+      x = math.max(work.left, x);
+      final lowestTop = math.max(work.top, work.bottom - height);
+      final y = math.min(
+        math.max(work.top, cursor.ref.y - height ~/ 4),
+        lowestTop,
+      );
+      return (x, y);
+    });
+  }
+
+  /// Logs whether the overlay styles took effect, for the Phase 0 spike.
+  void _checkExtendedStyles() {
+    final exStyle = WINDOW_EX_STYLE(GetWindowLongPtr(_hwnd, GWL_EXSTYLE).value);
+    final styles = {
+      'WS_EX_NOACTIVATE': exStyle.has(WS_EX_NOACTIVATE),
+      'WS_EX_TRANSPARENT': exStyle.has(WS_EX_TRANSPARENT),
+      'WS_EX_LAYERED': exStyle.has(WS_EX_LAYERED),
+      'WS_EX_TOPMOST': exStyle.has(WS_EX_TOPMOST),
+    };
+    final missing = [
+      for (final MapEntry(:key, :value) in styles.entries)
+        if (!value) key,
+    ];
+    if (missing.isEmpty) {
+      _log.info('Overlay window styles OK: ${styles.keys.join(', ')}');
+    } else {
+      _log.warning('Overlay window is missing ${missing.join(', ')}');
+    }
+  }
+}
