@@ -100,6 +100,8 @@ class SearchFormView extends StatelessWidget {
                   cubit.setStatEnabled(index, enabled: enabled),
               onMin: (min) => cubit.setStatMin(index, min),
               onMax: (max) => cubit.setStatMax(index, max),
+              onOriginRequired: (required) =>
+                  cubit.setStatOriginRequired(index, required: required),
             ),
         ],
         if (state.built.unmatched.isNotEmpty)
@@ -299,6 +301,7 @@ class _StatRow extends StatelessWidget {
     required this.onEnabled,
     required this.onMin,
     required this.onMax,
+    required this.onOriginRequired,
     super.key,
   });
 
@@ -306,6 +309,7 @@ class _StatRow extends StatelessWidget {
   final ValueChanged<bool> onEnabled;
   final ValueChanged<double?> onMin;
   final ValueChanged<double?> onMax;
+  final ValueChanged<bool> onOriginRequired;
 
   @override
   Widget build(BuildContext context) {
@@ -316,24 +320,7 @@ class _StatRow extends StatelessWidget {
         children: [
           _Check(value: !filter.disabled, onChanged: onEnabled),
           const SizedBox(width: 6),
-          Expanded(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: filter.text),
-                  if (filter.itemValue case final value?)
-                    TextSpan(
-                      text: '   ${_format(value)}',
-                      style: const TextStyle(
-                        color: AppColors.gold,
-                        fontWeight: .w600,
-                      ),
-                    ),
-                ],
-              ),
-              style: TextStyle(fontSize: 12.5, height: 1.3, color: color),
-            ),
-          ),
+          Expanded(child: _statText(color)),
           const SizedBox(width: 8),
           _NumberField(
             key: const Key('min'),
@@ -352,6 +339,99 @@ class _StatRow extends StatelessWidget {
       ),
     );
   }
+
+  /// The stat text with the item's value, and the origin choice under it
+  /// for a fractured or desecrated modifier.
+  Widget _statText(Color color) {
+    final text = Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: filter.text),
+          if (filter.itemValue case final value?)
+            TextSpan(
+              text: '   ${_format(value)}',
+              style: const TextStyle(color: AppColors.gold, fontWeight: .w600),
+            ),
+        ],
+      ),
+      style: TextStyle(fontSize: 12.5, height: 1.3, color: color),
+    );
+    final origin = filter.origin;
+    if (origin == null) return text;
+    return Column(
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
+      children: [
+        text,
+        const SizedBox(height: 4),
+        _OriginChip(
+          key: const Key('origin'),
+          label: switch (origin.kind) {
+            .fractured => 'Fractured',
+            .desecrated => 'Desecrated',
+          },
+          selected: filter.requiresOrigin,
+          onChanged: onOriginRequired,
+        ),
+      ],
+    );
+  }
+}
+
+/// A small toggle for a modifier's origin: on searches only modifiers with
+/// that origin, off searches it whatever its origin.
+class _OriginChip extends StatelessWidget {
+  const new({
+    required this.label,
+    required this.selected,
+    required this.onChanged,
+    super.key,
+  });
+
+  final String label;
+  final bool selected;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: selected
+        ? 'Only $label modifiers. Click to search any.'
+        : 'Any modifier. Click to search only $label ones.',
+    child: InkWell(
+      borderRadius: const .all(.circular(10)),
+      onTap: () => onChanged(!selected),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 120),
+        padding: const .symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: selected
+              ? AppColors.gold.withValues(alpha: 0.16)
+              : Colors.transparent,
+          borderRadius: const .all(.circular(10)),
+          border: .all(color: selected ? AppColors.gold : AppColors.outline),
+        ),
+        child: Row(
+          mainAxisSize: .min,
+          children: [
+            Icon(
+              selected ? Icons.check_rounded : Icons.add_rounded,
+              size: 12,
+              color: selected ? AppColors.gold : AppColors.textMuted,
+            ),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: .w600,
+                color: selected ? AppColors.gold : AppColors.textMuted,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// A small number field. Keeps its own text while typing; reports the

@@ -99,7 +99,47 @@ abstract class StatFilter with _$StatFilter {
 
     /// The item's own value for this stat, for display.
     double? itemValue,
+
+    /// Set when the item's modifier is fractured or desecrated: [id] is
+    /// then either the origin's stat (the modifier must have that origin)
+    /// or the plain explicit stat (any origin).
+    StatOrigin? origin,
   }) = _StatFilter;
+
+  const new _();
+
+  /// Whether the search requires the modifier's origin, such as fractured.
+  bool get requiresOrigin => origin != null && id == origin!.originId;
+}
+
+/// Where a special modifier comes from, as the trade site groups stats.
+enum ModifierOrigin {
+  /// A fractured modifier (`fractured.stat_…`).
+  fractured,
+
+  /// A desecrated modifier (`desecrated.stat_…`).
+  desecrated,
+}
+
+/// The two ways to search a fractured or desecrated modifier.
+///
+/// The trade site lists such a modifier under both its origin's stat and
+/// the explicit stat (checked live: a fractured stat filter and the same
+/// filter plus its explicit stat find the same listings), so the explicit
+/// stat matches the modifier whatever its origin.
+@freezed
+abstract class StatOrigin with _$StatOrigin {
+  /// Creates the choice.
+  const factory({
+    /// Where the item's modifier comes from.
+    required ModifierOrigin kind,
+
+    /// The origin's stat id, such as `fractured.stat_1050105434`.
+    required String originId,
+
+    /// The explicit stat id, such as `explicit.stat_1050105434`.
+    required String anyId,
+  }) = _StatOrigin;
 }
 
 /// Bounds on a whole-number item property, such as quality of at least 10.

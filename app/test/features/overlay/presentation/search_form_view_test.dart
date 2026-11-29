@@ -144,5 +144,32 @@ void main() {
       expect(fakes.window.released, 1);
       expect(fakes.trade.searches, isEmpty);
     });
+
+    testWidgets('a fractured modifier has a Fractured toggle', (tester) async {
+      fakes.source.next = () async => fracturedRingText;
+      await openForm(tester);
+
+      expect(find.byKey(const Key('origin')), findsOneWidget);
+      expect(find.text('Fractured'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('origin')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('search')));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        fakes.trade.searches.single.$1.stats.single.id,
+        'explicit.stat_3299347043',
+      );
+      cubit.hide();
+    });
+
+    testWidgets('a plain modifier has no origin toggle', (tester) async {
+      await openForm(tester);
+
+      expect(find.byKey(const Key('origin')), findsNothing);
+      cubit.hide();
+    });
   });
 }

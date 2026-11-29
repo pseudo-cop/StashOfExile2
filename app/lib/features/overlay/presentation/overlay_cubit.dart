@@ -112,6 +112,15 @@ class OverlayCubit extends Cubit<OverlayViewState> {
         filter.copyWith(max: max, disabled: max == null && filter.disabled),
   );
 
+  /// For a fractured or desecrated modifier: searches it only with that
+  /// origin ([required] true) or with any origin. Ignored for other stats.
+  void setStatOriginRequired(int index, {required bool required}) =>
+      _editStat(index, (filter) {
+        final origin = filter.origin;
+        if (origin == null) return filter;
+        return filter.copyWith(id: required ? origin.originId : origin.anyId);
+      });
+
   /// Switches the form's quality, item level or rune socket filter on
   /// ([enabled] true) or off.
   void setItemFilterEnabled(ItemFilterField field, {required bool enabled}) =>
@@ -311,6 +320,19 @@ class OverlayCubit extends Cubit<OverlayViewState> {
       _startHideTimer();
     }
   }
+
+  /// Starts dragging the panel (and with it the window) with the mouse.
+  /// Ignored while the overlay is hidden.
+  void beginPanelMove() {
+    if (state is OverlayHidden || state is OverlayCapturing) return;
+    _window.beginMove();
+  }
+
+  /// Moves the panel with the mouse, during a drag.
+  void movePanel() => _window.moveWithCursor();
+
+  /// Ends the drag.
+  void endPanelMove() => _window.endMove();
 
   /// Hides the overlay, for example from its close button or Esc in the
   /// form. Gives focus back to the game if the form had it.

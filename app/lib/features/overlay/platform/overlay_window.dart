@@ -36,4 +36,15 @@ abstract interface class OverlayWindow {
   /// The mouse cursor's position in the window, in logical pixels (the
   /// same coordinates as the Flutter UI). Null when it cannot be read.
   Offset? cursorInWindow();
+
+  /// Starts moving the window with the mouse: remembers where the cursor
+  /// and the window are now.
+  void beginMove();
+
+  /// Moves the window by as much as the cursor moved since [beginMove],
+  /// without activating it. Does nothing outside a move.
+  void moveWithCursor();
+
+  /// Ends the move.
+  void endMove();
 }

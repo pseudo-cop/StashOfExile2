@@ -50,6 +50,9 @@ class OverlayPage extends StatelessWidget {
             startsOpaque: true,
             onClose: cubit.hide,
             onPointerOver: onPointerOver,
+            onMoveStart: cubit.beginPanelMove,
+            onMove: cubit.movePanel,
+            onMoveEnd: cubit.endPanelMove,
             title: ItemTitle(
               name: state.item.name,
               typeLine: state.item.typeLine,
@@ -64,6 +67,9 @@ class OverlayPage extends StatelessWidget {
           key: ValueKey(('capture', state.captureId)),
           onClose: cubit.hide,
           onPointerOver: onPointerOver,
+          onMoveStart: cubit.beginPanelMove,
+          onMove: cubit.movePanel,
+          onMoveEnd: cubit.endPanelMove,
           title: ItemTitle(
             name: state.item.name,
             typeLine: state.item.typeLine,
@@ -81,6 +87,9 @@ class OverlayPage extends StatelessWidget {
             startsOpaque: true,
             onClose: cubit.hide,
             onPointerOver: onPointerOver,
+            onMoveStart: cubit.beginPanelMove,
+            onMove: cubit.movePanel,
+            onMoveEnd: cubit.endPanelMove,
             title: const _PanelTitle(
               icon: Icons.tune_rounded,
               text: 'Settings',
@@ -93,6 +102,9 @@ class OverlayPage extends StatelessWidget {
           key: ValueKey(('failure', captureId)),
           onClose: cubit.hide,
           onPointerOver: onPointerOver,
+          onMoveStart: cubit.beginPanelMove,
+          onMove: cubit.movePanel,
+          onMoveEnd: cubit.endPanelMove,
           title: const _PanelTitle(
             icon: Icons.sell_outlined,
             text: 'Price check',

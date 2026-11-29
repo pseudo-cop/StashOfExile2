@@ -16,10 +16,12 @@ class BuildTradeQuery {
   /// [StatData] and reuse it.
   new(StatData data)
     : _resolver = BaseTypeResolver(data.items),
-      _matcher = StatMatcher(data.stats);
+      _matcher = StatMatcher(data.stats),
+      _statIds = {for (final stat in data.stats) stat.id};
 
   final BaseTypeResolver _resolver;
   final StatMatcher _matcher;
+  final Set<String> _statIds;
 
   /// Builds the search for [item] with [options].
   BuiltTradeQuery call(
@@ -31,6 +33,7 @@ class BuildTradeQuery {
       item,
       baseType: baseType,
       matches: _matcher.match(item, baseType: baseType),
+      statIds: _statIds,
     );
     return built.copyWith(
       query: built.query.copyWith(status: options.listingStatus),

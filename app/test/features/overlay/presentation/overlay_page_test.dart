@@ -111,6 +111,36 @@ void main() {
       cubit.hide();
     });
 
+    testWidgets('dragging the header moves the window', (tester) async {
+      await pumpPage(tester);
+      await capture(tester);
+
+      await tester.drag(find.text('Storm Loop'), const Offset(120, 40));
+      await tester.pump();
+
+      expect(fakes.window.moves.first, 'begin');
+      expect(fakes.window.moves, contains('move'));
+      expect(fakes.window.moves.last, 'end');
+      cubit.hide();
+    });
+
+    testWidgets('dragging the body does not move the window', (tester) async {
+      await pumpPage(tester);
+      await capture(tester);
+
+      await tester.drag(find.text('1 divine'), const Offset(120, 40));
+      await tester.pump();
+
+      expect(fakes.window.moves, isEmpty);
+      cubit.hide();
+    });
+
+    test('a move is ignored while the overlay is hidden', () {
+      cubit.beginPanelMove();
+
+      expect(fakes.window.moves, isEmpty);
+    });
+
     testWidgets('the close button hides the overlay', (tester) async {
       await pumpPage(tester);
       await capture(tester);

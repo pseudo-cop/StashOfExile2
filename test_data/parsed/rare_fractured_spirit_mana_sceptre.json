@@ -1,0 +1,63 @@
+{
+  "itemClass": "Sceptres",
+  "rarity": "rare",
+  "name": "Morbid Smasher",
+  "typeLine": "Shrine Sceptre",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 56,
+    "strength": 16,
+    "intelligence": 36
+  },
+  "sockets": [
+    "S"
+  ],
+  "properties": [
+    "Spirit: 136 (augmented)"
+  ],
+  "grantedSkills": [
+    "Level 18 Purity of Lightning"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Chancellor's",
+      "tier": 1,
+      "isFractured": true,
+      "lines": [
+        {
+          "text": "36% increased Spirit",
+          "values": [
+            "36 (35-38)"
+          ]
+        },
+        {
+          "text": "+43 to maximum Mana",
+          "values": [
+            "43 (42-45)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Humming",
+      "tier": 9,
+      "tags": [
+        "Damage",
+        "Elemental",
+        "Lightning",
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "Allies in your Presence deal 1 to 6 added Attack Lightning Damage",
+          "values": [
+            "6 (5-7)"
+          ]
+        }
+      ]
+    }
+  ],
+  "isFractured": true
+}

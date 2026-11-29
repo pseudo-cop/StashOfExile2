@@ -23,6 +23,9 @@ class OverlayPanel extends StatefulWidget {
     required this.body,
     required this.onClose,
     required this.onPointerOver,
+    this.onMoveStart,
+    this.onMove,
+    this.onMoveEnd,
     this.footer,
     this.width = 320,
     this.scrollable = false,
@@ -45,6 +48,16 @@ class OverlayPanel extends StatefulWidget {
   /// Runs when the mouse enters (`isOver` true) or leaves the panel; a
   /// leave carries the panel's area in the window, in logical pixels.
   final void Function({required bool isOver, Rect? panelRect}) onPointerOver;
+
+  /// Runs when a drag on the header starts: the panel moves with the mouse
+  /// until [onMoveEnd]. Null makes the header not draggable.
+  final VoidCallback? onMoveStart;
+
+  /// Runs while the header is dragged.
+  final VoidCallback? onMove;
+
+  /// Runs when the drag ends.
+  final VoidCallback? onMoveEnd;
 
   /// The panel's width, in logical pixels.
   final double width;
@@ -122,19 +135,21 @@ class _OverlayPanelState extends State<OverlayPanel> {
               mainAxisSize: .min,
               crossAxisAlignment: .stretch,
               children: [
-                Padding(
-                  padding: const .fromLTRB(16, 12, 8, 12),
-                  child: Row(
-                    crossAxisAlignment: .start,
-                    children: [
-                      Expanded(child: widget.title),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        icon: const Icon(Icons.close_rounded),
-                        tooltip: 'Close',
-                        onPressed: widget.onClose,
-                      ),
-                    ],
+                _draggable(
+                  Padding(
+                    padding: const .fromLTRB(16, 12, 8, 12),
+                    child: Row(
+                      crossAxisAlignment: .start,
+                      children: [
+                        Expanded(child: widget.title),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          icon: const Icon(Icons.close_rounded),
+                          tooltip: 'Close',
+                          onPressed: widget.onClose,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const Divider(),
@@ -165,6 +180,25 @@ class _OverlayPanelState extends State<OverlayPanel> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+extension on _OverlayPanelState {
+  /// [header] as the panel's drag handle: dragging it moves the panel.
+  Widget _draggable(Widget header) {
+    final onMoveStart = widget.onMoveStart;
+    if (onMoveStart == null) return header;
+    return MouseRegion(
+      cursor: SystemMouseCursors.move,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onPanStart: (_) => onMoveStart(),
+        onPanUpdate: (_) => widget.onMove?.call(),
+        onPanEnd: (_) => widget.onMoveEnd?.call(),
+        onPanCancel: () => widget.onMoveEnd?.call(),
+        child: header,
       ),
     );
   }

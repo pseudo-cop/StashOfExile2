@@ -215,5 +215,54 @@ void main() {
       expect(fakes.trade.searches, hasLength(1));
       expect(fakes.window.focused, 0);
     });
+
+    group('fractured modifier', () {
+      setUp(() => fakes.source.next = () async => fracturedRingText);
+
+      test('starts as fractured; can search any origin', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+
+        final filter = (cubit.state as OverlaySearchForm).query.stats.single;
+        expect(filter.id, 'fractured.stat_3299347043');
+        expect(filter.requiresOrigin, isTrue);
+
+        cubit.setStatOriginRequired(0, required: false);
+        await cubit.submitSearch();
+
+        final sent = fakes.trade.searches.single.$1.stats.single;
+        expect(sent.id, 'explicit.stat_3299347043');
+        expect(sent.min, 61);
+      });
+
+      test('can be switched back to fractured', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+
+        cubit
+          ..setStatOriginRequired(0, required: false)
+          ..setStatOriginRequired(0, required: true);
+
+        expect(
+          (cubit.state as OverlaySearchForm).query.stats.single.id,
+          'fractured.stat_3299347043',
+        );
+      });
+    });
+
+    test('the origin choice is ignored for a plain modifier', () async {
+      final cubit = fakes.cubit();
+      addTearDown(cubit.close);
+      await cubit.openSearchForm();
+
+      cubit.setStatOriginRequired(0, required: true);
+
+      expect(
+        (cubit.state as OverlaySearchForm).query.stats.single.id,
+        'explicit.stat_3299347043',
+      );
+    });
   });
 }

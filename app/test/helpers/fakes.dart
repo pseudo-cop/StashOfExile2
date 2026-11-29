@@ -19,6 +19,21 @@ Item Level: 80
 +68(60-69) to maximum Life
 ''';
 
+/// The sample ring with its Life modifier fractured.
+const fracturedRingText = '''
+Item Class: Rings
+Rarity: Rare
+Storm Loop
+Gold Ring
+--------
+Item Level: 80
+--------
+{ Fractured Prefix Modifier "Stout" (Tier: 4) — Life }
++68(60-69) to maximum Life
+--------
+Fractured Item
+''';
+
 /// The league the test cubits search in.
 const testLeague = 'Forbidden Rites';
 
@@ -52,6 +67,11 @@ class FakeStatDataRepository implements StatDataRepository {
           id: 'explicit.stat_3299347043',
           text: '# to maximum Life',
           category: 'explicit',
+        ),
+        TradeStat(
+          id: 'fractured.stat_3299347043',
+          text: '# to maximum Life',
+          category: 'fractured',
         ),
       ],
       items: const [TradeItemEntry(category: 'accessory', type: 'Gold Ring')],
@@ -128,6 +148,9 @@ class FakeOverlayWindow implements OverlayWindow {
   /// What [cursorInWindow] returns.
   Offset? cursor;
 
+  /// Every move call, in order: `begin`, `move`, `end`.
+  final moves = <String>[];
+
   @override
   void initialize() {}
 
@@ -158,6 +181,15 @@ class FakeOverlayWindow implements OverlayWindow {
 
   @override
   Offset? cursorInWindow() => cursor;
+
+  @override
+  void beginMove() => moves.add('begin');
+
+  @override
+  void moveWithCursor() => moves.add('move');
+
+  @override
+  void endMove() => moves.add('end');
 }
 
 /// The fakes behind one test cubit, and a factory for it.
