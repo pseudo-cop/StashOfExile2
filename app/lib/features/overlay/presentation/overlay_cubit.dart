@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
 import 'package:poe_core/poe_core.dart';
-import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
+import 'package:stashofexile2/core/platform/link_opener.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';

@@ -178,6 +178,20 @@ ThemeData buildAppTheme() {
         shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
       ),
     ),
+    switchTheme: SwitchThemeData(
+      materialTapTargetSize: .shrinkWrap,
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.onGold
+            : AppColors.textMuted,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppColors.gold
+            : AppColors.surfaceRaised,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(AppColors.outline),
+    ),
     sliderTheme: const SliderThemeData(
       activeTrackColor: AppColors.gold,
       inactiveTrackColor: AppColors.outline,

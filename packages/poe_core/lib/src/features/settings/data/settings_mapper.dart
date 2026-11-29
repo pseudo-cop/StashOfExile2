@@ -20,6 +20,7 @@ AppSettings settingsFromDto(AppSettingsDto dto) {
     listingStatus: status ?? defaults.listingStatus,
     rollFraction: dto.rollFraction ?? defaults.rollFraction,
     autoHideSeconds: dto.autoHideSeconds ?? defaults.autoHideSeconds,
+    checkForUpdates: dto.checkForUpdates ?? defaults.checkForUpdates,
   );
 }
 
@@ -29,4 +30,5 @@ AppSettingsDto settingsToDto(AppSettings settings) => AppSettingsDto(
   listingStatus: settings.listingStatus.name,
   rollFraction: settings.rollFraction,
   autoHideSeconds: settings.autoHideSeconds,
+  checkForUpdates: settings.checkForUpdates,
 );

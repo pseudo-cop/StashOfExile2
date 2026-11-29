@@ -1,7 +1,9 @@
 import 'dart:ui';
 
 import 'package:poe_core/poe_core.dart';
-import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
+import 'package:stashofexile2/core/platform/link_opener.dart';
+import 'package:stashofexile2/features/app_update/platform/update_installer.dart';
+import 'package:stashofexile2/features/app_update/presentation/update_cubit.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';
@@ -294,5 +296,102 @@ class SettingsFakes {
     saveSettings: SaveSettings(repository),
     loadStatData: LoadStatData(statData),
     defaultLeague: testLeague,
+  );
+}
+
+/// A release newer than the running app, with a checkable installer.
+final sampleRelease = AppRelease(
+  version: AppVersion.tryParse('9.0.0')!,
+  pageUrl: Uri.parse(
+    'https://github.com/pseudo-cop/StashOfExile2/releases/tag/v9.0.0',
+  ),
+  installer: ReleaseAsset(
+    name: 'StashOfExile2-9.0.0-setup.exe',
+    url: Uri.parse(
+      'https://github.com/pseudo-cop/StashOfExile2/releases/download/v9.0.0/'
+      'StashOfExile2-9.0.0-setup.exe',
+    ),
+    size: 100,
+    sha256: 'a' * 64,
+  ),
+);
+
+/// An [UpdateRepository] with a fixed latest release, whose download
+/// reports progress and then returns or throws what [download] produces.
+class FakeUpdateRepository implements UpdateRepository {
+  /// The latest release; null when none is published.
+  AppRelease? latest = sampleRelease;
+
+  /// Thrown by [latestRelease] when set.
+  UpdateCheckException? checkError;
+
+  /// Thrown by [download] when set.
+  UpdateDownloadException? downloadError;
+
+  /// How often [download] ran.
+  int downloads = 0;
+
+  @override
+  Future<AppRelease?> latestRelease() async {
+    if (checkError case final error?) throw error;
+    return latest;
+  }
+
+  @override
+  Future<String> download(
+    ReleaseAsset asset, {
+    required String directory,
+    DownloadProgress? onProgress,
+  }) async {
+    downloads++;
+    if (downloadError case final error?) throw error;
+    onProgress?.call(50, 100);
+    onProgress?.call(100, 100);
+    return '$directory/${asset.name}';
+  }
+}
+
+/// An [UpdateInstaller] that records launches instead of running them.
+class FakeUpdateInstaller implements UpdateInstaller {
+  @override
+  bool canInstall = true;
+
+  @override
+  String get downloadDirectory => 'downloads';
+
+  /// Whether [launch] succeeds.
+  bool launches = true;
+
+  /// Every launched installer path.
+  final launched = <String>[];
+
+  @override
+  Future<bool> launch(String installerPath) async {
+    launched.add(installerPath);
+    return launches;
+  }
+}
+
+/// The fakes behind one test update cubit, and a factory for it.
+class UpdateFakes {
+  /// Where releases come from.
+  final repository = FakeUpdateRepository();
+
+  /// The installer service.
+  final installer = FakeUpdateInstaller();
+
+  /// The browser.
+  final links = FakeLinkOpener();
+
+  /// How often the app was asked to quit.
+  int quits = 0;
+
+  /// A cubit on these fakes, running as version [current].
+  UpdateCubit cubit({String current = '0.1.0'}) => UpdateCubit(
+    checkForUpdate: CheckForUpdate(repository, currentVersion: current),
+    downloadUpdate: DownloadUpdate(repository),
+    installer: installer,
+    links: links,
+    quitApp: () async => quits++,
   );
 }

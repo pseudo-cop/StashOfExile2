@@ -70,6 +70,10 @@ class SettingsCubit extends Cubit<SettingsState> {
   Future<void> setAutoHideSeconds(int seconds, {bool persist = true}) =>
       _change((s) => s.copyWith(autoHideSeconds: seconds), persist: persist);
 
+  /// Looks for a newer version at startup ([enabled] true) or not.
+  Future<void> setCheckForUpdates({required bool enabled}) =>
+      _change((s) => s.copyWith(checkForUpdates: enabled));
+
   /// Goes back to the default settings.
   Future<void> resetToDefaults() => _change((_) => const AppSettings());
 

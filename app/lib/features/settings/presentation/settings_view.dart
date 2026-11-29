@@ -19,8 +19,12 @@ const listingStatusLabels = <ListingStatus, String>{
 /// The settings: league, listings, roll match and auto-hide. Each change
 /// applies to the next price check and is saved right away.
 class SettingsView extends StatelessWidget {
-  /// Creates the view.
-  const new({super.key});
+  /// Creates the view. [updateStatus] is shown in the Updates section; the
+  /// composition root provides it, so settings do not depend on updates.
+  const new({this.updateStatus, super.key});
+
+  /// The update check's status and actions.
+  final Widget? updateStatus;
 
   @override
   Widget build(BuildContext context) =>
@@ -94,6 +98,20 @@ class SettingsView extends StatelessWidget {
                 onChangeEnd: (value) => cubit.setAutoHideSeconds(value.round()),
                 caption: 'Hovering the prices keeps them up.',
               ),
+              const SectionLabel('Updates'),
+              _SettingRow(
+                label: 'Check for updates at startup',
+                child: SizedBox(
+                  height: 24,
+                  child: Switch(
+                    key: const Key('check-for-updates'),
+                    value: settings.checkForUpdates,
+                    onChanged: (value) =>
+                        cubit.setCheckForUpdates(enabled: value),
+                  ),
+                ),
+              ),
+              ?updateStatus,
             ],
           );
         },

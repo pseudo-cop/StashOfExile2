@@ -14,6 +14,7 @@ class AppSettingsDto {
     this.listingStatus,
     this.rollFraction,
     this.autoHideSeconds,
+    this.checkForUpdates,
   });
 
   /// Parses the stored JSON.
@@ -30,6 +31,9 @@ class AppSettingsDto {
 
   /// Seconds before the prices hide.
   final int? autoHideSeconds;
+
+  /// Whether to look for a newer version at startup.
+  final bool? checkForUpdates;
 
   /// The JSON to store.
   Map<String, dynamic> toJson() => _$AppSettingsDtoToJson(this);
