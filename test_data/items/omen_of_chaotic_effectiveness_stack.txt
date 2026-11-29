@@ -1,0 +1,12 @@
+Item Class: Omen
+Rarity: Currency
+Omen of Chaotic Effectiveness
+--------
+Stack Size: 2/10
+--------
+While this item is active in your inventory your next
+Chaos Orb will replace all Modifiers on a Waystone
+with Modifiers that do not grant Monster Effectiveness
+--------
+Right click this item in your inventory to set it to be active. This item is consumed when triggered.
+Shift click to unstack.

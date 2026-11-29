@@ -23,3 +23,6 @@ export 'src/features/stat_data/domain/entities/stat_data.dart';
 export 'src/features/stat_data/domain/load_stat_data_use_case.dart';
 export 'src/features/stat_data/domain/stat_data_repository.dart';
 export 'src/features/stat_data/domain/stat_data_unavailable_exception.dart';
+export 'src/features/trade_query/domain/base_type_resolver.dart';
+export 'src/features/trade_query/domain/entities/stat_match.dart';
+export 'src/features/trade_query/domain/stat_matcher.dart';
