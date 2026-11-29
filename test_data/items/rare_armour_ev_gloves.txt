@@ -1,0 +1,26 @@
+Item Class: Gloves
+Rarity: Rare
+Sol Hand
+Plate Gauntlets
+--------
+Armour: 64
+Evasion Rating: 58
+--------
+Requires: Level 45, 31 (augmented) Str, 31 (augmented) Dex
+--------
+Sockets: S 
+--------
+Item Level: 57
+--------
++9 to Strength (rune)
+--------
+{ Prefix Modifier "Reliable" (Tier: 8) — Attack }
++50(33-60) to Accuracy Rating
+{ Prefix Modifier "Rotund" (Tier: 3) — Life }
++86(85-99) to maximum Life
+{ Prefix Modifier "Cobalt" (Tier: 8) — Mana }
++22(15-24) to maximum Mana
+{ Suffix Modifier "of the Tempest" (Tier: 4) — Elemental, Lightning, Resistance }
++26(26-30)% to Lightning Resistance
+{ Suffix Modifier "of Ease" (Tier: 3) — Attack, Speed }
+10(8-10)% increased Attack Speed

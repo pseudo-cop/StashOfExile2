@@ -1,0 +1,19 @@
+Item Class: Two Hand Maces
+Rarity: Magic
+Merciless Fanatic Greathammer of the Leviathan
+--------
+Physical Damage: 281-381 (augmented)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.05
+--------
+Requires: Level 78, 156 (augmented) Str
+--------
+Item Level: 86
+--------
+{ Implicit Modifier — Attack }
+Strikes deal Splash Damage — Unscalable Value
+--------
+{ Prefix Modifier "Merciless" (Tier: 1) — Damage, Physical, Attack }
+178(170-179)% increased Physical Damage
+{ Suffix Modifier "of the Leviathan" (Tier: 2) — Attribute }
++30(28-30) to Strength

@@ -1,0 +1,15 @@
+Item Class: Body Armours
+Rarity: Magic
+Hardened Heavy Plate of Haast
+--------
+Armour: 768 (augmented)
+--------
+Requires: Level 65, 90 (augmented) Str
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Hardened" (Tier: 1) — Armour }
++88(76-95) to Armour
+42(39-42)% increased Armour
+{ Suffix Modifier "of Haast" (Tier: 1) — Elemental, Cold, Resistance }
++43(41-45)% to Cold Resistance

@@ -1,0 +1,17 @@
+Item Class: Charms
+Rarity: Normal
+Golden Charm
+--------
+Lasts 1 Second
+Consumes 80 of 80 Charges on use
+Currently has 0 Charges
+15% increased Rarity of Items found
+--------
+Requires: Level 50
+--------
+Item Level: 79
+--------
+{ Implicit Modifier }
+Used when you kill a Rare or Unique enemy — Unscalable Value
+--------
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.

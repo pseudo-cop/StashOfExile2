@@ -1,0 +1,29 @@
+Item Class: Gloves
+Rarity: Rare
+Honour Claw
+Runeforged Sirenscale Gloves
+--------
+Quality: +20% (augmented)
+Energy Shield: 98 (augmented)
+Runic Ward: 154 (augmented)
+--------
+Requires: Level 80, 97 (augmented) Int
+--------
+Sockets: S 
+--------
+Item Level: 80
+--------
+18% increased Armour, Evasion and Energy Shield (rune)
+--------
+{ Prefix Modifier "Blazing" (Tier: 1) — Energy Shield }
++48(48-60) to maximum Energy Shield
+{ Prefix Modifier "Robust" (Tier: 4) — Life }
++70(70-84) to maximum Life
+{ Prefix Modifier "Gentian" (Tier: 2) — Mana }
++100(90-104) to maximum Mana
+{ Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++40(36-40)% to Cold Resistance
+{ Desecrated Suffix Modifier "of Magma" (Tier: 2) — Elemental, Fire, Resistance }
++37(36-40)% to Fire Resistance
+{ Crafted Suffix Modifier "of Archaeology" (Tier: 1) }
+17(15-18)% increased Rarity of Items found

@@ -1,0 +1,17 @@
+Item Class: Jewels
+Rarity: Rare
+Honour Ichor
+Emerald
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Soaring" (Tier: 1) — Speed }
+7(4-8)% increased Projectile Speed
+{ Prefix Modifier "Engaging" (Tier: 1) — Damage, Attack }
+11(10-20)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds
+{ Suffix Modifier "of Alacrity" (Tier: 1) — Attack, Speed }
+4(2-4)% increased Attack Speed
+{ Suffix Modifier "of Blinding" (Tier: 1) — Attack }
+6(3-7)% chance to Blind Enemies on Hit with Attacks
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.

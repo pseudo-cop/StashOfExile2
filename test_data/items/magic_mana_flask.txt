@@ -1,0 +1,19 @@
+Item Class: Mana Flasks
+Rarity: Magic
+Turbid Ultimate Mana Flask of the Abundant
+--------
+Recovers 589 (augmented) Mana over 3 Seconds
+Consumes 10 of 116 (augmented) Charges on use
+Currently has 116 Charges
+--------
+Requires: Level 60
+--------
+Item Level: 65
+--------
+{ Prefix Modifier "Turbid" (Tier: 2) — Life, Mana }
+90(85-92)% increased Mana Recovered
+Removes 15% of Mana Recovered from Life when used
+{ Suffix Modifier "of the Abundant" (Tier: 2) }
+55(55-62)% increased Charges
+--------
+Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.

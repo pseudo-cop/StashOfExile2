@@ -1,0 +1,15 @@
+Item Class: Rings
+Rarity: Magic
+Electrocuting Ruby Ring of Archaeology
+--------
+Requires: Level 60
+--------
+Item Level: 82
+--------
+{ Implicit Modifier — Elemental, Fire, Resistance }
++23(20-30)% to Fire Resistance
+--------
+{ Prefix Modifier "Electrocuting" (Tier: 1) — Damage, Elemental, Lightning, Attack }
+Adds 1(1-4) to 69(60-71) Lightning damage to Attacks
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+16(15-18)% increased Rarity of Items found

@@ -76,6 +76,19 @@ cd packages/poe_core && dart test
 cd app && flutter test
 ```
 
+The running app has a tray icon; right-click it and choose **Quit** to stop the app.
+
+### Collecting item fixtures
+
+The parser is tested against real item texts in `test_data/items/`. To collect them, run the app with capture saving on:
+
+```sh
+cd app
+flutter run -d windows --dart-define=SAVE_CAPTURES=true
+```
+
+or pick the **app: save captures to test_data/items** launch configuration in VS Code. In game, hover an item and press **Ctrl+D**: the text is saved unchanged as `test_data/items/new_<rarity>_<name>.txt` (items that are already saved are skipped). Rename the `new_*` files to describe what is notable about each item, then commit them. Capture saving only works in debug builds.
+
 Generated code (`*.g.dart`, `*.freezed.dart`) is not committed. After checkout, or after changing a model, run this in the package that holds the models:
 
 ```sh

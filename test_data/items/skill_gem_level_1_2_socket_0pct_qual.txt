@@ -1,0 +1,42 @@
+Item Class: Skill Gems
+Rarity: Gem
+Fragmentation Rounds
+--------
+Attack, AoE, Ammunition, Projectile, Payoff, Merging
+Level: 1
+Cost: 7 Mana
+--------
+Requires: Crossbow
+--------
+Sockets: G G 
+--------
+Load your Crossbow with Piercing bolts that fragment in flight. Bolts that hit a Frozen enemy Consume the Freeze and cause an explosion of shrapnel. Bolts that hit an Ice Crystal cause it to explode. These fragments can Merge.
+--------
+Fragmentation Rounds
+--------
+Projectile
+--------
+Cost: 0 Mana
+Attack Damage: 20%
+--------
+Consume Freeze on Hit
+Fires 10 fragments per shot
+Bolts Pierce 2 Targets
+--------
+Vs Frozen
+--------
+Attack Damage: 350%
+--------
+Converts 100% of Physical damage to Cold damage
+Explosion radius is 2 metres
+Consumes Freeze on enemies Hit to
+trigger a secondary explosion at their location
+Secondary explosions cannot Consume Freeze
+50% more damage with Hits for explosions originating
+from a Unique enemy
+--------
+Ammunition
+--------
++1 Bolt loaded per clip
+--------
+Skills can be managed in the Skills Panel.

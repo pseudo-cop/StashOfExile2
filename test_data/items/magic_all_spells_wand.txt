@@ -1,0 +1,14 @@
+Item Class: Wands
+Rarity: Magic
+Chalybeous Galvanic Wand of the Wizard
+--------
+Requires: Level 62, 44 (augmented) Int
+--------
+Item Level: 82
+--------
+Grants Skill: Level 19 Galvanic Field
+--------
+{ Prefix Modifier "Chalybeous" (Tier: 3) — Mana }
++120(105-124) to maximum Mana
+{ Suffix Modifier "of the Wizard" (Tier: 1) — Caster, Gem }
++4 to Level of all Spell Skills

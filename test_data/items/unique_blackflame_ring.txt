@@ -1,0 +1,27 @@
+Item Class: Rings
+Rarity: Unique
+Blackflame
+Amethyst Ring
+--------
+Requires: Level 20
+--------
+Item Level: 80
+--------
+{ Implicit Modifier — Chaos, Resistance }
++9(7-13)% to Chaos Resistance
+--------
+{ Unique Modifier — Mana }
+20(15-30)% increased Mana Regeneration Rate
+{ Unique Modifier — Elemental, Fire, Ailment }
+Ignite you inflict deals Chaos Damage instead of Fire Damage — Unscalable Value
+{ Unique Modifier — Damage, Elemental, Fire, Ailment }
+93(80-100)% increased Ignite Magnitude
+{ Unique Modifier — Elemental, Fire, Ailment }
+73(75-60)% reduced Ignite Duration on Enemies
+{ Unique Modifier — Elemental, Fire, Chaos }
+Withered you inflict also increases Fire Damage taken — Unscalable Value
+{ Unique Modifier — Elemental, Fire, Ailment }
+Withered does not expire on Enemies Ignited by you — Unscalable Value
+--------
+Beyond the veil of death, there burns a fire
+by whose light night is borne.

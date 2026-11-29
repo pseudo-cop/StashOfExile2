@@ -1,0 +1,17 @@
+Item Class: Charms
+Rarity: Normal
+Thawing Charm
+--------
+Lasts 3 Seconds
+Consumes 40 of 40 Charges on use
+Currently has 0 Charges
+Grants Immunity to Freeze
+--------
+Requires: Level 12
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+Used when you become Frozen — Unscalable Value
+--------
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.
