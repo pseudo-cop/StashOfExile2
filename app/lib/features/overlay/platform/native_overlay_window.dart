@@ -25,12 +25,24 @@ class NativeOverlayWindow implements OverlayWindow {
   late final Window _window;
   late final HWND _hwnd;
 
+  /// Window class of the top-level window that the Flutter runner creates
+  /// (`app/windows/runner/win32_window.cpp`).
+  static const _runnerWindowClass = 'FLUTTER_RUNNER_WIN32_WINDOW';
+
   @override
   void initialize() {
-    final window = WindowManager.instance.getCurrent();
-    if (window == null) {
-      throw StateError('No native window: the Flutter view has no window.');
+    // Not WindowManager.getCurrent(): it returns the *active* window, and the
+    // overlay starts hidden and never activates, so it is usually null.
+    final hwnd = _findOwnWindow();
+    final window = hwnd == null
+        ? null
+        : Window.createWithNativeWindow(Pointer.fromAddress(hwnd.address));
+    if (hwnd == null || window == null) {
+      throw StateError(
+        'No native window: no $_runnerWindowClass window in this process.',
+      );
     }
+    _hwnd = hwnd;
     _window = window
       ..setFrameless(true)
       ..isResizable = false
@@ -43,8 +55,24 @@ class NativeOverlayWindow implements OverlayWindow {
     if (!_window.setIgnoreMouseEvents(true, false)) {
       _log.warning('Could not make the overlay click-through');
     }
-    _hwnd = HWND(_window.nativeObject);
     _checkExtendedStyles();
+  }
+
+  /// Finds this process's runner window, visible or not, active or not.
+  static HWND? _findOwnWindow() {
+    final ownProcess = GetCurrentProcessId();
+    return using((arena) {
+      final className = _runnerWindowClass.toPcwstr(allocator: arena);
+      final processId = arena<Uint32>();
+      HWND? after;
+      while (true) {
+        final found = FindWindowEx(null, after, className, null).value;
+        if (found.address == 0) return null;
+        GetWindowThreadProcessId(found, processId);
+        if (processId.value == ownProcess) return found;
+        after = found;
+      }
+    });
   }
 
   @override
