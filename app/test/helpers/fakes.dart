@@ -2,18 +2,102 @@ import 'dart:ui';
 
 import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
+import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
+
+/// A rare ring as the game copies it (advanced copy).
+const sampleRingText = '''
+Item Class: Rings
+Rarity: Rare
+Storm Loop
+Gold Ring
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Stout" (Tier: 4) — Life }
++68(60-69) to maximum Life
+''';
+
+/// The league the test cubits search in.
+const testLeague = 'Forbidden Rites';
 
 /// An [ItemTextSource] that returns or throws whatever [next] produces.
 class FakeItemTextSource implements ItemTextSource {
   /// Creates a source that copies [text].
-  new([String text = 'Item Class: Rings'])
-    : next = (() async => text);
+  new([String text = sampleRingText]) : next = (() async => text);
 
   /// Produces the next copy's result.
   Future<String> Function() next;
 
   @override
   Future<String> copyItemText() => next();
+}
+
+/// A [StatDataRepository] with the one trade stat and base the sample ring
+/// needs, or that throws [error] when set.
+class FakeStatDataRepository implements StatDataRepository {
+  /// What to throw instead of returning data.
+  Exception? error;
+
+  @override
+  Future<StatData> load({bool forceRefresh = false}) async {
+    if (error case final error?) throw error;
+    return StatData(
+      stats: const [
+        TradeStat(
+          id: 'explicit.stat_3299347043',
+          text: '# to maximum Life',
+          category: 'explicit',
+        ),
+      ],
+      items: const [TradeItemEntry(category: 'accessory', type: 'Gold Ring')],
+      leagues: const [],
+      fetchedAt: DateTime.now(),
+    );
+  }
+}
+
+/// A [TradeSearchRepository] that answers with whatever [next] produces and
+/// records every query.
+class FakeTradeSearchRepository implements TradeSearchRepository {
+  /// Creates the repository; by default it finds [sampleResult].
+  new() : next = ((_) async => sampleResult);
+
+  /// Produces the next search's result.
+  Future<TradeSearchResult> Function(TradeSearchQuery query) next;
+
+  /// Every searched query, with its league.
+  final searches = <(TradeSearchQuery, String)>[];
+
+  /// A result with three listings: 2 chaos twice, then 1 divine.
+  static const sampleResult = TradeSearchResult(
+    league: testLeague,
+    queryId: 'q1',
+    total: 15,
+    listings: [
+      TradeListing(
+        id: 'a',
+        price: ListingPrice(amount: 2, currency: 'chaos'),
+      ),
+      TradeListing(
+        id: 'b',
+        price: ListingPrice(amount: 2, currency: 'chaos'),
+      ),
+      TradeListing(
+        id: 'c',
+        price: ListingPrice(amount: 1, currency: 'divine'),
+      ),
+    ],
+  );
+
+  @override
+  Future<TradeSearchResult> search(
+    TradeSearchQuery query, {
+    required String league,
+    int listingCount = 10,
+  }) {
+    searches.add((query, league));
+    return next(query);
+  }
 }
 
 /// An [OverlayWindow] that counts calls instead of touching a real window.
@@ -27,6 +111,9 @@ class FakeOverlayWindow implements OverlayWindow {
   /// Every `setClickable` value, in order.
   final clickable = <bool>[];
 
+  /// What [cursorInWindow] returns.
+  Offset? cursor;
+
   @override
   void initialize() {}
 
@@ -39,9 +126,34 @@ class FakeOverlayWindow implements OverlayWindow {
   @override
   void setClickable({required bool clickable}) => this.clickable.add(clickable);
 
-  /// What [cursorInWindow] returns.
-  Offset? cursor;
-
   @override
   Offset? cursorInWindow() => cursor;
+}
+
+/// The fakes behind one test cubit, and a factory for it.
+class OverlayFakes {
+  /// The copied item text.
+  final source = FakeItemTextSource();
+
+  /// The trade reference data.
+  final statData = FakeStatDataRepository();
+
+  /// The trade site.
+  final trade = FakeTradeSearchRepository();
+
+  /// The overlay window.
+  final window = FakeOverlayWindow();
+
+  /// A cubit on these fakes.
+  OverlayCubit cubit({Duration autoHide = const Duration(seconds: 10)}) =>
+      OverlayCubit(
+        captureItemText: CaptureItemText(source),
+        preparePriceCheck: PreparePriceCheck(
+          loadStatData: LoadStatData(statData),
+        ),
+        searchListings: SearchListings(trade),
+        window: window,
+        league: testLeague,
+        autoHide: autoHide,
+      );
 }

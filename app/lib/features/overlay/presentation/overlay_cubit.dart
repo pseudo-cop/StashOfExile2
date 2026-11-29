@@ -10,38 +10,111 @@ import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 /// Captures the hovered item on the hotkey and shows it in the overlay,
 /// which hides itself after [autoHide].
 class OverlayCubit extends Cubit<OverlayViewState> {
-  /// Creates the cubit.
+  /// Creates the cubit. Prices are searched in [league].
   new({
     required this._captureItemText,
+    required this._preparePriceCheck,
+    required this._searchListings,
     required this._window,
+    required this.league,
     this.autoHide = const Duration(seconds: 10),
   }) : super(const OverlayHidden());
+
+  /// The trade league prices are searched in.
+  final String league;
 
   /// How long the overlay stays up after a capture.
   final Duration autoHide;
 
   final CaptureItemText _captureItemText;
+  final PreparePriceCheck _preparePriceCheck;
+  final SearchListings _searchListings;
   final OverlayWindow _window;
+
+  /// Counts captures, so a search that finishes after a newer capture (or
+  /// after the overlay was closed) is ignored.
+  int _captureId = 0;
   Timer? _hideTimer;
 
   static final _log = Logger('overlay');
 
-  /// Captures the hovered item and shows the overlay. Ignored while a
-  /// capture is already running.
+  /// Captures the hovered item, shows the overlay and prices the item.
+  /// Ignored while a capture is already running.
   Future<void> captureItem() async {
     if (state is OverlayCapturing) return;
     _hideTimer?.cancel();
+    final captureId = ++_captureId;
     emit(const OverlayCapturing());
 
+    final OverlayPriceCheck check;
     try {
       final text = await _captureItemText();
       _log.info('Captured item text (${text.length} characters)');
-      emit(OverlayShowingItem(text));
+      final prepared = await _preparePriceCheck(text);
+      check = OverlayPriceCheck(
+        captureId: captureId,
+        item: prepared.item,
+        built: prepared.built,
+        league: league,
+        status: .searching,
+      );
     } on ItemCaptureException catch (error) {
       _log.info('Item capture failed: $error');
-      emit(OverlayFailure(_messageFor(error.reason)));
+      _show(OverlayFailure(_messageFor(error.reason), captureId: captureId));
+      return;
+    } on ItemParseException catch (error) {
+      _log.info('Not an item: $error');
+      _show(
+        OverlayFailure(
+          'That does not look like an item. Hover an item in game, then '
+          'press Ctrl+D.',
+          captureId: captureId,
+        ),
+      );
+      return;
+    } on StatDataUnavailableException catch (error) {
+      _log.warning('No trade data', error);
+      _show(
+        OverlayFailure(
+          'The trade data is not downloaded yet. Check the internet '
+          'connection and try again.',
+          captureId: captureId,
+        ),
+      );
+      return;
     }
 
+    _show(check);
+    final finished = await _search(check);
+    // A newer capture, or closing the overlay, makes this result stale.
+    if (captureId != _captureId || state != check) return;
+    emit(finished);
+    if (!_isPointerOverPanel) _startHideTimer();
+  }
+
+  /// Runs [check]'s search and returns the finished state.
+  Future<OverlayPriceCheck> _search(OverlayPriceCheck check) async {
+    try {
+      final result = await _searchListings(check.built.query, league: league);
+      _log.info('Price check: ${result.total} listings in $league');
+      return check.finished(result: result);
+    } on TradeRateLimitedException catch (error) {
+      _log.info('Price check rate limited: $error');
+      return check.finished(
+        message:
+            'The trade site asks for a pause. Try again in '
+            '${error.retryAfter.inSeconds + 1} s.',
+      );
+    } on TradeApiException catch (error) {
+      _log.warning('Price check failed', error);
+      return check.finished(
+        message: 'Could not reach the trade site. Try again later.',
+      );
+    }
+  }
+
+  void _show(OverlayViewState state) {
+    emit(state);
     _window.showNearCursor();
     _isPointerOverPanel = false;
     _startHideTimer();
@@ -82,6 +155,7 @@ class OverlayCubit extends Cubit<OverlayViewState> {
 
   /// Hides the overlay, for example from its close button.
   void hide() {
+    _captureId++;
     _hideTimer?.cancel();
     _hideTimer = null;
     _isPointerOverPanel = false;

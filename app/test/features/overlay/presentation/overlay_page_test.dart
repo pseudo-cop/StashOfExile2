@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,15 +13,12 @@ import '../../../helpers/fakes.dart';
 
 void main() {
   group(OverlayPage, () {
-    late FakeItemTextSource source;
+    late OverlayFakes fakes;
     late OverlayCubit cubit;
 
     setUp(() {
-      source = FakeItemTextSource('Item Class: Rings\nRarity: Rare');
-      cubit = OverlayCubit(
-        captureItemText: CaptureItemText(source),
-        window: FakeOverlayWindow(),
-      );
+      fakes = OverlayFakes();
+      cubit = fakes.cubit();
     });
 
     tearDown(() => cubit.close());
@@ -33,27 +32,75 @@ void main() {
       ),
     );
 
+    Future<void> capture(WidgetTester tester) async {
+      await cubit.captureItem();
+      await tester.pump();
+    }
+
     testWidgets('shows nothing while hidden', (tester) async {
       await pumpPage(tester);
 
       expect(find.byType(Text), findsNothing);
     });
 
-    testWidgets('shows the captured item text', (tester) async {
+    testWidgets('shows the item while the search runs', (tester) async {
+      final search = Completer<TradeSearchResult>();
+      fakes.trade.next = (_) => search.future;
       await pumpPage(tester);
-      await cubit.captureItem();
+
+      unawaited(cubit.captureItem());
+      await tester.pump();
       await tester.pump();
 
-      expect(find.text('Item Class: Rings\nRarity: Rare'), findsOneWidget);
+      expect(find.text('Storm Loop'), findsOneWidget);
+      expect(find.text('Gold Ring'), findsOneWidget);
+      expect(find.text('Searching $testLeague...'), findsOneWidget);
+      search.complete(FakeTradeSearchRepository.sampleResult);
+      await tester.pump();
       cubit.hide();
     });
 
-    testWidgets('shows the failure message', (tester) async {
-      source.next = () async =>
+    testWidgets('shows grouped prices and the listing count', (tester) async {
+      await pumpPage(tester);
+      await capture(tester);
+
+      expect(find.text('2 chaos  x2'), findsOneWidget);
+      expect(find.text('1 divine'), findsOneWidget);
+      expect(
+        find.text('15 listing(s) in $testLeague - 1 stat filter(s)'),
+        findsOneWidget,
+      );
+      cubit.hide();
+    });
+
+    testWidgets('says when there are no listings', (tester) async {
+      fakes.trade.next = (_) async => const TradeSearchResult(
+        league: testLeague,
+        queryId: 'q',
+        total: 0,
+        listings: [],
+      );
+      await pumpPage(tester);
+      await capture(tester);
+
+      expect(find.text('No listings in $testLeague.'), findsOneWidget);
+      cubit.hide();
+    });
+
+    testWidgets('shows why the search failed', (tester) async {
+      fakes.trade.next = (_) async => throw const TradeApiException('down');
+      await pumpPage(tester);
+      await capture(tester);
+
+      expect(find.textContaining('Could not reach'), findsOneWidget);
+      cubit.hide();
+    });
+
+    testWidgets('shows a capture failure', (tester) async {
+      fakes.source.next = () async =>
           throw const ItemCaptureException(.nothingCopied, 'timed out');
       await pumpPage(tester);
-      await cubit.captureItem();
-      await tester.pump();
+      await capture(tester);
 
       expect(find.textContaining('Nothing was copied'), findsOneWidget);
       cubit.hide();
@@ -61,8 +108,7 @@ void main() {
 
     testWidgets('the close button hides the overlay', (tester) async {
       await pumpPage(tester);
-      await cubit.captureItem();
-      await tester.pump();
+      await capture(tester);
 
       await tester.tap(find.byTooltip('Close'));
       await tester.pump();
@@ -88,8 +134,7 @@ void main() {
         tester,
       ) async {
         await pumpPage(tester);
-        await cubit.captureItem();
-        await tester.pump();
+        await capture(tester);
         expect(panelOpacity(tester), overlayTranslucentOpacity);
 
         final mouse = await hoverPanel(tester);
@@ -101,17 +146,32 @@ void main() {
         cubit.hide();
       });
 
+      testWidgets('stays opaque when the prices arrive', (tester) async {
+        final search = Completer<TradeSearchResult>();
+        fakes.trade.next = (_) => search.future;
+        await pumpPage(tester);
+        unawaited(cubit.captureItem());
+        await tester.pump();
+        await tester.pump();
+        await hoverPanel(tester);
+
+        search.complete(FakeTradeSearchRepository.sampleResult);
+        await tester.pumpAndSettle();
+
+        expect(find.text('1 divine'), findsOneWidget);
+        expect(panelOpacity(tester), 1);
+        cubit.hide();
+      });
+
       testWidgets('the next capture starts translucent again', (tester) async {
         await pumpPage(tester);
-        await cubit.captureItem();
-        await tester.pump();
+        await capture(tester);
         final mouse = await hoverPanel(tester);
         // Back to the game for the next Ctrl+D.
         await mouse.moveTo(const Offset(790, 590));
         await tester.pumpAndSettle();
 
-        await cubit.captureItem();
-        await tester.pump();
+        await capture(tester);
 
         expect(panelOpacity(tester), overlayTranslucentOpacity);
         cubit.hide();
