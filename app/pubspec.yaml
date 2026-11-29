@@ -10,14 +10,20 @@ resolution: workspace
 
 dependencies:
   cupertino_icons: ^1.0.8
+  ffi: ^2.2.0
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.2
   get_it: ^9.3.0
+  hotkey_manager: ^0.3.0
+  logging: ^1.3.0
   poe_core:
     path: ../packages/poe_core
+  win32: ^6.4.0
   window_manager: ^0.6.0
 
 dev_dependencies:
+  bloc_test: ^10.0.1
   flutter_test:
     sdk: flutter
   very_good_analysis: ^11.0.0
