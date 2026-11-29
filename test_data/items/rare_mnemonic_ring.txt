@@ -1,0 +1,28 @@
+Item Class: Rings
+Rarity: Rare
+Eagle Nail
+Mnemonic Ring
+--------
+Quality (Mana Modifiers): +20% (augmented)
+--------
+Requires: Level 57
+--------
+Item Level: 79
+--------
+{ Implicit Modifier — Mana — 20% Increased }
+5(4-6)% increased maximum Mana
+--------
+{ Prefix Modifier "Hoarder's" (Tier: 1) }
+19(16-19)% increased Rarity of Items found
+{ Prefix Modifier "Opalescent" (Tier: 6) — Mana — 20% Increased }
++83(80-89) to maximum Mana
+{ Crafted Prefix Modifier "Essences" — Mana — 20% Increased }
+6(4-6)% increased maximum Mana
+{ Suffix Modifier "of the Savant" (Tier: 2) — Attribute }
++30(28-30) to Intelligence
+{ Suffix Modifier "of Consumption" (Tier: 2) — Mana — 20% Increased }
+Gain 20(15-20) Mana per enemy killed
+{ Suffix Modifier "of the Tempest" (Tier: 4) — Elemental, Lightning, Resistance }
++27(26-30)% to Lightning Resistance
+--------
+Build the mind, so that it may serve.

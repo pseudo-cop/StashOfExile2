@@ -1,0 +1,15 @@
+Item Class: Amulets
+Rarity: Magic
+Mnemonic Solar Amulet of the Virtuoso
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
++10(10-15) to Spirit
+--------
+{ Prefix Modifier "Mnemonic" (Tier: 1) — Mana }
+8(7-8)% increased maximum Mana
+{ Suffix Modifier "of the Virtuoso" (Tier: 1) — Attribute }
++33(31-33) to Intelligence

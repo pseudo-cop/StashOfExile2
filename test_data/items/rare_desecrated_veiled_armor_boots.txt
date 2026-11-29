@@ -1,0 +1,24 @@
+Item Class: Boots
+Rarity: Rare
+Vengeance Spur
+Ornate Greaves
+--------
+Armour: 333 (augmented)
+--------
+Requires: Level 70, 89 (augmented) Str
+--------
+Item Level: 82
+--------
+{ Prefix Modifier "Stout" (Tier: 5) — Life }
++64(60-69) to maximum Life
+{ Prefix Modifier "Rhino's" (Tier: 3) }
+30(27-32)% increased Armour
++54(41-63) to Stun Threshold
+{ Suffix Modifier "of Furring" (Tier: 1) — Armour, Elemental }
++40(38-43)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of Granite Skin" (Tier: 6) }
++113(98-124) to Stun Threshold
+{ Suffix Modifier "of Tzteosh" (Tier: 1) — Elemental, Fire, Resistance }
++42(41-45)% to Fire Resistance
+{ Prefix Modifier "Veiled" }
+Desecrated Prefix

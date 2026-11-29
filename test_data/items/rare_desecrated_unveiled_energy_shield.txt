@@ -1,0 +1,30 @@
+Item Class: Body Armours
+Rarity: Rare
+Behemoth Shell
+Vile Robe
+--------
+Quality: +20% (augmented)
+Energy Shield: 478 (augmented)
+--------
+Requires: Level 65, 116 (augmented) Int
+--------
+Sockets: S S 
+--------
+Item Level: 80
+--------
+36% increased Armour, Evasion and Energy Shield (rune)
+--------
+{ Prefix Modifier "Queen's" (Tier: 1) }
++61(57-61) to Spirit
+{ Prefix Modifier "Unassailable" (Tier: 2) — Energy Shield }
+97(92-100)% increased Energy Shield
+{ Prefix Modifier "Rapturous" (Tier: 2) — Life }
++195(190-199) to maximum Life
+{ Fractured Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++39(36-40)% to Cold Resistance
+{ Desecrated Suffix Modifier "of Amanamu" (Tier: 1) }
+12(6-12)% increased Spirit Reservation Efficiency of Skills
+{ Suffix Modifier "of the Furnace" (Tier: 4) — Elemental, Fire, Resistance }
++29(26-30)% to Fire Resistance
+--------
+Fractured Item

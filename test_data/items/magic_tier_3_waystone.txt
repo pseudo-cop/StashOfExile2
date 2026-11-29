@@ -1,0 +1,18 @@
+Item Class: Waystones
+Rarity: Magic
+Destructive Waystone (Tier 3) of Sleet
+--------
+Revives Available: 4 (augmented)
+Item Rarity: +12% (augmented)
+Pack Size: +9% (augmented)
+Waystone Drop Chance: +30% (augmented)
+--------
+Item Level: 69
+--------
+{ Prefix Modifier "Destructive" (Tier: 1) }
+Monsters have 113(80-120)% increased Critical Hit Chance
+Monsters have +11(11-15)% Critical Damage Bonus
+{ Suffix Modifier "of Sleet" (Tier: 1) }
+Area has patches of Chilled Ground
+--------
+Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once.

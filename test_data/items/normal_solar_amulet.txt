@@ -1,0 +1,10 @@
+Item Class: Amulets
+Rarity: Normal
+Solar Amulet
+--------
+Requires: Level 30
+--------
+Item Level: 79
+--------
+{ Implicit Modifier }
++10(10-15) to Spirit

@@ -1,0 +1,26 @@
+Item Class: Charms
+Rarity: Unique
+Valako's Roar
+Topaz Charm
+--------
+Lasts 4 Seconds
+Consumes 20 of 40 Charges on use
+Currently has 0 Charges
++25% to Lightning Resistance
+--------
+Requires: Level 5
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+Used when you take Lightning damage from a Hit — Unscalable Value
+--------
+{ Unique Modifier — Charm }
+Grants a Frenzy Charge on use — Unscalable Value
+{ Unique Modifier }
+32(30-40)% increased Charges gained
+--------
+The sea swells, the sky thunders; two ships tilt at odds.
+Flashes of light show only swinging axes... and a grin.
+--------
+Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters.

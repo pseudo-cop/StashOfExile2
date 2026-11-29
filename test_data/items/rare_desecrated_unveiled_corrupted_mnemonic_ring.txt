@@ -1,0 +1,30 @@
+Item Class: Rings
+Rarity: Rare
+Empyrean Hold
+Mnemonic Ring
+--------
+Quality (Mana Modifiers): +20% (augmented)
+--------
+Requires: Level 56
+--------
+Item Level: 80
+--------
+{ Implicit Modifier — Mana — 20% Increased }
+5(4-6)% increased maximum Mana
+--------
+{ Desecrated Prefix Modifier "Gentian" (Tier: 5) — Mana — 20% Increased }
++100(90-104) to maximum Mana
+{ Desecrated Prefix Modifier "Stout" (Tier: 4) — Life }
++68(60-69) to maximum Life
+{ Desecrated Prefix Modifier "Coursing" (Tier: 3) — Damage, Elemental, Lightning }
+18(18-22)% increased Lightning Damage
+{ Desecrated Suffix Modifier "of the Squall" (Tier: 7) — Elemental, Lightning, Resistance }
++14(11-15)% to Lightning Resistance
+{ Desecrated Suffix Modifier "of the Ice" (Tier: 2) — Elemental, Cold, Resistance }
++39(36-40)% to Cold Resistance
+{ Desecrated Suffix Modifier "of the Kaleidoscope" (Tier: 3) — Elemental, Fire, Cold, Lightning, Resistance }
++11(9-11)% to all Elemental Resistances
+--------
+Build the mind, so that it may serve.
+--------
+Corrupted

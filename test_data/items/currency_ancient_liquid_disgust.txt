@@ -1,0 +1,16 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Ancient Liquid Disgust
+--------
+Stack Size: 2/10
+--------
+Removes a random modifer and Augments a Rare Time-Lost Jewel with a
+new guaranteed Crafted modifier
+
+
+Ruby: Notable Passive Skills in Radius also grant (3-5)% increased Life Regeneration rate
+Sapphire: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill
+Emerald: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill
+--------
+Right click this item then left click a Rare Time-Lost Jewel to apply it.
+Shift click to unstack.

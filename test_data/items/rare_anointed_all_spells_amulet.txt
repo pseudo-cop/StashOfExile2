@@ -1,0 +1,31 @@
+Item Class: Amulets
+Rarity: Rare
+Agony Torc
+Stellar Amulet
+--------
+Quality (Caster Modifiers): +40% (augmented)
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+{ Enhancement }
+Allocates Paragon — Unscalable Value
+--------
+{ Implicit Modifier — Attribute }
++5(5-7) to all Attributes
+--------
+{ Prefix Modifier "Marchioness'" (Tier: 2) }
++44(43-46) to Spirit
+{ Prefix Modifier "Phantasm's" (Tier: 3) — Evasion }
+36(33-38)% increased Evasion Rating
+{ Prefix Modifier "Blue" (Tier: 3) — Mana }
++163(150-164) to maximum Mana
+{ Fractured Suffix Modifier "of the Sorcerer" (Tier: 1) — Caster, Gem — 40% Increased }
++3 to Level of all Spell Skills
+{ Desecrated Suffix Modifier "of Kurgal" (Tier: 1) — Gem }
++5(3-5)% to Quality of all Skills
+{ Suffix Modifier "of Archaeology" (Tier: 1) }
+18(15-18)% increased Rarity of Items found
+--------
+Fractured Item

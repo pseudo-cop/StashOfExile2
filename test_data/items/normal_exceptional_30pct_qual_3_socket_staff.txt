@@ -1,0 +1,13 @@
+Item Class: Staves
+Rarity: Normal
+Exceptional Paralysing Staff
+--------
+Quality: +30% (augmented)
+--------
+Requires: Level 52, 88 (augmented) Int
+--------
+Sockets: S S S 
+--------
+Item Level: 79
+--------
+Grants Skill: Level 18 Enervating Nova
