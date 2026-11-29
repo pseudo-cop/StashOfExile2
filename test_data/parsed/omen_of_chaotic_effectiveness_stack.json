@@ -1,0 +1,10 @@
+{
+  "itemClass": "Omen",
+  "rarity": "currency",
+  "typeLine": "Omen of Chaotic Effectiveness",
+  "stackSize": "2/10",
+  "textSections": [
+    "While this item is active in your inventory your next\nChaos Orb will replace all Modifiers on a Waystone\nwith Modifiers that do not grant Monster Effectiveness",
+    "Right click this item in your inventory to set it to be active. This item is consumed when triggered.\nShift click to unstack."
+  ]
+}
