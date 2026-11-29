@@ -51,6 +51,14 @@ class _Panel extends StatefulWidget {
 
 class _PanelState extends State<_Panel> {
   bool _isOpaque = false;
+  final GlobalKey _panelKey = GlobalKey();
+
+  /// The panel's area in the window, in logical pixels.
+  Rect? _panelRect() {
+    final box = _panelKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return null;
+    return box.localToGlobal(Offset.zero) & box.size;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,8 +73,10 @@ class _PanelState extends State<_Panel> {
           cubit.setPointerOverPanel(isOver: true);
           if (!_isOpaque) setState(() => _isOpaque = true);
         },
-        onExit: (_) => cubit.setPointerOverPanel(isOver: false),
+        onExit: (_) =>
+            cubit.setPointerOverPanel(isOver: false, panelRect: _panelRect()),
         child: AnimatedOpacity(
+          key: _panelKey,
           opacity: _isOpaque ? 1 : overlayTranslucentOpacity,
           duration: const Duration(milliseconds: 150),
           child: _decorated(colors, cubit),

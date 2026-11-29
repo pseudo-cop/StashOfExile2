@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 
@@ -36,4 +38,10 @@ class FakeOverlayWindow implements OverlayWindow {
 
   @override
   void setClickable({required bool clickable}) => this.clickable.add(clickable);
+
+  /// What [cursorInWindow] returns.
+  Offset? cursor;
+
+  @override
+  Offset? cursorInWindow() => cursor;
 }

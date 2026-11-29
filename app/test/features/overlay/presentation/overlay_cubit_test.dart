@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:poe_core/poe_core.dart';
@@ -91,6 +93,36 @@ void main() {
           ..setPointerOverPanel(isOver: true)
           ..setPointerOverPanel(isOver: true)
           ..setPointerOverPanel(isOver: false);
+
+        expect(window.clickable, [true, false]);
+      });
+
+      test('ignores a leave while the cursor is still on the panel', () async {
+        final cubit = build();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+        const panel = Rect.fromLTWH(0, 0, 300, 200);
+
+        // Windows reports a false leave right after the window turns
+        // clickable; the real cursor is still on the panel.
+        window.cursor = const Offset(150, 100);
+        cubit
+          ..setPointerOverPanel(isOver: true)
+          ..setPointerOverPanel(isOver: false, panelRect: panel);
+
+        expect(window.clickable, [true]);
+      });
+
+      test('honours a leave once the cursor is off the panel', () async {
+        final cubit = build();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+        const panel = Rect.fromLTWH(0, 0, 300, 200);
+
+        window.cursor = const Offset(350, 100);
+        cubit
+          ..setPointerOverPanel(isOver: true)
+          ..setPointerOverPanel(isOver: false, panelRect: panel);
 
         expect(window.clickable, [true, false]);
       });

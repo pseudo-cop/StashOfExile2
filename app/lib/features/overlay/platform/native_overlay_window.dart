@@ -96,7 +96,19 @@ class NativeOverlayWindow implements OverlayWindow {
   }
 
   @override
+  Offset? cursorInWindow() => using((arena) {
+    final point = arena<POINT>();
+    if (!GetCursorPos(point).value || !ScreenToClient(_hwnd, point)) {
+      return null;
+    }
+    final scale = GetDpiForWindow(_hwnd) / 96;
+    if (scale <= 0) return null;
+    return Offset(point.ref.x / scale, point.ref.y / scale);
+  });
+
+  @override
   void setClickable({required bool clickable}) {
+    _log.fine('Overlay clickable: $clickable');
     // Click-through keeps forwarding mouse movement (`forward: true`), so
     // Flutter's MouseRegion still sees the cursor enter and leave the panel.
     final ok = clickable

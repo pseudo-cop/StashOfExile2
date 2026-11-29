@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 /// Controls the overlay window. A platform service, so the overlay cubit can
 /// be tested without a real window.
 abstract interface class OverlayWindow {
@@ -19,4 +21,8 @@ abstract interface class OverlayWindow {
 
   /// Hides the window and makes it click-through again.
   void hide();
+
+  /// The mouse cursor's position in the window, in logical pixels (the
+  /// same coordinates as the Flutter UI). Null when it cannot be read.
+  Offset? cursorInWindow();
 }
