@@ -89,6 +89,7 @@ Planned for the overlay work (verify current plugin state before relying on them
 ## Code rules
 
 - **Strict lints.** Enable strict analyzer modes (`strict-casts`, `strict-inference`, `strict-raw-types`) on top of `very_good_analysis`. Fix lint warnings; do not silence them with `// ignore:` unless there is a written reason in the same line.
+- **Use modern Dart syntax wherever it applies.** For example, dot shorthands (`padding: .all(8)`, `mainAxisAlignment: .center`, `color: .fromARGB(...)`), `new` constructor shorthand (`const new({super.key})`), switch expressions, patterns and records. Run `dart fix --apply` to pick up migrations the analyzer suggests.
 - **Models are immutable** (freezed). Never mutate a model in place.
 - **Generated code** (`*.freezed.dart`, `*.g.dart`, drift output): never edit by hand. Regenerate with `dart run build_runner build --delete-conflicting-outputs`.
 - **Error handling:** `poe_core` throws typed exceptions (for example a rate-limit exception, an API error exception, a parse exception). Blocs catch them and map them to explicit error states. Do not swallow exceptions silently. Do not let raw exceptions reach widgets.

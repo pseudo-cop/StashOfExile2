@@ -1,0 +1,26 @@
+name: stashofexile2
+description: Windows desktop overlay for Path of Exile 2 price checking.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+resolution: workspace
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  get_it: ^9.3.0
+  poe_core:
+    path: ../packages/poe_core
+  window_manager: ^0.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true
