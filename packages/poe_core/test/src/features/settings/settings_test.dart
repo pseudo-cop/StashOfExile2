@@ -44,6 +44,7 @@ void main() {
       expect(settings.listingStatus, ListingStatus.securable);
       expect(settings.rollFraction, 0.9);
       expect(settings.autoHideSeconds, 10);
+      expect(settings.checkForUpdates, isTrue);
     });
 
     test('clamped keeps values inside their ranges', () {
@@ -82,6 +83,7 @@ void main() {
         listingStatus: ListingStatus.available,
         rollFraction: 0.75,
         autoHideSeconds: 20,
+        checkForUpdates: false,
       );
 
       expect(settingsFromDto(settingsToDto(settings)), settings);

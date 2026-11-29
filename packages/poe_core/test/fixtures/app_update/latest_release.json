@@ -1,0 +1,27 @@
+{
+  "html_url": "https://github.com/pseudo-cop/StashOfExile2/releases/tag/v0.1.0",
+  "tag_name": "v0.1.0",
+  "name": "StashOfExile2 0.1.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-11-29T15:33:12Z",
+  "body": "## What's Changed\n* (trimmed)",
+  "assets": [
+    {
+      "name": "StashOfExile2-0.1.0-setup.exe",
+      "content_type": "application/x-msdownload",
+      "state": "uploaded",
+      "size": 11898222,
+      "digest": "sha256:ffc15ac56741fdd3a8d350afb4315abe493817245e55409659a7e0a49dcd95be",
+      "browser_download_url": "https://github.com/pseudo-cop/StashOfExile2/releases/download/v0.1.0/StashOfExile2-0.1.0-setup.exe"
+    },
+    {
+      "name": "StashOfExile2-0.1.0-windows-x64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 14008336,
+      "digest": "sha256:11969537d8ec54170cb3e5dd4a86e9f59c6ad0a61914588ae21d3de26e06e9ce",
+      "browser_download_url": "https://github.com/pseudo-cop/StashOfExile2/releases/download/v0.1.0/StashOfExile2-0.1.0-windows-x64.zip"
+    }
+  ]
+}

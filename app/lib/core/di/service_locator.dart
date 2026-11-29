@@ -8,9 +8,11 @@ import 'package:stashofexile2/core/config/app_info.dart';
 import 'package:stashofexile2/core/config/trade_config.dart';
 import 'package:stashofexile2/core/platform/app_paths.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
+import 'package:stashofexile2/core/platform/link_opener.dart';
+import 'package:stashofexile2/features/app_update/platform/update_installer.dart';
+import 'package:stashofexile2/features/app_update/presentation/update_cubit.dart';
 import 'package:stashofexile2/features/item_capture/platform/recording_item_text_source.dart';
 import 'package:stashofexile2/features/item_capture/platform/win32_item_text_source.dart';
-import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
 import 'package:stashofexile2/features/overlay/platform/native_overlay_window.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_hotkeys.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
@@ -32,8 +34,9 @@ const bool _saveCaptures = kDebugMode && bool.fromEnvironment('SAVE_CAPTURES');
 
 final _log = Logger('app');
 
-/// Registers every service, use case and cubit.
-void configureDependencies() {
+/// Registers every service, use case and cubit. [quitApp] closes the app;
+/// the update cubit runs it once the installer has started.
+void configureDependencies({required Future<void> Function() quitApp}) {
   getIt
     // Platform services.
     ..registerLazySingleton<ItemTextSource>(_itemTextSource)
@@ -41,6 +44,7 @@ void configureDependencies() {
     ..registerLazySingleton(OverlayHotkeys.new)
     ..registerLazySingleton(AppTray.new)
     ..registerLazySingleton<LinkOpener>(ShellLinkOpener.new)
+    ..registerLazySingleton<UpdateInstaller>(InnoUpdateInstaller.new)
     // Data.
     ..registerLazySingleton(_openCacheDatabase, dispose: (db) => db.close())
     ..registerLazySingleton(() => createTradeDio(userAgent: tradeUserAgent))
@@ -53,6 +57,14 @@ void configureDependencies() {
     ..registerLazySingleton<TradeSearchRepository>(
       () => TradeSearchRepositoryImpl(TradeSearchRemoteDataSource(getIt())),
     )
+    ..registerLazySingleton<UpdateRepository>(
+      () => UpdateRepositoryImpl(
+        GitHubReleaseRemoteDataSource(
+          createGitHubDio(userAgent: tradeUserAgent),
+          repository: releaseRepository,
+        ),
+      ),
+    )
     ..registerLazySingleton<SettingsRepository>(
       () => SettingsRepositoryImpl(SettingsLocalDataSource(getIt())),
     )
@@ -60,11 +72,23 @@ void configureDependencies() {
     ..registerFactory(() => CaptureItemText(getIt()))
     ..registerFactory(() => LoadStatData(getIt()))
     ..registerFactory(() => SearchListings(getIt()))
+    ..registerFactory(() => CheckForUpdate(getIt(), currentVersion: appVersion))
+    ..registerFactory(() => DownloadUpdate(getIt()))
     ..registerFactory(() => LoadSettings(getIt()))
     ..registerFactory(() => SaveSettings(getIt()))
     // Keeps the trade data and stat matcher in memory: one per app.
     ..registerLazySingleton(() => PreparePriceCheck(loadStatData: getIt()))
     // Cubits.
+    ..registerLazySingleton(
+      () => UpdateCubit(
+        checkForUpdate: getIt(),
+        downloadUpdate: getIt(),
+        installer: getIt(),
+        links: getIt(),
+        quitApp: quitApp,
+      ),
+      dispose: (cubit) => cubit.close(),
+    )
     ..registerLazySingleton(
       () => SettingsCubit(
         loadSettings: getIt(),

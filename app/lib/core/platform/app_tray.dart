@@ -13,6 +13,7 @@ class AppTray {
 
   TrayIcon? _icon;
   Menu? _menu;
+  MenuItem? _updateItem;
 
   /// Adds the icon. [onSettings] runs when the user picks Settings, and
   /// [onQuit] when they pick Quit.
@@ -68,6 +69,27 @@ class AppTray {
     _log.info('Tray icon shown');
   }
 
+  /// Adds "Update to [version]…" at the top of the menu; [onClick] runs
+  /// when it is picked. Shown once: later calls do nothing.
+  void showUpdateAvailable(String version, {required void Function() onClick}) {
+    final menu = _menu;
+    if (menu == null || _updateItem != null) return;
+    final item = MenuItem.createWithLabelAndType(
+      'Update to $version\u2026',
+      MenuItemType.normal,
+    );
+    if (item == null) return;
+    item.addListener((event) {
+      if (event is MenuItemClickedEvent) onClick();
+    });
+    menu
+      ..insertItem(0, item)
+      ..insertSeparator(1);
+    _updateItem = item;
+    _icon?.setTooltip('Stash of Exile 2 - version $version is available');
+    _log.info('Tray offers the update to $version');
+  }
+
   /// Removes the icon, so no stale icon is left in the notification area.
   void dispose() {
     _icon
@@ -76,5 +98,6 @@ class AppTray {
     _menu?.dispose();
     _icon = null;
     _menu = null;
+    _updateItem = null;
   }
 }

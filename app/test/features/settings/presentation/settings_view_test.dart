@@ -142,6 +142,21 @@ void main() {
       expect(find.textContaining('could not be saved'), findsOneWidget);
     });
 
+    testWidgets('the update check at startup can be switched off', (
+      tester,
+    ) async {
+      await openSettings(tester);
+      final toggle = find.byKey(const Key('check-for-updates'));
+      await tester.ensureVisible(toggle);
+      expect(tester.widget<Switch>(toggle).value, isTrue);
+
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+
+      expect(settingsFakes.repository.saved?.checkForUpdates, isFalse);
+      expect(tester.widget<Switch>(toggle).value, isFalse);
+    });
+
     testWidgets('Esc closes the panel', (tester) async {
       await openSettings(tester);
 

@@ -13,6 +13,8 @@ Download the latest version from [Releases](https://github.com/pseudo-cop/StashO
 
 The builds are not code-signed yet, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**.
 
+**Updates:** from 0.2.0 on, the app checks for a new version when it starts (you can turn this off in Settings). When one is out, the tray menu shows **Update to x.y.z…** and the settings show an **Install** button: the app downloads the installer, checks it against the release's SHA-256, closes and installs it, and starts again. Nothing is downloaded until you click. The portable version opens the download page instead.
+
 Using it: run Path of Exile 2 in windowed fullscreen, hover an item and press **Ctrl+D** for its prices, or **Ctrl+Alt+D** to adjust the search before it runs. The app lives in the notification area (tray): its menu has **Settings…** (league, which listings to include, how closely modifier rolls must match, how long prices stay up) and **Quit**. Logs and the trade data cache are in `%LOCALAPPDATA%\StashOfExile2Dart`.
 
 ## What this is

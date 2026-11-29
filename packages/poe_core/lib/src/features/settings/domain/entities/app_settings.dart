@@ -23,6 +23,10 @@ abstract class AppSettings with _$AppSettings {
     /// How long the prices stay up before the overlay hides itself, in
     /// seconds.
     @Default(AppSettings.defaultAutoHideSeconds) int autoHideSeconds,
+
+    /// Whether the app asks GitHub for a newer version when it starts.
+    /// Updates are only downloaded and installed when the user says so.
+    @Default(true) bool checkForUpdates,
   }) = _AppSettings;
 
   const new _();
