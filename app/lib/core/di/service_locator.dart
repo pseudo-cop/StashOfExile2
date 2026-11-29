@@ -21,8 +21,7 @@ final GetIt getIt = GetIt.instance;
 ///
 /// Off unless the app runs with `--dart-define=SAVE_CAPTURES=true`, and
 /// always off in profile and release builds.
-const bool _saveCaptures =
-    kDebugMode && bool.fromEnvironment('SAVE_CAPTURES');
+const bool _saveCaptures = kDebugMode && bool.fromEnvironment('SAVE_CAPTURES');
 
 final _log = Logger('app');
 
