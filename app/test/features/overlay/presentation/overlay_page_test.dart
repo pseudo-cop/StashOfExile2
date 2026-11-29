@@ -78,6 +78,20 @@ void main() {
       cubit.hide();
     });
 
+    testWidgets('a finished check can be opened on the trade site', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+      await capture(tester);
+
+      expect(find.byKey(const Key('back-to-form')), findsNothing);
+      await tester.tap(find.byKey(const Key('open-trade')));
+      await tester.pump();
+
+      expect(fakes.links.opened, hasLength(1));
+      expect(cubit.state, const OverlayHidden());
+    });
+
     testWidgets('says when there are no listings', (tester) async {
       fakes.trade.next = (_) async => const TradeSearchResult(
         league: testLeague,
@@ -89,6 +103,7 @@ void main() {
       await capture(tester);
 
       expect(find.text('No listings in $testLeague.'), findsOneWidget);
+      expect(find.byKey(const Key('open-trade')), findsNothing);
       cubit.hide();
     });
 

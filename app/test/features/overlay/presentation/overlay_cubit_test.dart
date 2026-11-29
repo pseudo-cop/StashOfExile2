@@ -349,5 +349,47 @@ void main() {
         expect(cubit.state, const OverlayHidden());
       });
     });
+
+    group('open on trade site', () {
+      test('opens the search page and hides the overlay', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+
+        cubit.openOnTradeSite();
+
+        expect(
+          fakes.links.opened.single.toString(),
+          'https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/q1',
+        );
+        expect(cubit.state, const OverlayHidden());
+      });
+
+      test('stays up when the browser could not be started', () async {
+        fakes.links.succeeds = false;
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+
+        cubit.openOnTradeSite();
+
+        expect(cubit.state, _check(.done));
+      });
+
+      test('does nothing before the search has finished', () async {
+        final search = Completer<TradeSearchResult>();
+        fakes.trade.next = (_) => search.future;
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        final capture = cubit.captureItem();
+        await pumpEventQueue();
+
+        cubit.openOnTradeSite();
+
+        expect(fakes.links.opened, isEmpty);
+        search.complete(FakeTradeSearchRepository.sampleResult);
+        await capture;
+      });
+    });
   });
 }

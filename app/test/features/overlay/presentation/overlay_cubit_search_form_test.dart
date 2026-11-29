@@ -264,5 +264,64 @@ void main() {
         'explicit.stat_3299347043',
       );
     });
+
+    group('back to the form', () {
+      test('returns to the form with the edits kept, with focus', () async {
+        final cubit = fakes.cubit(autoHide: const Duration(milliseconds: 10));
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+        cubit.setStatMax(0, 75);
+        await cubit.submitSearch();
+        expect(fakes.window.hasFocus, isFalse);
+
+        cubit.backToSearchForm();
+        await Future<void>.delayed(const Duration(milliseconds: 40));
+
+        final form = cubit.state as OverlaySearchForm;
+        expect(form.query.stats.single.max, 75);
+        expect(fakes.window.hasFocus, isTrue);
+      });
+
+      test('a search still running when going back is dropped', () async {
+        final search = Completer<TradeSearchResult>();
+        fakes.trade.next = (_) => search.future;
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+
+        final submitted = cubit.submitSearch();
+        cubit.backToSearchForm();
+        search.complete(FakeTradeSearchRepository.sampleResult);
+        await submitted;
+
+        expect(cubit.state, isA<OverlaySearchForm>());
+      });
+
+      test('the form can be searched again after going back', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+        await cubit.submitSearch();
+        cubit
+          ..backToSearchForm()
+          ..setStatEnabled(0, enabled: false);
+        await cubit.submitSearch();
+
+        expect(fakes.trade.searches, hasLength(2));
+        expect(fakes.trade.searches.last.$1.stats.single.disabled, isTrue);
+      });
+
+      test('is ignored for a direct price check', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+        final shown = cubit.state;
+
+        cubit.backToSearchForm();
+
+        expect(cubit.state, shown);
+        expect(fakes.window.focused, 0);
+      });
+    });
   });
 }

@@ -76,7 +76,7 @@ class OverlayPage extends StatelessWidget {
             color: AppColors.rarity(state.item.rarity),
           ),
           body: PriceCheckView(state: state),
-          footer: _footerFor(state),
+          footer: _PriceCheckFooter(state: state),
         ),
         OverlaySettingsOpen(:final id) => _Keys(
           onEscape: cubit.hide,
@@ -118,21 +118,72 @@ class OverlayPage extends StatelessWidget {
       },
     );
   }
+}
 
-  static Widget? _footerFor(OverlayPriceCheck state) {
+/// The price check's footer: what was searched, then the actions: back to
+/// the filters (when the check came from the search form) and opening the
+/// search on the trade website (once it has finished).
+class _PriceCheckFooter extends StatelessWidget {
+  const new({required this.state});
+
+  final OverlayPriceCheck state;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<OverlayCubit>();
     final result = state.result;
     final unmatched = state.built.unmatched.length;
-    if (result == null && unmatched == 0) return null;
     final filters = state.built.query.stats.where((f) => !f.disabled).length;
-    return Text(
-      [
-        if (result != null) ...[
-          _count(result.total, 'listing'),
-          result.league,
-          if (filters > 0) _count(filters, 'stat filter'),
+    final summary = [
+      if (result != null) ...[
+        _count(result.total, 'listing'),
+        result.league,
+        if (filters > 0) _count(filters, 'stat filter'),
+      ],
+      if (unmatched > 0) '${_count(unmatched, 'line')} not searched',
+    ].join('  ·  ');
+    final canGoBack = state.form != null;
+    final canOpen = result != null && result.total > 0;
+
+    return Column(
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
+      children: [
+        if (summary.isNotEmpty) Text(summary),
+        if (canGoBack || canOpen) ...[
+          if (summary.isNotEmpty) const SizedBox(height: 6),
+          Row(
+            children: [
+              if (canGoBack)
+                TextButton.icon(
+                  key: const Key('back-to-form'),
+                  onPressed: cubit.backToSearchForm,
+                  icon: const Icon(Icons.arrow_back_rounded, size: 15),
+                  label: const Text('Edit filters'),
+                ),
+              Expanded(
+                child: Align(
+                  alignment: .centerRight,
+                  child: canOpen
+                      ? TextButton.icon(
+                          key: const Key('open-trade'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.gold,
+                          ),
+                          onPressed: cubit.openOnTradeSite,
+                          icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                          label: const Text(
+                            'Open on trade site',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ),
+            ],
+          ),
         ],
-        if (unmatched > 0) '${_count(unmatched, 'line')} not searched',
-      ].join('  ·  '),
+      ],
     );
   }
 }

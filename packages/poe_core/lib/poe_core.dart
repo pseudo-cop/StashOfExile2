@@ -50,3 +50,4 @@ export 'src/features/trade_search/data/trade_search_repository_impl.dart';
 export 'src/features/trade_search/domain/entities/trade_listing.dart';
 export 'src/features/trade_search/domain/search_listings_use_case.dart';
 export 'src/features/trade_search/domain/trade_search_repository.dart';
+export 'src/features/trade_search/domain/trade_site_link.dart';

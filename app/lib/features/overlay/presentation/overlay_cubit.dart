@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';
@@ -21,7 +22,10 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     required this._searchListings,
     required this._window,
     required this._preferences,
+    required this._linkOpener,
   }) : super(const OverlayHidden());
+
+  final LinkOpener _linkOpener;
 
   final PriceCheckPreferences Function() _preferences;
   final CaptureItemText _captureItemText;
@@ -164,10 +168,40 @@ class OverlayCubit extends Cubit<OverlayViewState> {
       built: form.built.copyWith(query: form.query),
       league: form.league,
       status: .searching,
+      form: form,
     );
     emit(check);
     _startHideTimerUnlessHovered();
     await _searchAndShow(check);
+  }
+
+  /// Goes back from a price check to the search form it was run from, with
+  /// the edits kept, so other filters can be picked. The form takes
+  /// keyboard focus again. A search still running is dropped.
+  void backToSearchForm() {
+    final check = state;
+    if (check is! OverlayPriceCheck) return;
+    final form = check.form;
+    if (form == null) return;
+    _hideTimer?.cancel();
+    emit(form);
+    _window.takeFocus();
+  }
+
+  /// Opens the finished price check's search on the trade website, where
+  /// all listings, the site's filters and whispers are, then hides the
+  /// overlay: the browser comes to the front.
+  void openOnTradeSite() {
+    final check = state;
+    if (check is! OverlayPriceCheck) return;
+    final result = check.result;
+    if (result == null) return;
+    final url = tradeSearchPageUrl(
+      league: result.league,
+      queryId: result.queryId,
+    );
+    _log.info('Opening the search on the trade site');
+    if (_linkOpener.open(url)) hide();
   }
 
   /// Edits one item filter; an item without one starts from a switched-off

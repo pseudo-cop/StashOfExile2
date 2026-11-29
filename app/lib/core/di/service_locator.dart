@@ -10,6 +10,7 @@ import 'package:stashofexile2/core/platform/app_paths.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
 import 'package:stashofexile2/features/item_capture/platform/recording_item_text_source.dart';
 import 'package:stashofexile2/features/item_capture/platform/win32_item_text_source.dart';
+import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
 import 'package:stashofexile2/features/overlay/platform/native_overlay_window.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_hotkeys.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
@@ -39,6 +40,7 @@ void configureDependencies() {
     ..registerLazySingleton<OverlayWindow>(NativeOverlayWindow.new)
     ..registerLazySingleton(OverlayHotkeys.new)
     ..registerLazySingleton(AppTray.new)
+    ..registerLazySingleton<LinkOpener>(ShellLinkOpener.new)
     // Data.
     ..registerLazySingleton(_openCacheDatabase, dispose: (db) => db.close())
     ..registerLazySingleton(() => createTradeDio(userAgent: tradeUserAgent))
@@ -79,6 +81,7 @@ void configureDependencies() {
         searchListings: getIt(),
         window: getIt(),
         preferences: () => priceCheckPreferences(getIt<SettingsCubit>().state),
+        linkOpener: getIt(),
       ),
     );
 }

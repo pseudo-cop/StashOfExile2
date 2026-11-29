@@ -171,5 +171,24 @@ void main() {
       expect(find.byKey(const Key('origin')), findsNothing);
       cubit.hide();
     });
+
+    testWidgets('after searching, Edit filters goes back to the form', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await tester.enterText(field('stat-0', 'max'), '75');
+      await tester.tap(find.byKey(const Key('search')));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('1 divine'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('back-to-form')));
+      await tester.pump();
+
+      expect(find.text('Base: Gold Ring'), findsOneWidget);
+      expect(fieldText(tester, 'stat-0', 'max'), '75');
+      expect(fakes.window.hasFocus, isTrue);
+      cubit.hide();
+    });
   });
 }

@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';
@@ -192,8 +193,26 @@ class FakeOverlayWindow implements OverlayWindow {
   void endMove() => moves.add('end');
 }
 
+/// A [LinkOpener] that records the links instead of opening a browser.
+class FakeLinkOpener implements LinkOpener {
+  /// Every opened link, in order.
+  final opened = <Uri>[];
+
+  /// What [open] answers.
+  bool succeeds = true;
+
+  @override
+  bool open(Uri url) {
+    opened.add(url);
+    return succeeds;
+  }
+}
+
 /// The fakes behind one test cubit, and a factory for it.
 class OverlayFakes {
+  /// The browser.
+  final links = FakeLinkOpener();
+
   /// The copied item text.
   final source = FakeItemTextSource();
 
@@ -230,6 +249,7 @@ class OverlayFakes {
       searchListings: SearchListings(trade),
       window: window,
       preferences: () => preferences,
+      linkOpener: links,
     );
   }
 }
