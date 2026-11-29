@@ -1,0 +1,150 @@
+# CLAUDE.md
+
+Project rules for the PoE2 price checker. Read this before making changes.
+
+## Project
+
+A Windows desktop overlay for Path of Exile 2, similar to Awakened PoE Trade / Exiled Exchange 2. The user hovers an item in game, presses a hotkey, and the overlay shows trade prices. The price checker is the first feature; more features come later (currency exchange, crafting helpers, etc.).
+
+- **Platform:** Windows only (Flutter desktop).
+- **Language:** Dart. Flutter for the app.
+- **The game runs in windowed fullscreen (borderless).** Exclusive fullscreen hides overlays and is not supported.
+
+## Repo layout
+
+Dart workspace:
+
+```
+packages/
+  poe_core/                      # Pure Dart. NO Flutter imports, ever.
+    lib/
+      poe_core.dart              # Public API: export only what app needs
+      src/
+        core/                    # Shared: errors/exceptions, logging, rate limiter, dio setup
+        features/
+          <feature>/
+            domain/              # entities, repository interfaces, use cases
+            data/                # DTOs, data sources (dio, drift), repository impls, mappers
+    test/                        # Mirrors lib/src structure
+app/
+  lib/
+    core/                        # Theme, DI/composition root, logging handlers, platform services
+    features/
+      <feature>/
+        presentation/            # bloc/cubit, pages, widgets
+        (platform/)              # Windows-specific implementations of domain interfaces, if needed
+test_data/items/                 # Real in-game item texts used as parser fixtures
+```
+
+- Structure is **feature-first**: group by feature (for example `item_parser`, `price_check`, `stat_data`, `settings`), and inside each feature split by Clean Architecture layer.
+- `poe_core` holds the `domain` and `data` layers of features. `app` holds the `presentation` layer and anything that needs Flutter or Windows-specific APIs (overlay window, hotkeys, clipboard, Win32 calls).
+- `app` depends on `poe_core`. `poe_core` never depends on `app`.
+- If code does not need Flutter, it belongs in `poe_core`.
+- The `overlay` feature lives only in `app` (it has no domain or data layer worth sharing).
+
+## Architecture
+
+- **State management:** Bloc / Cubit (`flutter_bloc`). UI widgets read state from Blocs and send events or call Cubit methods. No business logic in widgets.
+- **Data flow:** hotkey -> copy item -> `poe_core` parser -> query builder -> trade client -> Bloc state -> overlay UI.
+- **Overlay:** implemented in Dart by setting Win32 window styles on the Flutter window (`window_manager` for window options, `win32` via FFI for extended styles). No separate overlay framework or process. The overlay must be transparent, always on top, click-through, and must never steal keyboard focus from the game (`WS_EX_NOACTIVATE`, show without activating).
+### Clean Architecture rules (per feature)
+
+Dependencies point inward: `presentation -> domain <- data`. The domain layer depends on nothing else.
+
+- **Domain**: pure Dart business rules.
+  - *Entities*: immutable freezed classes (for example `ParsedItem`, `Mod`, `PriceResult`).
+  - *Repository interfaces*: abstract classes; implementations live in `data`.
+  - *Use cases*: one class per action (for example `ParseItemText`, `SearchListings`), with a single public method. Blocs call use cases.
+  - No `dio`, `drift`, JSON, or Flutter imports in `domain`.
+- **Data**: implements the domain's interfaces.
+  - *DTOs*: json_serializable classes that mirror API/DB shapes. Keep them separate from entities and convert with mappers.
+  - *Data sources*: remote (dio) and local (drift). Rate limiting and retries belong here, not in use cases.
+  - *Repository implementations*: combine data sources, map DTOs to entities, and throw typed exceptions on failure.
+- **Presentation** (in `app`): Blocs/Cubits, pages, widgets.
+  - Blocs depend on use cases only, never on repositories, data sources, or dio/drift directly.
+  - Blocs catch exceptions from use cases and emit explicit error states.
+- **Platform services** (hotkey, clipboard copy, overlay window control): define the interface in the feature's `domain`, implement it in `app`. This keeps Win32 and Flutter specifics out of `poe_core`.
+- **Cross-feature rules**: one feature may use another feature's public domain API (entities, use cases) but never its `data` or `presentation` internals. Shared, feature-agnostic code goes in `core/`.
+- **Naming**: files are `snake_case`; suffix by role (`*_entity` optional, `*_dto.dart`, `*_repository.dart`, `*_repository_impl.dart`, `*_use_case.dart`, `*_bloc.dart`, `*_cubit.dart`).
+- **Tests mirror the layers**: use cases get unit tests, data layer tests mock dio and drift, Bloc tests use `bloc_test`.
+
+- **Keep the UI swappable.** The overlay UI receives plain data objects (for example a `PriceResult`), not raw API responses, so the renderer could be replaced later without touching `poe_core`.
+
+## Packages (decided)
+
+| Purpose | Package |
+|---|---|
+| State management | `flutter_bloc` |
+| HTTP | `dio` (use interceptors for rate limiting and retries) |
+| Persistence | `drift` (SQLite) for cached trade data, settings, price history |
+| Models | `freezed` + `json_serializable` |
+| Logging | `logging` |
+| Dependency injection | `get_it` (app only) |
+| Lints | `very_good_analysis` |
+
+Planned for the overlay work (verify current plugin state before relying on them): `window_manager`, `hotkey_manager`, `win32`.
+
+**Do not add any dependency (including dev dependencies) without asking first.**
+
+## Code rules
+
+- **Strict lints.** Enable strict analyzer modes (`strict-casts`, `strict-inference`, `strict-raw-types`) on top of `very_good_analysis`. Fix lint warnings; do not silence them with `// ignore:` unless there is a written reason in the same line.
+- **Models are immutable** (freezed). Never mutate a model in place.
+- **Generated code** (`*.freezed.dart`, `*.g.dart`, drift output): never edit by hand. Regenerate with `dart run build_runner build --delete-conflicting-outputs`.
+- **Error handling:** `poe_core` throws typed exceptions (for example a rate-limit exception, an API error exception, a parse exception). Blocs catch them and map them to explicit error states. Do not swallow exceptions silently. Do not let raw exceptions reach widgets.
+- **Parser must fail soft.** Unknown item sections or unrecognized mod lines are recorded and skipped, not thrown. The game's item text changes between patches.
+- **Logging:** use `package:logging` with proper levels. Log to console and to a rotating log file. In `poe_core`, only use `Logger`; the app layer attaches the console and file handlers. Never log secrets (session cookies, tokens).
+
+## Testing
+
+- **Tests are required for all `poe_core` logic**: parser, query builder, trade client, rate limiter, models.
+- Parser tests are fixture-driven: each file in `test_data/items/` has an expected-output test. When a new item shape breaks the parser, add the item text as a fixture first, then fix the parser. Do not edit or delete existing fixtures except to correct them from a real in-game copy.
+- Trade client tests use mocked HTTP responses (no live calls in tests).
+- Run `poe_core` tests with plain `dart test`.
+- Bloc tests (`bloc_test`) for each Bloc/Cubit that has non-trivial behavior.
+
+## Trade API rules
+
+The trade API is unofficial and undocumented. Treat third-party code and forum posts as hints, and verify against live responses captured from the trade website.
+
+- Known endpoints (verify): `POST /api/trade2/search/poe2/{league}` and `GET /api/trade2/fetch/{hashes}?query={id}`. League list and stat/item data come from the trade `data` endpoints.
+- Always send a descriptive `User-Agent`.
+- **Respect rate limits.** Read the rate-limit headers from responses and drive the request queue from them. Do not hard-code delays as the only protection. Never retry in a tight loop.
+- Cache stat/item data locally (drift) and refresh occasionally instead of fetching it on every search.
+- Do not depend on users providing a session cookie (`POESESSID`) for the core price checker. Check whether anonymous requests are enough before adding any cookie-based feature.
+
+## Game policy constraints
+
+- Only use the clipboard and simulated keypresses to get item data. **Never read game memory, inject into the game process, or automate gameplay actions.**
+- One action per keypress. Do not build anything that chains multiple game actions from a single input.
+- Check GGG's current third-party tool policy before shipping any new feature that interacts with the game.
+
+## Working agreement for Claude
+
+- Before saying a task is done, run the analyzer (`dart analyze` / `flutter analyze`) and the relevant tests, and report the results. If something fails, say so instead of declaring success.
+- Ask before adding any dependency.
+- Prefer small, focused changes. Do not refactor unrelated code in the same change.
+- When unsure about the game's item text format or trade API behavior, say so and ask for a real sample instead of guessing.
+
+## Roadmap
+
+0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text.
+1. Item parser in `poe_core`, with 30+ real fixtures.
+2. Stat data cache and trade query builder.
+3. Trade client with rate limiting.
+4. Price checker MVP: hotkey -> price in the overlay.
+5. Daily-use polish: settings, league handling, mod-filter toggles, installer, auto-update.
+6. More features (currency exchange, cheaper price paths like poe.ninja, crafting helpers).
+
+## Decided
+
+- **SDK floor:** Flutter 3.47.9 / Dart 3.13.7 (stable, the versions in use when the project started). Pin `environment.sdk: ^3.13.7` in every package.
+- **Version control:** all code lives in git, including every future feature. Conventions (branching, commit message style) and CI are still to be settled.
+- **Lints:** `very_good_analysis`, plus `strict-casts`, `strict-inference` and `strict-raw-types` in `analysis_options.yaml`.
+- **Generated code is not committed.** `*.g.dart` and `*.freezed.dart` are in `.gitignore`; run `build_runner` after checkout.
+- **Dependency injection:** `get_it`. Registration happens in the composition root in `app/lib/core`; `poe_core` does not depend on `get_it`.
+
+## Open decisions (not yet decided)
+
+- Which package holds the drift database setup (`poe_core` data layer is the default, but drift's native SQLite setup on Windows may favor the app package; decide during Phase 2).
+- Git branching and commit message conventions, and CI setup.
