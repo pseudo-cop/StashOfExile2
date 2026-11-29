@@ -80,10 +80,33 @@ class CacheMetaRows extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-/// The local SQLite cache: trade reference data now, prices and settings
-/// later.
+/// The user's settings: one JSON document per key.
+///
+/// Not a cache: migrations must keep these rows.
+class SettingRows extends Table {
+  @override
+  String get tableName => 'settings';
+
+  /// The key, such as `app`.
+  TextColumn get key => text()();
+
+  /// The JSON document.
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+/// The local SQLite database: the trade reference data cache and the
+/// user's settings.
 @DriftDatabase(
-  tables: [TradeStatRows, TradeItemRows, TradeLeagueRows, CacheMetaRows],
+  tables: [
+    TradeStatRows,
+    TradeItemRows,
+    TradeLeagueRows,
+    CacheMetaRows,
+    SettingRows,
+  ],
 )
 class CacheDatabase extends _$CacheDatabase {
   /// Creates the database on the query executor [e].
@@ -99,8 +122,9 @@ class CacheDatabase extends _$CacheDatabase {
   /// Version history:
   /// 1. First cache.
   /// 2. `trade_stats` keyed by id and text instead of id.
+  /// 3. `settings` table.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -111,6 +135,7 @@ class CacheDatabase extends _$CacheDatabase {
         await m.createTable(tradeStatRows);
         await delete(cacheMetaRows).go();
       }
+      if (from < 3) await m.createTable(settingRows);
     },
   );
 }

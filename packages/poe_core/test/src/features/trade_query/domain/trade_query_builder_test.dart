@@ -96,6 +96,25 @@ void main() {
       expect(built.query.rarity, RarityFilter.unique);
       expect(built.query.stats.where((f) => !f.disabled), isEmpty);
     });
+
+    test('defaults to instant buyout listings', () {
+      final built = build(_fixture('rare_armour_es_boots_simple'));
+
+      expect(built.query.status, ListingStatus.securable);
+    });
+
+    test('applies the search options: roll share and listing status', () {
+      final built = build(
+        _fixture('rare_armour_es_boots_simple'),
+        options: const SearchOptions(
+          rollFraction: 1,
+          listingStatus: ListingStatus.online,
+        ),
+      );
+
+      expect(built.query.status, ListingStatus.online);
+      expect([for (final f in built.query.stats) f.min], [30, 40, 50, 33]);
+    });
   });
 
   group(TradeQueryBuilder, () {

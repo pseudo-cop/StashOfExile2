@@ -97,6 +97,19 @@ void main() {
       expect(prepared.built.query.stats.single.min, 61);
     });
 
+    test('builds the search with the given options', () async {
+      final prepared = await prepare(
+        _ring,
+        options: const SearchOptions(
+          rollFraction: 0.5,
+          listingStatus: ListingStatus.any,
+        ),
+      );
+
+      expect(prepared.built.query.stats.single.min, 34);
+      expect(prepared.built.query.status, ListingStatus.any);
+    });
+
     test('loads the trade data once and reuses it', () async {
       await prepare(_ring);
       await prepare(_ring);

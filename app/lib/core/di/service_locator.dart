@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:logging/logging.dart';
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/core/config/app_info.dart';
 import 'package:stashofexile2/core/config/trade_config.dart';
 import 'package:stashofexile2/core/platform/app_paths.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
@@ -13,6 +14,9 @@ import 'package:stashofexile2/features/overlay/platform/native_overlay_window.da
 import 'package:stashofexile2/features/overlay/platform/overlay_hotkeys.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
+import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';
+import 'package:stashofexile2/features/settings/presentation/settings_cubit.dart';
+import 'package:stashofexile2/features/settings/presentation/settings_state.dart';
 
 /// The app's service locator. Only the composition root (this file and
 /// `main.dart`) reads from it; everything else gets its dependencies through
@@ -37,7 +41,7 @@ void configureDependencies() {
     ..registerLazySingleton(AppTray.new)
     // Data.
     ..registerLazySingleton(_openCacheDatabase, dispose: (db) => db.close())
-    ..registerLazySingleton(createTradeDio)
+    ..registerLazySingleton(() => createTradeDio(userAgent: tradeUserAgent))
     ..registerLazySingleton<StatDataRepository>(
       () => StatDataRepositoryImpl(
         remote: StatDataRemoteDataSource(getIt()),
@@ -47,23 +51,45 @@ void configureDependencies() {
     ..registerLazySingleton<TradeSearchRepository>(
       () => TradeSearchRepositoryImpl(TradeSearchRemoteDataSource(getIt())),
     )
+    ..registerLazySingleton<SettingsRepository>(
+      () => SettingsRepositoryImpl(SettingsLocalDataSource(getIt())),
+    )
     // Use cases.
     ..registerFactory(() => CaptureItemText(getIt()))
     ..registerFactory(() => LoadStatData(getIt()))
     ..registerFactory(() => SearchListings(getIt()))
+    ..registerFactory(() => LoadSettings(getIt()))
+    ..registerFactory(() => SaveSettings(getIt()))
     // Keeps the trade data and stat matcher in memory: one per app.
     ..registerLazySingleton(() => PreparePriceCheck(loadStatData: getIt()))
     // Cubits.
+    ..registerLazySingleton(
+      () => SettingsCubit(
+        loadSettings: getIt(),
+        saveSettings: getIt(),
+        loadStatData: getIt(),
+        defaultLeague: defaultTradeLeague,
+      ),
+      dispose: (cubit) => cubit.close(),
+    )
     ..registerLazySingleton(
       () => OverlayCubit(
         captureItemText: getIt(),
         preparePriceCheck: getIt(),
         searchListings: getIt(),
         window: getIt(),
-        league: defaultTradeLeague,
+        preferences: () => priceCheckPreferences(getIt<SettingsCubit>().state),
       ),
     );
 }
+
+/// What the settings in [state] decide for a price check.
+PriceCheckPreferences priceCheckPreferences(SettingsState state) =>
+    PriceCheckPreferences(
+      league: state.league,
+      searchOptions: state.settings.searchOptions,
+      autoHide: Duration(seconds: state.settings.autoHideSeconds),
+    );
 
 /// Opens `cache.db` in the app data folder, or an in-memory database when
 /// there is no such folder (the cache is then rebuilt on every start).

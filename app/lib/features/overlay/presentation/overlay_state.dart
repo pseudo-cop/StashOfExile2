@@ -31,6 +31,22 @@ final class OverlayCapturing extends OverlayViewState {
   int get hashCode => (OverlayCapturing).hashCode;
 }
 
+/// The settings panel, opened from the tray.
+final class OverlaySettingsOpen extends OverlayViewState {
+  /// Creates the state; [id] tells one opening from the next.
+  const new({required this.id});
+
+  /// Which opening this is; the panel is rebuilt for each new one.
+  final int id;
+
+  @override
+  bool operator ==(Object other) =>
+      other is OverlaySettingsOpen && other.id == id;
+
+  @override
+  int get hashCode => Object.hash(OverlaySettingsOpen, id);
+}
+
 /// The editable search form for a captured item (Ctrl+Alt+D).
 final class OverlaySearchForm extends OverlayViewState {
   /// Creates the state.

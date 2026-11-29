@@ -1,43 +1,182 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/core/theme/app_theme.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
+import 'package:stashofexile2/features/overlay/presentation/overlay_panel.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 import 'package:stashofexile2/features/overlay/presentation/search_form_view.dart';
 
-/// The overlay's content: a panel in the window's top-left corner. The rest
-/// of the window is transparent.
+/// The width of panels that hold a form: the search form and the settings.
+const widePanelWidth = 404.0;
+
+/// The overlay's content: one panel in the window's top-left corner for the
+/// current state. The rest of the window is transparent.
 class OverlayPage extends StatelessWidget {
-  /// Creates the overlay page.
-  const new({super.key});
+  /// Creates the page. [settingsBody] and [settingsFooter] fill the
+  /// settings panel; the composition root provides them, so the overlay
+  /// does not depend on the settings feature.
+  const new({
+    this.settingsBody = const SizedBox.shrink(),
+    this.settingsFooter,
+    super.key,
+  });
+
+  /// The settings panel's content.
+  final Widget settingsBody;
+
+  /// The settings panel's footer.
+  final Widget? settingsFooter;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<OverlayCubit>();
+    final onPointerOver = cubit.setPointerOverPanel;
+
     return BlocBuilder<OverlayCubit, OverlayViewState>(
       builder: (context, state) => switch (state) {
         OverlayHidden() || OverlayCapturing() => const SizedBox.shrink(),
         // A new panel per capture, so each one starts translucent; updates
         // within a capture (form, searching, then prices) keep the same
         // panel, and with it the mouse-over state.
-        OverlaySearchForm() => _Panel(
-          key: ValueKey(('capture', state.captureId)),
-          scrollable: true,
-          child: SearchFormView(state: state),
+        OverlaySearchForm() => _Keys(
+          onEnter: cubit.submitSearch,
+          onEscape: cubit.hide,
+          child: OverlayPanel(
+            key: ValueKey(('capture', state.captureId)),
+            width: wideSearchFormWidth,
+            scrollable: true,
+            startsOpaque: true,
+            onClose: cubit.hide,
+            onPointerOver: onPointerOver,
+            title: ItemTitle(
+              name: state.item.name,
+              typeLine: state.item.typeLine,
+              color: AppColors.rarity(state.item.rarity),
+              subtitle: 'Edit search · ${state.league}',
+            ),
+            body: SearchFormView(state: state),
+            footer: SearchFormFooter(onSearch: cubit.submitSearch),
+          ),
         ),
-        OverlayPriceCheck() => _Panel(
+        OverlayPriceCheck() => OverlayPanel(
           key: ValueKey(('capture', state.captureId)),
-          child: PriceCheckView(state: state),
+          onClose: cubit.hide,
+          onPointerOver: onPointerOver,
+          title: ItemTitle(
+            name: state.item.name,
+            typeLine: state.item.typeLine,
+            color: AppColors.rarity(state.item.rarity),
+          ),
+          body: PriceCheckView(state: state),
+          footer: _footerFor(state),
         ),
-        OverlayFailure(:final message, :final captureId) => _Panel(
+        OverlaySettingsOpen(:final id) => _Keys(
+          onEscape: cubit.hide,
+          child: OverlayPanel(
+            key: ValueKey(('settings', id)),
+            width: wideSettingsWidth,
+            scrollable: true,
+            startsOpaque: true,
+            onClose: cubit.hide,
+            onPointerOver: onPointerOver,
+            title: const _PanelTitle(
+              icon: Icons.tune_rounded,
+              text: 'Settings',
+            ),
+            body: settingsBody,
+            footer: settingsFooter,
+          ),
+        ),
+        OverlayFailure(:final message, :final captureId) => OverlayPanel(
           key: ValueKey(('failure', captureId)),
-          child: Text(message, style: const TextStyle(fontSize: 14)),
+          onClose: cubit.hide,
+          onPointerOver: onPointerOver,
+          title: const _PanelTitle(
+            icon: Icons.sell_outlined,
+            text: 'Price check',
+          ),
+          body: OverlayNotice(
+            icon: Icons.info_outline_rounded,
+            message: message,
+            color: AppColors.warning,
+          ),
         ),
       },
     );
   }
+
+  static Widget? _footerFor(OverlayPriceCheck state) {
+    final result = state.result;
+    final unmatched = state.built.unmatched.length;
+    if (result == null && unmatched == 0) return null;
+    final filters = state.built.query.stats.where((f) => !f.disabled).length;
+    return Text(
+      [
+        if (result != null) ...[
+          _count(result.total, 'listing'),
+          result.league,
+          if (filters > 0) _count(filters, 'stat filter'),
+        ],
+        if (unmatched > 0) '${_count(unmatched, 'line')} not searched',
+      ].join('  ·  '),
+    );
+  }
 }
 
-/// The price check: the item, then the search status or the prices.
+/// The search form panel's width.
+const double wideSearchFormWidth = widePanelWidth;
+
+/// The settings panel's width.
+const double wideSettingsWidth = 380;
+
+/// `1 listing`, `15 listings`.
+String _count(int count, String noun) => '$count $noun${count == 1 ? '' : 's'}';
+
+/// Enter and Esc for a panel that has keyboard focus. Takes the keyboard
+/// when the window gets focus, so the keys work before a field is clicked.
+class _Keys extends StatelessWidget {
+  const new({required this.child, required this.onEscape, this.onEnter});
+
+  final Widget child;
+  final VoidCallback onEscape;
+  final VoidCallback? onEnter;
+
+  @override
+  Widget build(BuildContext context) => CallbackShortcuts(
+    bindings: {
+      if (onEnter case final onEnter?) ...{
+        const SingleActivator(LogicalKeyboardKey.enter): onEnter,
+        const SingleActivator(LogicalKeyboardKey.numpadEnter): onEnter,
+      },
+      const SingleActivator(LogicalKeyboardKey.escape): onEscape,
+    },
+    child: Focus(autofocus: true, child: child),
+  );
+}
+
+/// A panel title with an icon, for panels that are not about an item.
+class _PanelTitle extends StatelessWidget {
+  const new({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const .only(top: 4),
+    child: Row(
+      children: [
+        Icon(icon, size: 16, color: AppColors.gold),
+        const SizedBox(width: 8),
+        Text(text, style: Theme.of(context).textTheme.titleMedium),
+      ],
+    ),
+  );
+}
+
+/// The price check: the search status, then the prices, cheapest first.
 class PriceCheckView extends StatelessWidget {
   /// Creates the view for [state].
   const new({required this.state, super.key});
@@ -46,166 +185,128 @@ class PriceCheckView extends StatelessWidget {
   final OverlayPriceCheck state;
 
   @override
+  Widget build(BuildContext context) => switch (state.status) {
+    .searching => _Searching(league: state.league),
+    .failed => OverlayNotice(
+      icon: Icons.error_outline_rounded,
+      message: state.message ?? 'The price check failed.',
+      color: AppColors.warning,
+    ),
+    .done => _Prices(result: state.result!),
+  };
+}
+
+class _Searching extends StatelessWidget {
+  const new({required this.league});
+
+  final String league;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      const SizedBox.square(
+        dimension: 14,
+        child: CircularProgressIndicator(strokeWidth: 2),
+      ),
+      const SizedBox(width: 10),
+      Flexible(
+        child: Text(
+          'Searching $league…',
+          style: const TextStyle(color: AppColors.textMuted),
+        ),
+      ),
+    ],
+  );
+}
+
+class _Prices extends StatelessWidget {
+  const new({required this.result});
+
+  final TradeSearchResult result;
+
+  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final item = state.item;
-    final muted = TextStyle(color: theme.colorScheme.onSurfaceVariant);
+    if (result.total == 0) {
+      return OverlayNotice(
+        icon: Icons.search_off_rounded,
+        message: 'No listings in ${result.league}.',
+      );
+    }
+    final groups = summarizePrices(result.listings);
+    if (groups.isEmpty) {
+      return const OverlayNotice(
+        icon: Icons.search_off_rounded,
+        message: 'The listings found have no price.',
+      );
+    }
+    final text = Theme.of(context).textTheme;
+    final [cheapest, ...others] = groups;
     return Column(
-      crossAxisAlignment: .start,
+      crossAxisAlignment: .stretch,
       mainAxisSize: .min,
       children: [
-        if (item.name case final name?)
-          Text(name, style: theme.textTheme.titleMedium),
         Text(
-          item.typeLine,
-          style: item.name == null
-              ? theme.textTheme.titleMedium
-              : theme.textTheme.bodyMedium,
+          'CHEAPEST',
+          style: text.labelSmall?.copyWith(color: AppColors.textFaint),
         ),
-        const SizedBox(height: 8),
-        ...switch (state.status) {
-          .searching => [Text('Searching ${state.league}...', style: muted)],
-          .failed => [Text(state.message ?? 'The price check failed.')],
-          .done => _prices(state.result!, theme, muted),
-        },
-        if (state.built.unmatched.isNotEmpty)
-          Padding(
-            padding: const .only(top: 6),
-            child: Text(
-              '${state.built.unmatched.length} line(s) not searched',
-              style: muted.copyWith(fontSize: 12),
+        const SizedBox(height: 2),
+        Row(
+          crossAxisAlignment: .baseline,
+          textBaseline: .alphabetic,
+          children: [
+            Text(
+              formatAmount(cheapest.amount),
+              style: text.titleLarge?.copyWith(color: AppColors.gold),
             ),
-          ),
+            const SizedBox(width: 6),
+            Expanded(child: Text(cheapest.currency, style: text.bodyLarge)),
+            if (cheapest.count > 1) _CountChip(count: cheapest.count),
+          ],
+        ),
+        if (others.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          for (final group in others)
+            Padding(
+              padding: const .symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${formatAmount(group.amount)} ${group.currency}',
+                    ),
+                  ),
+                  if (group.count > 1) _CountChip(count: group.count),
+                ],
+              ),
+            ),
+        ],
       ],
     );
   }
+}
 
-  List<Widget> _prices(
-    TradeSearchResult result,
-    ThemeData theme,
-    TextStyle muted,
-  ) {
-    if (result.total == 0) {
-      return [Text('No listings in ${result.league}.')];
-    }
-    final groups = summarizePrices(result.listings);
-    final filters = state.built.query.stats.where((f) => !f.disabled).length;
-    return [
-      for (final (index, group) in groups.indexed)
-        Text(
-          '${formatAmount(group.amount)} ${group.currency}'
-          '${group.count > 1 ? '  x${group.count}' : ''}',
-          style: index == 0
-              ? theme.textTheme.titleLarge
-              : theme.textTheme.bodyLarge,
-        ),
-      const SizedBox(height: 6),
-      Text(
-        '${result.total} listing(s) in ${result.league}'
-        '${filters > 0 ? ' - $filters stat filter(s)' : ''}',
-        style: muted.copyWith(fontSize: 12),
-      ),
-    ];
-  }
+/// How many listings share a price, such as `×2`.
+class _CountChip extends StatelessWidget {
+  const new({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const .symmetric(horizontal: 7, vertical: 1),
+    decoration: const BoxDecoration(
+      color: AppColors.surfaceRaised,
+      borderRadius: .all(.circular(10)),
+    ),
+    child: Text(
+      '×$count',
+      style: Theme.of(context).textTheme.labelMedium
+          ?.copyWith(color: AppColors.textMuted),
+    ),
+  );
 }
 
 /// `2.0` as `2`, `0.5` as `0.5`.
 String formatAmount(double amount) => amount == amount.truncateToDouble()
     ? amount.toInt().toString()
     : amount.toString();
-
-/// The panel's opacity until the mouse first moves over it, so a fresh
-/// overlay does not hide much of the game.
-const overlayTranslucentOpacity = 0.6;
-
-/// Shows [child] in a rounded panel with a close button.
-///
-/// Flutter creates a new panel for every capture (the page shows nothing
-/// while capturing), so each overlay starts translucent; the first time the
-/// mouse moves over it, it turns opaque and stays so until it hides.
-class _Panel extends StatefulWidget {
-  const new({required this.child, this.scrollable = false, super.key});
-
-  final Widget child;
-
-  /// Whether the mouse wheel scrolls the content: on for the search form,
-  /// which may be longer than the window.
-  final bool scrollable;
-
-  @override
-  State<_Panel> createState() => _PanelState();
-}
-
-class _PanelState extends State<_Panel> {
-  bool _isOpaque = false;
-  final GlobalKey _panelKey = GlobalKey();
-
-  /// The panel's area in the window, in logical pixels.
-  Rect? _panelRect() {
-    final box = _panelKey.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize) return null;
-    return box.localToGlobal(Offset.zero) & box.size;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final cubit = context.read<OverlayCubit>();
-    return Align(
-      alignment: .topLeft,
-      // The window is click-through except while the mouse is over the
-      // panel, so the close button can be clicked.
-      child: MouseRegion(
-        onEnter: (_) {
-          cubit.setPointerOverPanel(isOver: true);
-          if (!_isOpaque) setState(() => _isOpaque = true);
-        },
-        onExit: (_) =>
-            cubit.setPointerOverPanel(isOver: false, panelRect: _panelRect()),
-        child: AnimatedOpacity(
-          key: _panelKey,
-          opacity: _isOpaque ? 1 : overlayTranslucentOpacity,
-          duration: const Duration(milliseconds: 150),
-          child: _decorated(colors, cubit),
-        ),
-      ),
-    );
-  }
-
-  Widget _decorated(ColorScheme colors, OverlayCubit cubit) => Container(
-    decoration: BoxDecoration(
-      color: colors.surface.withValues(alpha: _isOpaque ? 1 : 0.92),
-      borderRadius: const .all(.circular(8)),
-      border: .all(color: colors.outlineVariant),
-    ),
-    child: Stack(
-      children: [
-        Padding(
-          padding: const .fromLTRB(12, 12, 40, 12),
-          // Only the form scrolls; long price checks are clipped at the
-          // bottom.
-          child: SingleChildScrollView(
-            physics: widget.scrollable
-                ? null
-                : const NeverScrollableScrollPhysics(),
-            child: DefaultTextStyle.merge(
-              style: TextStyle(color: colors.onSurface),
-              child: widget.child,
-            ),
-          ),
-        ),
-        Positioned(
-          top: 4,
-          right: 4,
-          child: IconButton(
-            icon: const Icon(Icons.close),
-            iconSize: 18,
-            visualDensity: .compact,
-            tooltip: 'Close',
-            onPressed: cubit.hide,
-          ),
-        ),
-      ],
-    ),
-  );
-}

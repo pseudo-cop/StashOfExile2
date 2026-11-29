@@ -5,6 +5,7 @@ import 'package:poe_core/src/features/stat_data/domain/entities/stat_data.dart';
 import 'package:poe_core/src/features/stat_data/domain/load_stat_data_use_case.dart';
 import 'package:poe_core/src/features/stat_data/domain/stat_data_unavailable_exception.dart';
 import 'package:poe_core/src/features/trade_query/domain/build_trade_query_use_case.dart';
+import 'package:poe_core/src/features/trade_query/domain/entities/search_options.dart';
 
 /// Turns a captured item text into a [PreparedPriceCheck]: parses it and
 /// builds its trade search.
@@ -30,14 +31,20 @@ class PreparePriceCheck {
   StatData? _data;
   BuildTradeQuery? _buildTradeQuery;
 
-  /// Parses [itemText] and builds its search.
+  /// Parses [itemText] and builds its search with [options].
   ///
   /// Throws an [ItemParseException] when the text is not an item, and a
   /// [StatDataUnavailableException] when there is no trade reference data.
-  Future<PreparedPriceCheck> call(String itemText) async {
+  Future<PreparedPriceCheck> call(
+    String itemText, {
+    SearchOptions options = const SearchOptions(),
+  }) async {
     final item = _parseItemText(itemText);
     final build = await _builder();
-    return PreparedPriceCheck(item: item, built: build(item));
+    return PreparedPriceCheck(
+      item: item,
+      built: build(item, options: options),
+    );
   }
 
   Future<BuildTradeQuery> _builder() async {

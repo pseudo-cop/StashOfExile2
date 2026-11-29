@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_page.dart';
+import 'package:stashofexile2/features/overlay/presentation/overlay_panel.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 
 import '../../../helpers/fakes.dart';
@@ -54,7 +55,7 @@ void main() {
 
       expect(find.text('Storm Loop'), findsOneWidget);
       expect(find.text('Gold Ring'), findsOneWidget);
-      expect(find.text('Searching $testLeague...'), findsOneWidget);
+      expect(find.text('Searching $testLeague…'), findsOneWidget);
       search.complete(FakeTradeSearchRepository.sampleResult);
       await tester.pump();
       cubit.hide();
@@ -64,10 +65,14 @@ void main() {
       await pumpPage(tester);
       await capture(tester);
 
-      expect(find.text('2 chaos  x2'), findsOneWidget);
+      // The cheapest price, large, with how many listings share it.
+      expect(find.text('CHEAPEST'), findsOneWidget);
+      expect(find.text('2'), findsOneWidget);
+      expect(find.text('chaos'), findsOneWidget);
+      expect(find.text('×2'), findsOneWidget);
       expect(find.text('1 divine'), findsOneWidget);
       expect(
-        find.text('15 listing(s) in $testLeague - 1 stat filter(s)'),
+        find.text('15 listings  ·  $testLeague  ·  1 stat filter'),
         findsOneWidget,
       );
       cubit.hide();
@@ -126,7 +131,9 @@ void main() {
         await mouse.addPointer(location: Offset.zero);
         addTearDown(mouse.removePointer);
         await mouse.moveTo(tester.getCenter(find.byType(AnimatedOpacity)));
-        await tester.pumpAndSettle();
+        // Not pumpAndSettle: the searching spinner never settles.
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
         return mouse;
       }
 

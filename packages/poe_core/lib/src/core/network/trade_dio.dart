@@ -5,7 +5,7 @@ import 'package:poe_core/src/core/network/rate_limit_interceptor.dart';
 const tradeBaseUrl = 'https://www.pathofexile.com';
 
 /// The User-Agent sent with every trade site request, as GGG asks of tools.
-const defaultTradeUserAgent = 'StashOfExile2-Dart/0.1.0';
+const defaultTradeUserAgent = 'StashOfExile2-Dart';
 
 /// Creates the [Dio] client for the trade site.
 ///

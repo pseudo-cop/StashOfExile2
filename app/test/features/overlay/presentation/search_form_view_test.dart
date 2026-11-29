@@ -63,7 +63,7 @@ void main() {
       await openForm(tester);
 
       expect(find.text('Storm Loop'), findsOneWidget);
-      expect(find.text('Search $testLeague'), findsOneWidget);
+      expect(find.text('Edit search · $testLeague'), findsOneWidget);
       expect(find.text('Base: Gold Ring'), findsOneWidget);
       expect(isChecked(tester, 'base-type'), isTrue);
       expect(find.textContaining('# to maximum Life'), findsOneWidget);
@@ -100,7 +100,8 @@ void main() {
       expect(query.itemLevel, const RangeFilter(min: 80));
       expect(query.type, isNull);
       expect(query.corrupted, isNull);
-      expect(find.text('2 chaos  x2'), findsOneWidget);
+      expect(find.text('CHEAPEST'), findsOneWidget);
+      expect(find.text('1 divine'), findsOneWidget);
       expect(fakes.window.hasFocus, isFalse);
       cubit.hide();
     });

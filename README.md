@@ -13,7 +13,7 @@ Download the latest version from [Releases](https://github.com/pseudo-cop/StashO
 
 The builds are not code-signed yet, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**.
 
-Using it: run Path of Exile 2 in windowed fullscreen, hover an item and press **Ctrl+D** for its prices, or **Ctrl+Alt+D** to adjust the search before it runs. The app lives in the notification area (tray); right-click its icon and choose **Quit** to close it. Logs and the trade data cache are in `%LOCALAPPDATA%\StashOfExile2Dart`.
+Using it: run Path of Exile 2 in windowed fullscreen, hover an item and press **Ctrl+D** for its prices, or **Ctrl+Alt+D** to adjust the search before it runs. The app lives in the notification area (tray): its menu has **Settings…** (league, which listings to include, how closely modifier rolls must match, how long prices stay up) and **Quit**. Logs and the trade data cache are in `%LOCALAPPDATA%\StashOfExile2Dart`.
 
 ## What this is
 
@@ -110,7 +110,7 @@ dart run build_runner build --delete-conflicting-outputs
 
 The version lives in `app/pubspec.yaml` (`version: 0.1.0+1`). To publish a release:
 
-1. Raise the version in `app/pubspec.yaml`, and the User-Agent in `packages/poe_core/lib/src/core/network/trade_dio.dart`, and merge that to `main`.
+1. Raise the version in `app/pubspec.yaml` and `appVersion` in `app/lib/core/config/app_info.dart` (a test checks they match), and merge that to `main`.
 2. Tag `main` and push the tag:
 
    ```sh

@@ -1,5 +1,6 @@
 import 'package:poe_core/src/features/item_parser/domain/entities/parsed_item.dart';
 import 'package:poe_core/src/features/stat_data/domain/entities/stat_data.dart';
+import 'package:poe_core/src/features/trade_query/domain/entities/search_options.dart';
 import 'package:poe_core/src/features/trade_query/domain/entities/stat_match.dart';
 import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_query.dart';
 
@@ -19,7 +20,7 @@ import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_q
 class TradeQueryBuilder {
   /// Creates the builder. [rollFraction] is the share of each roll used as
   /// the filter bound, so similar items are found too.
-  const new({this.rollFraction = 0.9});
+  const new({this.rollFraction = SearchOptions.defaultRollFraction});
 
   /// The share of the item's roll used as the filter bound.
   final double rollFraction;
