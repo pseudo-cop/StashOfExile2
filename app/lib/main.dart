@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
+import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/core/di/service_locator.dart';
 import 'package:stashofexile2/core/logging/logging_setup.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
@@ -23,17 +25,37 @@ Future<void> main() async {
   await getIt<PriceCheckHotkey>().register(cubit.captureItem);
   getIt<AppTray>().show(onQuit: _quit);
 
-  runApp(
-    BlocProvider.value(value: cubit, child: const StashOfExileApp()),
-  );
+  runApp(BlocProvider.value(value: cubit, child: const StashOfExileApp()));
+
+  unawaited(_warmStatData());
 }
 
-/// Releases the hotkey and the tray icon, then ends the process.
+final _log = Logger('app');
+
+/// Loads the trade reference data in the background, downloading it when the
+/// cache is stale, so it is ready before the first price check.
+Future<void> _warmStatData() async {
+  try {
+    final data = await getIt<LoadStatData>()();
+    _log.info(
+      'Trade data ready: ${data.stats.length} stats, '
+      '${data.items.length} items, '
+      'leagues ${data.leagues.map((l) => l.id).join(', ')} '
+      '(downloaded ${data.fetchedAt.toLocal()})',
+    );
+  } on StatDataUnavailableException catch (error) {
+    _log.warning('Trade data unavailable', error);
+  }
+}
+
+/// Releases the hotkey, the tray icon and the database, then ends the
+/// process.
 Future<void> _quit() async {
-  Logger('app').info('Quit from the tray');
+  _log.info('Quit from the tray');
   getIt<AppTray>().dispose();
   await getIt<PriceCheckHotkey>().dispose();
   await getIt<OverlayCubit>().close();
+  await getIt.reset();
   exit(0);
 }
 

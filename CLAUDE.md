@@ -147,7 +147,7 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 
 0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text. *(Done; not yet tested inside the game.)*
 1. Item parser in `poe_core`, with 30+ real fixtures. *(Done: `ItemTextParser` / `ParseItemText`, 95 fixtures with goldens. Not structured yet: slot-specific effects such as `Shields: …` on runes and idols are plain properties; flask and charm effect lines are kept as text.)*
-2. Stat data cache and trade query builder.
+2. Stat data cache and trade query builder. *(2a done: trade stats, items and leagues downloaded from `/api/trade2/data/*`, cached in SQLite, refreshed after 24 h, offline fallback to the cache.)*
 3. Trade client with rate limiting.
 4. Price checker MVP: hotkey -> price in the overlay.
 5. Daily-use polish: settings, league handling, mod-filter toggles, installer, auto-update.
@@ -159,10 +159,10 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 - **Version control:** all code lives in git, including every future feature. Conventions (branching, commit message style) and CI are still to be settled.
 - **Lints:** `very_good_analysis`, plus `strict-casts`, `strict-inference` and `strict-raw-types` in `analysis_options.yaml`.
 - **Generated code is not committed.** `*.g.dart` and `*.freezed.dart` are in `.gitignore`; run `build_runner` after checkout.
+- **Database:** drift lives entirely in `poe_core` (`core/database/cache_database.dart`). `sqlite3` 3.x bundles SQLite through build hooks (`sqlite3.dll` ships with the app; `dart test` works too), so no Flutter plugin is needed. The app only opens the file: `%LOCALAPPDATA%\StashOfExile2Dart\cache.db`. Bump `schemaVersion` and add an `onUpgrade` step for every schema change; cache tables may simply be rebuilt.
 - **Item copy:** the overlay sends the game's advanced copy, **Ctrl+Alt+C**, so every capture carries modifier kinds, tiers, tags and roll ranges whatever the player's settings. The parser targets that format, and stays fail-soft for text without those headers.
 - **Dependency injection:** `get_it`. Registration happens in the composition root in `app/lib/core`; `poe_core` does not depend on `get_it`.
 
 ## Open decisions (not yet decided)
 
-- Which package holds the drift database setup (`poe_core` data layer is the default, but drift's native SQLite setup on Windows may favor the app package; decide during Phase 2).
 - Git branching and commit message conventions, and CI setup.
