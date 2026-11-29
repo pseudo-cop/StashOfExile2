@@ -1,0 +1,21 @@
+{
+  "itemClass": "Augment",
+  "rarity": "currency",
+  "typeLine": "Idol of Greust",
+  "requirements": {
+    "level": 50
+  },
+  "stackSize": "1/10",
+  "properties": [
+    "Limited to: 1",
+    "Shields: +25% of Armour also applies to Elemental Damage",
+    "Bucklers: Gain Deflection Rating equal to 20% of Evasion Rating",
+    "Sceptres: Companions deal 10% more Damage for each different type of dead Companion you have"
+  ],
+  "textSections": [
+    "Place into an empty Augment Socket in a Shield, a Buckler or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items."
+  ],
+  "unparsedLines": [
+    "Idol"
+  ]
+}

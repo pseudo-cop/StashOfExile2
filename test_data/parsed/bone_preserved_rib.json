@@ -1,0 +1,10 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Preserved Rib",
+  "stackSize": "28/20",
+  "textSections": [
+    "Desecrates a Rare Armour",
+    "Right click this item then left click a Rare item to apply it.\nShift click to unstack."
+  ]
+}

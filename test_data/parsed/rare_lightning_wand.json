@@ -1,0 +1,137 @@
+{
+  "itemClass": "Wands",
+  "rarity": "rare",
+  "name": "Dragon Song",
+  "typeLine": "Attuned Wand",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 64
+  },
+  "sockets": [
+    "S"
+  ],
+  "grantedSkills": [
+    "Level 18 Mana Drain"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "+1 to Level of all Spell Skills"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Verisium",
+      "tags": [
+        "Mana"
+      ],
+      "isFractured": true,
+      "isCrafted": true,
+      "lines": [
+        {
+          "text": "+184 to maximum Mana",
+          "values": [
+            "184 (142-188)"
+          ]
+        },
+        "+1 to Level of all Spell Skills"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Amanamu's",
+      "tier": 1,
+      "tags": [
+        "Damage",
+        "Elemental",
+        "Fire",
+        "Cold",
+        "Lightning"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "80% increased Elemental Damage",
+          "values": [
+            "80 (74-89)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Archmage's",
+      "tier": 2,
+      "tags": [
+        "Mana",
+        "Damage",
+        "Caster"
+      ],
+      "lines": [
+        {
+          "text": "42% increased Spell Damage",
+          "values": [
+            "42 (40-44)"
+          ]
+        },
+        {
+          "text": "+39 to maximum Mana",
+          "values": [
+            "39 (38-41)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Thunder",
+      "tier": 1,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Caster",
+        "Gem"
+      ],
+      "lines": [
+        "+5 to Level of all Lightning Spell Skills"
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Virtuoso",
+      "tier": 1,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+31 to Intelligence",
+          "values": [
+            "31 (31-33)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Stars",
+      "isCrafted": true,
+      "lines": [
+        {
+          "text": "30% increased Cast Speed",
+          "values": [
+            "30 (26-31)"
+          ]
+        },
+        {
+          "text": "Gain 11% of Elemental Damage as Extra Cold Damage",
+          "values": [
+            "11 (7-11)"
+          ]
+        }
+      ]
+    }
+  ],
+  "isFractured": true
+}

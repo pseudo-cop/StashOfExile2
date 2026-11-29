@@ -1,0 +1,18 @@
+{
+  "itemClass": "Augment",
+  "rarity": "currency",
+  "typeLine": "Warding Rune of Reinforcement",
+  "requirements": {
+    "level": 15
+  },
+  "stackSize": "2/10",
+  "properties": [
+    "Armour: 20% increased Runic Ward"
+  ],
+  "textSections": [
+    "Place into an empty Augment Socket in a Weapon or Armour to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.\nShift click to unstack."
+  ],
+  "unparsedLines": [
+    "Rune"
+  ]
+}

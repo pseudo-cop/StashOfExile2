@@ -1,0 +1,85 @@
+{
+  "itemClass": "Waystones",
+  "rarity": "rare",
+  "name": "Insane Remnant",
+  "typeLine": "Waystone (Tier 15)",
+  "itemLevel": 82,
+  "properties": [
+    "Revives Available: 1 (augmented)",
+    "Item Rarity: +12% (augmented)",
+    "Pack Size: +17% (augmented)",
+    "Monster Rarity: +18% (augmented)",
+    "Monster Effectiveness: +13% (augmented)",
+    "Waystone Drop Chance: +80% (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Thunderous",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Monsters deal 17% of Damage as Extra Lightning",
+          "values": [
+            "17 (15-19)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Impacting",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Monsters have 94% increased Stun Buildup",
+          "values": [
+            "94 (90-100)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Fleeting",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Monsters have 11% increased Attack, Cast and Movement Speed",
+          "values": [
+            "11 (10-15)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Fatigue",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Players have 30% less Cooldown Recovery Rate",
+          "values": [
+            "30 (25-30)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Obstruction",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "Monsters take 28% reduced Extra Damage from Critical Hits",
+          "values": [
+            "28 (26-30)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Can be used in a Map Device, allowing you to enter a Map. Waystones can only be used once."
+  ]
+}

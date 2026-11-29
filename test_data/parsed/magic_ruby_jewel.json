@@ -1,0 +1,40 @@
+{
+  "itemClass": "Jewels",
+  "rarity": "magic",
+  "typeLine": "Overgrown Ruby of Stunning",
+  "itemLevel": 81,
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Overgrown",
+      "tier": 1,
+      "tags": [
+        "Damage"
+      ],
+      "lines": [
+        {
+          "text": "13% increased Damage with Plant Skills",
+          "values": [
+            "13 (5-15)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Stunning",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "20% increased Stun Buildup",
+          "values": [
+            "20 (10-20)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket."
+  ]
+}

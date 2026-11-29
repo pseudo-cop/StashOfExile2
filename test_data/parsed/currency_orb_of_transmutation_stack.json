@@ -1,0 +1,10 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Orb of Transmutation",
+  "stackSize": "40/40",
+  "textSections": [
+    "Upgrades a Normal item to a Magic item with 1 modifier",
+    "Right click this item then left click a normal item to apply it.\nShift click to unstack."
+  ]
+}

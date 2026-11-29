@@ -1,0 +1,49 @@
+{
+  "itemClass": "Charms",
+  "rarity": "unique",
+  "name": "Valako's Roar",
+  "typeLine": "Topaz Charm",
+  "itemLevel": 80,
+  "requirements": {
+    "level": 5
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        {
+          "text": "Used when you take Lightning damage from a Hit",
+          "isUnscalable": true
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Charm"
+      ],
+      "lines": [
+        {
+          "text": "Grants a Frenzy Charge on use",
+          "isUnscalable": true
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "lines": [
+        {
+          "text": "32% increased Charges gained",
+          "values": [
+            "32 (30-40)"
+          ]
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Lasts 4 Seconds\nConsumes 20 of 40 Charges on use\nCurrently has 0 Charges\n+25% to Lightning Resistance",
+    "The sea swells, the sky thunders; two ships tilt at odds.\nFlashes of light show only swinging axes... and a grin.",
+    "Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters."
+  ]
+}

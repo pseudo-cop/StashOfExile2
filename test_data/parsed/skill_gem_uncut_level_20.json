@@ -1,0 +1,9 @@
+{
+  "itemClass": "Uncut Skill Gems",
+  "rarity": "currency",
+  "typeLine": "Uncut Skill Gem (Level 20)",
+  "textSections": [
+    "Creates a Skill Gem or Level an existing gem to level 20",
+    "Right Click to engrave a Skill Gem."
+  ]
+}

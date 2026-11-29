@@ -1,0 +1,125 @@
+{
+  "itemClass": "Boots",
+  "rarity": "rare",
+  "name": "Demon Tread",
+  "typeLine": "Sekhema Sandals",
+  "itemLevel": 82,
+  "quality": {
+    "percent": 20
+  },
+  "requirements": {
+    "level": 80,
+    "intelligence": 104
+  },
+  "sockets": [
+    "S"
+  ],
+  "properties": [
+    "Energy Shield: 211 (augmented)"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "18% increased Armour, Evasion and Energy Shield"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Gentian",
+      "tier": 2,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+90 to maximum Mana",
+          "values": [
+            "90 (90-104)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Cheetah's",
+      "tier": 2,
+      "tags": [
+        "Speed"
+      ],
+      "lines": [
+        "30% increased Movement Speed"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Unassailable",
+      "tier": 1,
+      "tags": [
+        "Energy Shield"
+      ],
+      "lines": [
+        {
+          "text": "94% increased Energy Shield",
+          "values": [
+            "94 (92-100)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Ice",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Cold",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+38% to Cold Resistance",
+          "values": [
+            "38 (36-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Lightning",
+      "tier": 2,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+37% to Lightning Resistance",
+          "values": [
+            "37 (36-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Tzteosh",
+      "tier": 1,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+41% to Fire Resistance",
+          "values": [
+            "41 (41-45)"
+          ]
+        }
+      ]
+    }
+  ]
+}

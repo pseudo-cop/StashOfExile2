@@ -1,0 +1,132 @@
+{
+  "itemClass": "Sceptres",
+  "rarity": "rare",
+  "name": "Pain Breaker",
+  "typeLine": "Shrine Sceptre",
+  "itemLevel": 79,
+  "requirements": {
+    "level": 60,
+    "strength": 16,
+    "intelligence": 36
+  },
+  "sockets": [
+    "S"
+  ],
+  "properties": [
+    "Spirit: 178 (augmented)"
+  ],
+  "grantedSkills": [
+    "Level 17 Purity of Lightning"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "15% increased Spirit"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Diplomat's",
+      "tier": 2,
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "32% increased Spirit",
+          "values": [
+            "32 (31-34)"
+          ]
+        },
+        {
+          "text": "+40 to maximum Mana",
+          "values": [
+            "40 (38-41)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Opalescent",
+      "tier": 5,
+      "tags": [
+        "Mana"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+80 to maximum Mana",
+          "values": [
+            "80 (80-89)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Baron's",
+      "tier": 7,
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "31% increased Spirit",
+          "values": [
+            "31 (27-32)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Immortality",
+      "tier": 1,
+      "tags": [
+        "Life"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "Allies in your Presence Regenerate 32.5 Life per second",
+          "values": [
+            "32.5 (29.1-33)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Euphoria",
+      "tier": 2,
+      "tags": [
+        "Mana"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "52% increased Mana Regeneration Rate",
+          "values": [
+            "52 (50-59)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Student",
+      "tier": 7,
+      "tags": [
+        "Attribute"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+11 to Intelligence",
+          "values": [
+            "11 (9-12)"
+          ]
+        }
+      ]
+    }
+  ],
+  "isCorrupted": true
+}

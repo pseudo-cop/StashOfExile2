@@ -1,0 +1,24 @@
+{
+  "itemClass": "Charms",
+  "rarity": "normal",
+  "typeLine": "Golden Charm",
+  "itemLevel": 79,
+  "requirements": {
+    "level": 50
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        {
+          "text": "Used when you kill a Rare or Unique enemy",
+          "isUnscalable": true
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Lasts 1 Second\nConsumes 80 of 80 Charges on use\nCurrently has 0 Charges\n15% increased Rarity of Items found",
+    "Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters."
+  ]
+}

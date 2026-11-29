@@ -1,0 +1,13 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Ancient Collarbone",
+  "stackSize": "2/20",
+  "properties": [
+    "Minimum Modifier Level: 40"
+  ],
+  "textSections": [
+    "Desecrates a Rare Amulet, Ring or Belt",
+    "Right click this item then left click a Rare item to apply it.\nShift click to unstack."
+  ]
+}

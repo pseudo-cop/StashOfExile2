@@ -1,0 +1,10 @@
+{
+  "itemClass": "Omen",
+  "rarity": "currency",
+  "typeLine": "Omen of Bartering",
+  "stackSize": "5/10",
+  "textSections": [
+    "While this item is active in your inventory your next\nsold item's Gold value will be incorrectly assessed by the Vendor",
+    "Right click this item in your inventory to set it to be active. This item is consumed when triggered.\nShift click to unstack."
+  ]
+}

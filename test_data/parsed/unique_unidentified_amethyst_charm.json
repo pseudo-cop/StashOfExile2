@@ -1,0 +1,22 @@
+{
+  "itemClass": "Charms",
+  "rarity": "unique",
+  "typeLine": "Amethyst Charm",
+  "itemLevel": 81,
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        {
+          "text": "Used when you take Chaos damage from a Hit",
+          "isUnscalable": true
+        }
+      ]
+    }
+  ],
+  "isUnidentified": true,
+  "textSections": [
+    "Lasts 4 Seconds\nConsumes 30 of 40 Charges on use\nCurrently has 0 Charges\n+18% to Chaos Resistance",
+    "Used automatically when condition is met. Can only hold charges while in belt. Refill at Wells or by killing monsters."
+  ]
+}

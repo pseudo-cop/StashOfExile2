@@ -1,0 +1,89 @@
+{
+  "itemClass": "Gloves",
+  "rarity": "rare",
+  "name": "Agony Vise",
+  "typeLine": "War Wraps",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 65,
+    "dexterity": 42,
+    "intelligence": 42
+  },
+  "properties": [
+    "Evasion Rating: 94",
+    "Energy Shield: 29"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Arcing",
+      "tier": 4,
+      "tags": [
+        "Damage",
+        "Elemental",
+        "Lightning",
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "Adds 1 to 38 Lightning damage to Attacks",
+          "values": [
+            "1 (1-2)",
+            "38 (33-40)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Maelstrom",
+      "tier": 3,
+      "tags": [
+        "Elemental",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+35% to Lightning Resistance",
+          "values": [
+            "35 (31-35)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Sage",
+      "tier": 3,
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+25 to Intelligence",
+          "values": [
+            "25 (25-27)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Renown",
+      "tier": 1,
+      "tags": [
+        "Attack",
+        "Speed"
+      ],
+      "lines": [
+        {
+          "text": "16% increased Attack Speed",
+          "values": [
+            "16 (14-16)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "itemClass": "Skill Gems",
+  "rarity": "gem",
+  "typeLine": "Fragmentation Rounds",
+  "requirements": {
+    "other": [
+      "Crossbow"
+    ]
+  },
+  "sockets": [
+    "G",
+    "G"
+  ],
+  "properties": [
+    "Level: 1",
+    "Cost: 7 Mana",
+    "Cost: 0 Mana",
+    "Attack Damage: 20%",
+    "Attack Damage: 350%"
+  ],
+  "textSections": [
+    "Load your Crossbow with Piercing bolts that fragment in flight. Bolts that hit a Frozen enemy Consume the Freeze and cause an explosion of shrapnel. Bolts that hit an Ice Crystal cause it to explode. These fragments can Merge.",
+    "Fragmentation Rounds",
+    "Projectile",
+    "Consume Freeze on Hit\nFires 10 fragments per shot\nBolts Pierce 2 Targets",
+    "Vs Frozen",
+    "Converts 100% of Physical damage to Cold damage\nExplosion radius is 2 metres\nConsumes Freeze on enemies Hit to\ntrigger a secondary explosion at their location\nSecondary explosions cannot Consume Freeze\n50% more damage with Hits for explosions originating\nfrom a Unique enemy",
+    "Ammunition",
+    "+1 Bolt loaded per clip",
+    "Skills can be managed in the Skills Panel."
+  ],
+  "unparsedLines": [
+    "Attack, AoE, Ammunition, Projectile, Payoff, Merging"
+  ]
+}

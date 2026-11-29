@@ -1,0 +1,119 @@
+{
+  "itemClass": "Rings",
+  "rarity": "unique",
+  "name": "Blackflame",
+  "typeLine": "Amethyst Ring",
+  "itemLevel": 80,
+  "requirements": {
+    "level": 20
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "tags": [
+        "Chaos",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "+9% to Chaos Resistance",
+          "values": [
+            "9 (7-13)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "20% increased Mana Regeneration Rate",
+          "values": [
+            "20 (15-30)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Ailment"
+      ],
+      "lines": [
+        {
+          "text": "Ignite you inflict deals Chaos Damage instead of Fire Damage",
+          "isUnscalable": true
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Damage",
+        "Elemental",
+        "Fire",
+        "Ailment"
+      ],
+      "lines": [
+        {
+          "text": "93% increased Ignite Magnitude",
+          "values": [
+            "93 (80-100)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Ailment"
+      ],
+      "lines": [
+        {
+          "text": "73% reduced Ignite Duration on Enemies",
+          "values": [
+            "73 (60-75)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Chaos"
+      ],
+      "lines": [
+        {
+          "text": "Withered you inflict also increases Fire Damage taken",
+          "isUnscalable": true
+        }
+      ]
+    },
+    {
+      "kind": "unique",
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Ailment"
+      ],
+      "lines": [
+        {
+          "text": "Withered does not expire on Enemies Ignited by you",
+          "isUnscalable": true
+        }
+      ]
+    }
+  ],
+  "textSections": [
+    "Beyond the veil of death, there burns a fire\nby whose light night is borne."
+  ]
+}

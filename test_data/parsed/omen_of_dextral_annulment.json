@@ -1,0 +1,10 @@
+{
+  "itemClass": "Omen",
+  "rarity": "currency",
+  "typeLine": "Omen of Dextral Annulment",
+  "stackSize": "3/10",
+  "textSections": [
+    "While this item is active in your inventory your next\nOrb of Annulment will remove only suffix modifiers",
+    "Right click this item in your inventory to set it to be active. This item is consumed when triggered.\nShift click to unstack."
+  ]
+}

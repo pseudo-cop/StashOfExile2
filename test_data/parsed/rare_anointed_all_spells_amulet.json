@@ -1,0 +1,129 @@
+{
+  "itemClass": "Amulets",
+  "rarity": "rare",
+  "name": "Agony Torc",
+  "typeLine": "Stellar Amulet",
+  "itemLevel": 80,
+  "quality": {
+    "percent": 40,
+    "kind": "Caster Modifiers"
+  },
+  "requirements": {
+    "level": 60
+  },
+  "modifiers": [
+    {
+      "kind": "enhancement",
+      "lines": [
+        {
+          "text": "Allocates Paragon",
+          "isUnscalable": true
+        }
+      ]
+    },
+    {
+      "kind": "implicit",
+      "tags": [
+        "Attribute"
+      ],
+      "lines": [
+        {
+          "text": "+5 to all Attributes",
+          "values": [
+            "5 (5-7)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Marchioness'",
+      "tier": 2,
+      "lines": [
+        {
+          "text": "+44 to Spirit",
+          "values": [
+            "44 (43-46)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Phantasm's",
+      "tier": 3,
+      "tags": [
+        "Evasion"
+      ],
+      "lines": [
+        {
+          "text": "36% increased Evasion Rating",
+          "values": [
+            "36 (33-38)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Blue",
+      "tier": 3,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+163 to maximum Mana",
+          "values": [
+            "163 (150-164)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Sorcerer",
+      "tier": 1,
+      "tags": [
+        "Caster",
+        "Gem"
+      ],
+      "isFractured": true,
+      "qualityIncreasePercent": 40,
+      "lines": [
+        "+3 to Level of all Spell Skills"
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Kurgal",
+      "tier": 1,
+      "tags": [
+        "Gem"
+      ],
+      "isDesecrated": true,
+      "lines": [
+        {
+          "text": "+5% to Quality of all Skills",
+          "values": [
+            "5 (3-5)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Archaeology",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "18% increased Rarity of Items found",
+          "values": [
+            "18 (15-18)"
+          ]
+        }
+      ]
+    }
+  ],
+  "isFractured": true
+}

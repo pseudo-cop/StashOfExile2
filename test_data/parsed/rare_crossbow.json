@@ -1,0 +1,77 @@
+{
+  "itemClass": "Crossbows",
+  "rarity": "rare",
+  "name": "Glyph Core",
+  "typeLine": "Siege Crossbow",
+  "itemLevel": 84,
+  "requirements": {
+    "level": 79,
+    "strength": 60,
+    "dexterity": 60
+  },
+  "properties": [
+    "Physical Damage: 59-188 (augmented)",
+    "Critical Hit Chance: 5.00%",
+    "Attacks per Second: 1.65",
+    "Reload Time: 0.75"
+  ],
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        "Grenade Skills Fire an additional Projectile"
+      ]
+    },
+    {
+      "kind": "prefix",
+      "name": "Tempered",
+      "tier": 2,
+      "tags": [
+        "Damage",
+        "Physical",
+        "Attack"
+      ],
+      "lines": [
+        {
+          "text": "Adds 30 to 73 Physical Damage",
+          "values": [
+            "30 (29-44)",
+            "73 (50-75)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Sniper",
+      "tier": 1,
+      "lines": [
+        "+5 to Level of all Projectile Skills"
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Devouring",
+      "tier": 2,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "Gain 32 Mana per enemy killed",
+          "values": [
+            "32 (28-35)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Skilled",
+      "tier": 2,
+      "lines": [
+        "30% reduced Attribute Requirements"
+      ]
+    }
+  ]
+}

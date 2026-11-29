@@ -109,7 +109,7 @@ Dependencies point inward: `presentation -> domain <- data`. The domain layer de
 ## Testing
 
 - **Tests are required for all `poe_core` logic**: parser, query builder, trade client, rate limiter, models.
-- Parser tests are fixture-driven: each file in `test_data/items/` has an expected-output test. When a new item shape breaks the parser, add the item text as a fixture first, then fix the parser. Do not edit or delete existing fixtures except to correct them from a real in-game copy.
+- Parser tests are fixture-driven: each file in `test_data/items/` has an expected-output test, a golden file `test_data/parsed/<name>.json`. After an intended parser change, run `UPDATE_GOLDENS=true dart test test/src/features/item_parser` in `packages/poe_core` and review the golden diff before committing. `dart run tool/parse_fixtures.dart` lists every line the parser did not recognise across all fixtures. When a new item shape breaks the parser, add the item text as a fixture first, then fix the parser. Do not edit or delete existing fixtures except to correct them from a real in-game copy.
 - Fixture file names: `<rarity or kind>_<what is notable>.txt`, no `'` or `%` (spell out `pct`).- Collecting fixtures: run the app with `--dart-define=SAVE_CAPTURES=true` (VS Code launch config "app: save captures to test_data/items"). In debug builds only, each Ctrl+D capture is saved unchanged to `test_data/items/new_<rarity>_<name>.txt`, skipping text that is already a fixture. Review and rename the `new_*` files before committing.
 - Trade client tests use mocked HTTP responses (no live calls in tests).
 - Run `poe_core` tests with plain `dart test`.
@@ -146,7 +146,7 @@ The trade API is unofficial and undocumented. Treat third-party code and forum p
 ## Roadmap
 
 0. Overlay spike: transparent, click-through, no-focus-steal window shown on a hotkey with clipboard item text. *(Done; not yet tested inside the game.)*
-1. Item parser in `poe_core`, with 30+ real fixtures.
+1. Item parser in `poe_core`, with 30+ real fixtures. *(Done: `ItemTextParser` / `ParseItemText`, 95 fixtures with goldens. Not structured yet: slot-specific effects such as `Shields: …` on runes and idols are plain properties; flask and charm effect lines are kept as text.)*
 2. Stat data cache and trade query builder.
 3. Trade client with rate limiting.
 4. Price checker MVP: hotkey -> price in the overlay.

@@ -1,0 +1,24 @@
+{
+  "itemClass": "Augment",
+  "rarity": "currency",
+  "typeLine": "Breath of Aldur",
+  "stackSize": "1/10",
+  "properties": [
+    "Weapon: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers"
+  ],
+  "modifiers": [
+    {
+      "kind": "rune",
+      "lines": [
+        "Socket-bound"
+      ]
+    }
+  ],
+  "textSections": [
+    "The first runes ever carved by the hand of man refused\nto cool. Aldur trekked to the highest peak of the tallest\nmountain, bringing his sword to the primordial snows.",
+    "Place into an empty Augment Socket in a Rare Weapon to apply its effect to that item. Transforms modifiers upon socketing, further added modifiers will not be transformed. Once socketed it cannot be retrieved or replaced."
+  ],
+  "unparsedLines": [
+    "Rune"
+  ]
+}

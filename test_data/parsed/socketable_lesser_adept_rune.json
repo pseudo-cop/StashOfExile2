@@ -1,0 +1,15 @@
+{
+  "itemClass": "Augment",
+  "rarity": "currency",
+  "typeLine": "Lesser Adept Rune",
+  "stackSize": "3/10",
+  "properties": [
+    "All Equipment: +6 to Dexterity"
+  ],
+  "textSections": [
+    "Place into an empty Augment Socket in any Equipment to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.\nShift click to unstack."
+  ],
+  "unparsedLines": [
+    "Rune"
+  ]
+}

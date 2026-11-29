@@ -1,0 +1,21 @@
+{
+  "itemClass": "Staves",
+  "rarity": "normal",
+  "typeLine": "Exceptional Paralysing Staff",
+  "itemLevel": 79,
+  "quality": {
+    "percent": 30
+  },
+  "requirements": {
+    "level": 52,
+    "intelligence": 88
+  },
+  "sockets": [
+    "S",
+    "S",
+    "S"
+  ],
+  "grantedSkills": [
+    "Level 18 Enervating Nova"
+  ]
+}

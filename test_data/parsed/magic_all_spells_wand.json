@@ -1,0 +1,43 @@
+{
+  "itemClass": "Wands",
+  "rarity": "magic",
+  "typeLine": "Chalybeous Galvanic Wand of the Wizard",
+  "itemLevel": 82,
+  "requirements": {
+    "level": 62,
+    "intelligence": 44
+  },
+  "grantedSkills": [
+    "Level 19 Galvanic Field"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Chalybeous",
+      "tier": 3,
+      "tags": [
+        "Mana"
+      ],
+      "lines": [
+        {
+          "text": "+120 to maximum Mana",
+          "values": [
+            "120 (105-124)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of the Wizard",
+      "tier": 1,
+      "tags": [
+        "Caster",
+        "Gem"
+      ],
+      "lines": [
+        "+4 to Level of all Spell Skills"
+      ]
+    }
+  ]
+}

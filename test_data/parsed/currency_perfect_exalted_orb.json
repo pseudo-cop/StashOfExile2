@@ -1,0 +1,13 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Perfect Exalted Orb",
+  "stackSize": "1/20",
+  "properties": [
+    "Minimum Modifier Level: 50"
+  ],
+  "textSections": [
+    "Augments a Rare item with a new random modifier",
+    "Right click this item then left click a rare item to apply it. Rare items can have up to six random modifiers."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "itemClass": "Sceptres",
+  "rarity": "magic",
+  "typeLine": "Chancellor's Stoic Sceptre of Metamorphosis",
+  "itemLevel": 81,
+  "requirements": {
+    "level": 64,
+    "intelligence": 12
+  },
+  "sockets": [
+    "S"
+  ],
+  "properties": [
+    "Spirit: 135 (augmented)"
+  ],
+  "grantedSkills": [
+    "Level 18 Discipline"
+  ],
+  "modifiers": [
+    {
+      "kind": "prefix",
+      "name": "Chancellor's",
+      "tier": 1,
+      "lines": [
+        {
+          "text": "35% increased Spirit",
+          "values": [
+            "35 (35-38)"
+          ]
+        },
+        {
+          "text": "+43 to maximum Mana",
+          "values": [
+            "43 (42-45)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "suffix",
+      "name": "of Metamorphosis",
+      "tier": 1,
+      "tags": [
+        "Elemental",
+        "Fire",
+        "Cold",
+        "Lightning",
+        "Resistance"
+      ],
+      "lines": [
+        {
+          "text": "Allies in your Presence have +18% to all Elemental Resistances",
+          "values": [
+            "18 (17-18)"
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "~b/o 1 divine"
+}

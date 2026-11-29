@@ -1,0 +1,10 @@
+{
+  "itemClass": "Stackable Currency",
+  "rarity": "currency",
+  "typeLine": "Fracturing Orb",
+  "stackSize": "1/20",
+  "textSections": [
+    "Fracture a random modifier on a rare item with at least 4 modifiers, locking it in place.",
+    "Right click this item then left click a rare item to apply it. Cannot be used on Fractured items."
+  ]
+}

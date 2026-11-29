@@ -1,0 +1,22 @@
+{
+  "itemClass": "Amulets",
+  "rarity": "normal",
+  "typeLine": "Solar Amulet",
+  "itemLevel": 79,
+  "requirements": {
+    "level": 30
+  },
+  "modifiers": [
+    {
+      "kind": "implicit",
+      "lines": [
+        {
+          "text": "+10 to Spirit",
+          "values": [
+            "10 (10-15)"
+          ]
+        }
+      ]
+    }
+  ]
+}

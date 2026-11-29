@@ -1,0 +1,32 @@
+{
+  "rarity": "gem",
+  "typeLine": "Cast on Dodge",
+  "quality": {
+    "percent": 20
+  },
+  "requirements": {
+    "level": 78,
+    "dexterity": 75,
+    "intelligence": 75
+  },
+  "sockets": [
+    "G",
+    "G",
+    "G",
+    "G"
+  ],
+  "properties": [
+    "Level: 18",
+    "Reservation: 100 Spirit"
+  ],
+  "textSections": [
+    "While active, gains Energy when you dodge roll and triggers socketed spells on reaching maximum Energy.",
+    "10% increased Reservation Efficiency\nGain 2 Energy per metre travelled while dodge rolling\n51% increased Energy gained\nTriggers all Socketed Spells and loses all Energy on reaching maximum Energy",
+    "Support",
+    "Has 10 maximum Energy per 0.1 seconds of base cast time of Socketed Spells",
+    "Place one or more Skill Gems into this Meta Gem's sockets in the Skills Panel. The socketed Skills will be incorporated into the Meta Gem's effect."
+  ],
+  "unparsedLines": [
+    "Buff, Persistent, Trigger, Meta"
+  ]
+}
