@@ -1,0 +1,10 @@
+Item Class: Wombgifts
+Rarity: Currency
+Ornate Wombgift
+--------
+Item Level: 80
+Requires 1364 Hiveblood
+--------
+Can grow into an Amulet on the Genesis Tree
+--------
+Place this item into the amulet womb on the Genesis Tree. Right click to retrieve from the Genesis Tree.

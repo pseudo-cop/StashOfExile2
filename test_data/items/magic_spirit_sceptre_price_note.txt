@@ -1,0 +1,21 @@
+Item Class: Sceptres
+Rarity: Magic
+Chancellor's Stoic Sceptre of Metamorphosis
+--------
+Spirit: 135 (augmented)
+--------
+Requires: Level 64, 12 Int
+--------
+Sockets: S 
+--------
+Item Level: 81
+--------
+Grants Skill: Level 18 Discipline
+--------
+{ Prefix Modifier "Chancellor's" (Tier: 1) }
+35(35-38)% increased Spirit
++43(42-45) to maximum Mana
+{ Suffix Modifier "of Metamorphosis" (Tier: 1) — Elemental, Fire, Cold, Lightning, Resistance }
+Allies in your Presence have +18(17-18)% to all Elemental Resistances
+--------
+Note: ~b/o 1 divine

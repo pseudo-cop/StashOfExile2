@@ -1,0 +1,11 @@
+Item Class: Omen
+Rarity: Currency
+Omen of Bartering
+--------
+Stack Size: 5/10
+--------
+While this item is active in your inventory your next
+sold item's Gold value will be incorrectly assessed by the Vendor
+--------
+Right click this item in your inventory to set it to be active. This item is consumed when triggered.
+Shift click to unstack.

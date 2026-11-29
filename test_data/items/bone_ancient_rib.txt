@@ -1,0 +1,10 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Ancient Rib
+--------
+Stack Size: 1/20
+Minimum Modifier Level: 40
+--------
+Desecrates a Rare Armour
+--------
+Right click this item then left click a Rare item to apply it.

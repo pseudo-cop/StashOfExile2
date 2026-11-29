@@ -1,0 +1,9 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Preserved Cranium
+--------
+Stack Size: 1/20
+--------
+Desecrates a Rare Jewel
+--------
+Right click this item then left click a Rare item to apply it.
