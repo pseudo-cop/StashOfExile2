@@ -15,12 +15,15 @@ class OverlayPage extends StatelessWidget {
       builder: (context, state) => switch (state) {
         OverlayHidden() || OverlayCapturing() => const SizedBox.shrink(),
         OverlayShowingItem(:final itemText) => _Panel(
+          // A new panel per capture, so each one starts translucent.
+          key: ObjectKey(state),
           child: Text(
             itemText,
             style: const TextStyle(fontFamily: 'Consolas', fontSize: 13),
           ),
         ),
         OverlayFailure(:final message) => _Panel(
+          key: ObjectKey(state),
           child: Text(message, style: const TextStyle(fontSize: 14)),
         ),
       },
@@ -28,10 +31,26 @@ class OverlayPage extends StatelessWidget {
   }
 }
 
-class _Panel extends StatelessWidget {
-  const new({required this.child});
+/// The panel's opacity until the mouse first moves over it, so a fresh
+/// overlay does not hide much of the game.
+const overlayTranslucentOpacity = 0.6;
+
+/// Shows [child] in a rounded panel with a close button.
+///
+/// Flutter creates a new panel for every capture (the page shows nothing
+/// while capturing), so each overlay starts translucent; the first time the
+/// mouse moves over it, it turns opaque and stays so until it hides.
+class _Panel extends StatefulWidget {
+  const new({required this.child, super.key});
 
   final Widget child;
+
+  @override
+  State<_Panel> createState() => _PanelState();
+}
+
+class _PanelState extends State<_Panel> {
+  bool _isOpaque = false;
 
   @override
   Widget build(BuildContext context) {
@@ -42,43 +61,52 @@ class _Panel extends StatelessWidget {
       // The window is click-through except while the mouse is over the
       // panel, so the close button can be clicked.
       child: MouseRegion(
-        onEnter: (_) => cubit.setPointerOverPanel(isOver: true),
+        onEnter: (_) {
+          cubit.setPointerOverPanel(isOver: true);
+          if (!_isOpaque) setState(() => _isOpaque = true);
+        },
         onExit: (_) => cubit.setPointerOverPanel(isOver: false),
-        child: Container(
-          decoration: BoxDecoration(
-            color: colors.surface.withValues(alpha: 0.92),
-            borderRadius: const .all(.circular(8)),
-            border: .all(color: colors.outlineVariant),
-          ),
-          child: Stack(
-            children: [
-              Padding(
-                padding: const .fromLTRB(12, 12, 40, 12),
-                // Mouse wheel scrolling is not wired up yet: long items are
-                // clipped at the bottom.
-                child: SingleChildScrollView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  child: DefaultTextStyle.merge(
-                    style: TextStyle(color: colors.onSurface),
-                    child: child,
-                  ),
-                ),
-              ),
-              Positioned(
-                top: 4,
-                right: 4,
-                child: IconButton(
-                  icon: const Icon(Icons.close),
-                  iconSize: 18,
-                  visualDensity: .compact,
-                  tooltip: 'Close',
-                  onPressed: cubit.hide,
-                ),
-              ),
-            ],
-          ),
+        child: AnimatedOpacity(
+          opacity: _isOpaque ? 1 : overlayTranslucentOpacity,
+          duration: const Duration(milliseconds: 150),
+          child: _decorated(colors, cubit),
         ),
       ),
     );
   }
+
+  Widget _decorated(ColorScheme colors, OverlayCubit cubit) => Container(
+    decoration: BoxDecoration(
+      color: colors.surface.withValues(alpha: _isOpaque ? 1 : 0.92),
+      borderRadius: const .all(.circular(8)),
+      border: .all(color: colors.outlineVariant),
+    ),
+    child: Stack(
+      children: [
+        Padding(
+          padding: const .fromLTRB(12, 12, 40, 12),
+          // Mouse wheel scrolling is not wired up yet: long items are
+          // clipped at the bottom.
+          child: SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            child: DefaultTextStyle.merge(
+              style: TextStyle(color: colors.onSurface),
+              child: widget.child,
+            ),
+          ),
+        ),
+        Positioned(
+          top: 4,
+          right: 4,
+          child: IconButton(
+            icon: const Icon(Icons.close),
+            iconSize: 18,
+            visualDensity: .compact,
+            tooltip: 'Close',
+            onPressed: cubit.hide,
+          ),
+        ),
+      ],
+    ),
+  );
 }
