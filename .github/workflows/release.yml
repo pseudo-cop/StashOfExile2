@@ -120,6 +120,7 @@ jobs:
           path: |
             dist/*.zip
             dist/*.exe
+            dist/SHA256SUMS.txt
           if-no-files-found: error
 
       - name: Publish the release
@@ -128,8 +129,31 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          # The checksums go first in the notes; GitHub's list of merged
+          # pull requests follows.
+          $sums = (Get-Content dist/SHA256SUMS.txt) -join "`n"
+          $notes = @(
+            '## Checksums (SHA-256)',
+            '',
+            '```',
+            $sums,
+            '```',
+            '',
+            'To check a download in PowerShell, compare this with the line above:',
+            '',
+            '```powershell',
+            'Get-FileHash .\StashOfExile2-*-setup.exe -Algorithm SHA256',
+            '```',
+            '',
+            'or, next to `SHA256SUMS.txt`, run `sha256sum -c SHA256SUMS.txt`',
+            '(Git Bash, WSL). The app''s updater checks the installer itself.',
+            ''
+          ) -join "`n"
+          Set-Content -Path dist/release-notes.md -Value $notes -Encoding utf8NoBOM
           gh release create $env:GITHUB_REF_NAME `
             "dist/StashOfExile2-$env:VERSION-windows-x64.zip" `
             "dist/StashOfExile2-$env:VERSION-setup.exe" `
+            dist/SHA256SUMS.txt `
             --title "StashOfExile2 $env:VERSION" `
+            --notes-file dist/release-notes.md `
             --generate-notes
