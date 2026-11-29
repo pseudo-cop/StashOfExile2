@@ -108,6 +108,15 @@ class FakeOverlayWindow implements OverlayWindow {
   /// How often the overlay was hidden.
   int hidden = 0;
 
+  /// How often the overlay took keyboard focus.
+  int focused = 0;
+
+  /// How often the overlay gave focus back (including on hide).
+  int released = 0;
+
+  /// Whether the overlay has keyboard focus.
+  bool hasFocus = false;
+
   /// Every `setClickable` value, in order.
   final clickable = <bool>[];
 
@@ -121,7 +130,23 @@ class FakeOverlayWindow implements OverlayWindow {
   void showNearCursor() => shown++;
 
   @override
-  void hide() => hidden++;
+  void hide() {
+    hidden++;
+    releaseFocus();
+  }
+
+  @override
+  void takeFocus() {
+    focused++;
+    hasFocus = true;
+  }
+
+  @override
+  void releaseFocus() {
+    if (!hasFocus) return;
+    released++;
+    hasFocus = false;
+  }
 
   @override
   void setClickable({required bool clickable}) => this.clickable.add(clickable);

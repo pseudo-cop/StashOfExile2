@@ -25,6 +25,16 @@ abstract class TradeSearchQuery with _$TradeSearchQuery {
     /// either (null).
     bool? corrupted,
 
+    /// The item quality bounds (`type_filters.quality`).
+    RangeFilter? quality,
+
+    /// The item level bounds (`type_filters.ilvl`).
+    RangeFilter? itemLevel,
+
+    /// The augmentable (rune) socket count bounds
+    /// (`equipment_filters.rune_sockets`).
+    RangeFilter? runeSockets,
+
     /// The stat filters, in the item's modifier order.
     @Default(<StatFilter>[]) List<StatFilter> stats,
   }) = _TradeSearchQuery;
@@ -90,6 +100,23 @@ abstract class StatFilter with _$StatFilter {
     /// The item's own value for this stat, for display.
     double? itemValue,
   }) = _StatFilter;
+}
+
+/// Bounds on a whole-number item property, such as quality of at least 10.
+@freezed
+abstract class RangeFilter with _$RangeFilter {
+  /// Creates the bounds.
+  const factory({
+    /// The lowest value to search for.
+    int? min,
+
+    /// The highest value to search for.
+    int? max,
+
+    /// Whether the filter is switched off: kept in the query so the user can
+    /// turn it on, but not applied.
+    @Default(false) bool disabled,
+  }) = _RangeFilter;
 }
 
 /// A built search and the item lines it could not turn into filters.

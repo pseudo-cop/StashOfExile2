@@ -53,6 +53,65 @@ void main() {
       expect(_asSent(dto), _fixture('accepted_request_stat_filter'));
     });
 
+    test('matches an item filter request the trade site accepted', () {
+      final dto = toSearchRequestDto(
+        const TradeSearchQuery(
+          rarity: .nonUnique,
+          corrupted: false,
+          quality: RangeFilter(min: 10),
+          itemLevel: RangeFilter(min: 75),
+          runeSockets: RangeFilter(min: 2),
+          stats: [
+            StatFilter(
+              id: 'explicit.stat_3299347043',
+              text: '# to maximum Life',
+              min: 50,
+              max: 120,
+            ),
+            StatFilter(
+              id: 'explicit.stat_3489782002',
+              text: '',
+              disabled: true,
+            ),
+          ],
+        ),
+      );
+
+      expect(_asSent(dto), _fixture('accepted_request_item_filters'));
+    });
+
+    test('leaves out switched-off and empty item filters', () {
+      final dto = toSearchRequestDto(
+        const TradeSearchQuery(
+          quality: RangeFilter(min: 20, disabled: true),
+          itemLevel: RangeFilter(),
+          runeSockets: RangeFilter(min: 1, disabled: true),
+        ),
+      );
+
+      expect(dto.query.filters, isEmpty);
+    });
+
+    test('writes an item level range with both bounds', () {
+      final dto = toSearchRequestDto(
+        const TradeSearchQuery(itemLevel: RangeFilter(min: 75, max: 82)),
+      );
+
+      expect(
+        _asSent(dto),
+        containsPair(
+          'query',
+          containsPair('filters', {
+            'type_filters': {
+              'filters': {
+                'ilvl': {'min': 75, 'max': 82},
+              },
+            },
+          }),
+        ),
+      );
+    });
+
     test('writes bounds as whole numbers when whole, and keeps decimals', () {
       final dto = toSearchRequestDto(
         const TradeSearchQuery(

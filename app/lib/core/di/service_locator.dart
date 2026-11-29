@@ -10,8 +10,8 @@ import 'package:stashofexile2/core/platform/app_tray.dart';
 import 'package:stashofexile2/features/item_capture/platform/recording_item_text_source.dart';
 import 'package:stashofexile2/features/item_capture/platform/win32_item_text_source.dart';
 import 'package:stashofexile2/features/overlay/platform/native_overlay_window.dart';
+import 'package:stashofexile2/features/overlay/platform/overlay_hotkeys.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
-import 'package:stashofexile2/features/overlay/platform/price_check_hotkey.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 
 /// The app's service locator. Only the composition root (this file and
@@ -33,7 +33,7 @@ void configureDependencies() {
     // Platform services.
     ..registerLazySingleton<ItemTextSource>(_itemTextSource)
     ..registerLazySingleton<OverlayWindow>(NativeOverlayWindow.new)
-    ..registerLazySingleton(PriceCheckHotkey.new)
+    ..registerLazySingleton(OverlayHotkeys.new)
     ..registerLazySingleton(AppTray.new)
     // Data.
     ..registerLazySingleton(_openCacheDatabase, dispose: (db) => db.close())

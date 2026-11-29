@@ -31,6 +31,54 @@ final class OverlayCapturing extends OverlayViewState {
   int get hashCode => (OverlayCapturing).hashCode;
 }
 
+/// The editable search form for a captured item (Ctrl+Alt+D).
+final class OverlaySearchForm extends OverlayViewState {
+  /// Creates the state.
+  const new({
+    required this.captureId,
+    required this.item,
+    required this.built,
+    required this.query,
+    required this.league,
+  });
+
+  /// Which capture this is; the panel is rebuilt for each new one.
+  final int captureId;
+
+  /// The parsed item.
+  final ParsedItem item;
+
+  /// The search built for the item, before the user's edits.
+  final BuiltTradeQuery built;
+
+  /// The search as the user has edited it.
+  final TradeSearchQuery query;
+
+  /// The league to search.
+  final String league;
+
+  /// This form with [query] as the edited search.
+  OverlaySearchForm withQuery(TradeSearchQuery query) => OverlaySearchForm(
+    captureId: captureId,
+    item: item,
+    built: built,
+    query: query,
+    league: league,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is OverlaySearchForm &&
+      other.captureId == captureId &&
+      other.item == item &&
+      other.built == built &&
+      other.query == query &&
+      other.league == league;
+
+  @override
+  int get hashCode => Object.hash(captureId, item, built, query, league);
+}
+
 /// How far a price check has got.
 enum PriceCheckStatus {
   /// The search is running.
