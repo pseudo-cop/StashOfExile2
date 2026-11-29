@@ -139,7 +139,7 @@ jobs:
             $sums,
             '```',
             '',
-            'To check a download in PowerShell, compare this with the line above:',
+            'To check a download in PowerShell, compare the result with the matching line above:',
             '',
             '```powershell',
             'Get-FileHash .\StashOfExile2-*-setup.exe -Algorithm SHA256',
