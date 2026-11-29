@@ -38,7 +38,14 @@ class AppTray {
       ..icon = image
       ..setTooltip('Stash of Exile 2 - Ctrl+D to price check')
       ..setContextMenu(menu)
+      // Right-click opens the menu natively...
       ..setContextMenuTrigger(ContextMenuTrigger.rightClicked)
+      // ...but only once the icon has a listener: nativeapi starts handling
+      // the icon's click messages when the first listener is added. Left
+      // click opens the same menu.
+      ..addListener((event) {
+        if (event is TrayIconClickedEvent) icon.openContextMenu();
+      })
       ..setVisible(true);
     _icon = icon;
     _menu = menu;
