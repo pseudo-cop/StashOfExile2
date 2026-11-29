@@ -215,5 +215,113 @@ void main() {
       expect(fakes.trade.searches, hasLength(1));
       expect(fakes.window.focused, 0);
     });
+
+    group('fractured modifier', () {
+      setUp(() => fakes.source.next = () async => fracturedRingText);
+
+      test('starts as fractured; can search any origin', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+
+        final filter = (cubit.state as OverlaySearchForm).query.stats.single;
+        expect(filter.id, 'fractured.stat_3299347043');
+        expect(filter.requiresOrigin, isTrue);
+
+        cubit.setStatOriginRequired(0, required: false);
+        await cubit.submitSearch();
+
+        final sent = fakes.trade.searches.single.$1.stats.single;
+        expect(sent.id, 'explicit.stat_3299347043');
+        expect(sent.min, 61);
+      });
+
+      test('can be switched back to fractured', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+
+        cubit
+          ..setStatOriginRequired(0, required: false)
+          ..setStatOriginRequired(0, required: true);
+
+        expect(
+          (cubit.state as OverlaySearchForm).query.stats.single.id,
+          'fractured.stat_3299347043',
+        );
+      });
+    });
+
+    test('the origin choice is ignored for a plain modifier', () async {
+      final cubit = fakes.cubit();
+      addTearDown(cubit.close);
+      await cubit.openSearchForm();
+
+      cubit.setStatOriginRequired(0, required: true);
+
+      expect(
+        (cubit.state as OverlaySearchForm).query.stats.single.id,
+        'explicit.stat_3299347043',
+      );
+    });
+
+    group('back to the form', () {
+      test('returns to the form with the edits kept, with focus', () async {
+        final cubit = fakes.cubit(autoHide: const Duration(milliseconds: 10));
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+        cubit.setStatMax(0, 75);
+        await cubit.submitSearch();
+        expect(fakes.window.hasFocus, isFalse);
+
+        cubit.backToSearchForm();
+        await Future<void>.delayed(const Duration(milliseconds: 40));
+
+        final form = cubit.state as OverlaySearchForm;
+        expect(form.query.stats.single.max, 75);
+        expect(fakes.window.hasFocus, isTrue);
+      });
+
+      test('a search still running when going back is dropped', () async {
+        final search = Completer<TradeSearchResult>();
+        fakes.trade.next = (_) => search.future;
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+
+        final submitted = cubit.submitSearch();
+        cubit.backToSearchForm();
+        search.complete(FakeTradeSearchRepository.sampleResult);
+        await submitted;
+
+        expect(cubit.state, isA<OverlaySearchForm>());
+      });
+
+      test('the form can be searched again after going back', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+        await cubit.submitSearch();
+        cubit
+          ..backToSearchForm()
+          ..setStatEnabled(0, enabled: false);
+        await cubit.submitSearch();
+
+        expect(fakes.trade.searches, hasLength(2));
+        expect(fakes.trade.searches.last.$1.stats.single.disabled, isTrue);
+      });
+
+      test('is ignored for a direct price check', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+        final shown = cubit.state;
+
+        cubit.backToSearchForm();
+
+        expect(cubit.state, shown);
+        expect(fakes.window.focused, 0);
+      });
+    });
   });
 }

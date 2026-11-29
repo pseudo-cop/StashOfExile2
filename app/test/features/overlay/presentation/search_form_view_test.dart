@@ -63,7 +63,7 @@ void main() {
       await openForm(tester);
 
       expect(find.text('Storm Loop'), findsOneWidget);
-      expect(find.text('Search $testLeague'), findsOneWidget);
+      expect(find.text('Edit search · $testLeague'), findsOneWidget);
       expect(find.text('Base: Gold Ring'), findsOneWidget);
       expect(isChecked(tester, 'base-type'), isTrue);
       expect(find.textContaining('# to maximum Life'), findsOneWidget);
@@ -100,7 +100,8 @@ void main() {
       expect(query.itemLevel, const RangeFilter(min: 80));
       expect(query.type, isNull);
       expect(query.corrupted, isNull);
-      expect(find.text('2 chaos  x2'), findsOneWidget);
+      expect(find.text('CHEAPEST'), findsOneWidget);
+      expect(find.text('1 divine'), findsOneWidget);
       expect(fakes.window.hasFocus, isFalse);
       cubit.hide();
     });
@@ -142,6 +143,52 @@ void main() {
       expect(cubit.state, const OverlayHidden());
       expect(fakes.window.released, 1);
       expect(fakes.trade.searches, isEmpty);
+    });
+
+    testWidgets('a fractured modifier has a Fractured toggle', (tester) async {
+      fakes.source.next = () async => fracturedRingText;
+      await openForm(tester);
+
+      expect(find.byKey(const Key('origin')), findsOneWidget);
+      expect(find.text('Fractured'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('origin')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('search')));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        fakes.trade.searches.single.$1.stats.single.id,
+        'explicit.stat_3299347043',
+      );
+      cubit.hide();
+    });
+
+    testWidgets('a plain modifier has no origin toggle', (tester) async {
+      await openForm(tester);
+
+      expect(find.byKey(const Key('origin')), findsNothing);
+      cubit.hide();
+    });
+
+    testWidgets('after searching, Edit filters goes back to the form', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await tester.enterText(field('stat-0', 'max'), '75');
+      await tester.tap(find.byKey(const Key('search')));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('1 divine'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('back-to-form')));
+      await tester.pump();
+
+      expect(find.text('Base: Gold Ring'), findsOneWidget);
+      expect(fieldText(tester, 'stat-0', 'max'), '75');
+      expect(fakes.window.hasFocus, isTrue);
+      cubit.hide();
     });
   });
 }

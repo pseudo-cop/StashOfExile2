@@ -1,10 +1,10 @@
 import 'package:logging/logging.dart';
 import 'package:tray_manager/tray_manager.dart';
 
-/// The app's icon in the Windows notification area, with a Quit menu.
+/// The app's icon in the Windows notification area, with Settings and Quit.
 ///
-/// The overlay has no window to close, so the tray is how the user ends the
-/// app.
+/// The overlay has no window of its own, so the tray is how the user opens
+/// the settings and ends the app.
 class AppTray {
   /// Creates the tray. Call [show] to add the icon.
   new();
@@ -14,29 +14,45 @@ class AppTray {
   TrayIcon? _icon;
   Menu? _menu;
 
-  /// Adds the icon. [onQuit] runs when the user picks Quit.
-  void show({required void Function() onQuit}) {
+  /// Adds the icon. [onSettings] runs when the user picks Settings, and
+  /// [onQuit] when they pick Quit.
+  void show({
+    required void Function() onSettings,
+    required void Function() onQuit,
+  }) {
     final icon = TrayIcon.create();
     final menu = Menu.create();
+    final settings = MenuItem.createWithLabelAndType(
+      'Settings…',
+      MenuItemType.normal,
+    );
     final quit = MenuItem.createWithLabelAndType(
       'Quit Stash of Exile 2',
       MenuItemType.normal,
     );
-    if (icon == null || menu == null || quit == null) {
+    if (icon == null || menu == null || settings == null || quit == null) {
       _log.warning('Could not create the tray icon');
       return;
     }
 
+    settings.addListener((event) {
+      if (event is MenuItemClickedEvent) onSettings();
+    });
     quit.addListener((event) {
       if (event is MenuItemClickedEvent) onQuit();
     });
-    menu.addItem(quit);
+    menu
+      ..addItem(settings)
+      ..addSeparator()
+      ..addItem(quit);
 
     final image = ImageAsset.fromAsset('assets/tray_icon.ico');
     if (image == null) _log.warning('Could not load the tray icon image');
     icon
       ..icon = image
-      ..setTooltip('Stash of Exile 2 - Ctrl+D to price check')
+      ..setTooltip(
+        'Stash of Exile 2 - Ctrl+D price check, Ctrl+Alt+D edit search',
+      )
       ..setContextMenu(menu)
       // Right-click opens the menu natively...
       ..setContextMenuTrigger(ContextMenuTrigger.rightClicked)

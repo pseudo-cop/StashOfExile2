@@ -8,8 +8,34 @@ const _parser = ItemTextParser();
 ParsedItem _fixture(String name) =>
     _parser.parse(File('../../test_data/items/$name.txt').readAsStringSync());
 
-/// Real trade stats (from `/api/trade2/data/stats`) for the boots fixture.
+/// Real trade stats (from `/api/trade2/data/stats`) for the boots and
+/// sceptre fixtures.
 const _stats = [
+  TradeStat(
+    id: 'explicit.stat_3984865854',
+    text: '#% increased Spirit',
+    category: 'explicit',
+  ),
+  TradeStat(
+    id: 'fractured.stat_3984865854',
+    text: '#% increased Spirit',
+    category: 'fractured',
+  ),
+  TradeStat(
+    id: 'explicit.stat_1050105434',
+    text: '# to maximum Mana',
+    category: 'explicit',
+  ),
+  TradeStat(
+    id: 'fractured.stat_1050105434',
+    text: '# to maximum Mana',
+    category: 'fractured',
+  ),
+  TradeStat(
+    id: 'explicit.stat_2854751904',
+    text: 'Allies in your Presence deal # to # added Attack Lightning Damage',
+    category: 'explicit',
+  ),
   TradeStat(
     id: 'explicit.stat_2250533757',
     text: '#% increased Movement Speed',
@@ -34,6 +60,7 @@ const _stats = [
 
 const _items = [
   TradeItemEntry(category: 'armour', type: 'Cryptic Leggings'),
+  TradeItemEntry(category: 'weapon', type: 'Shrine Sceptre'),
   TradeItemEntry(category: 'accessory', type: 'Ring'),
   TradeItemEntry(
     category: 'accessory',
@@ -96,6 +123,47 @@ void main() {
       expect(built.query.rarity, RarityFilter.unique);
       expect(built.query.stats.where((f) => !f.disabled), isEmpty);
     });
+
+    test('a fractured modifier: searched as fractured, with the choice to '
+        'search it as any explicit', () {
+      final built = build(_fixture('rare_fractured_spirit_mana_sceptre'));
+
+      final [spirit, mana, allies] = built.query.stats;
+      expect(spirit.id, 'fractured.stat_3984865854');
+      expect(
+        spirit.origin,
+        const StatOrigin(
+          kind: ModifierOrigin.fractured,
+          originId: 'fractured.stat_3984865854',
+          anyId: 'explicit.stat_3984865854',
+        ),
+      );
+      expect(spirit.requiresOrigin, isTrue);
+      expect(mana.origin?.anyId, 'explicit.stat_1050105434');
+      expect(mana.requiresOrigin, isTrue);
+      expect(allies.id, 'explicit.stat_2854751904');
+      expect(allies.origin, isNull);
+      expect(allies.requiresOrigin, isFalse);
+    });
+
+    test('defaults to instant buyout listings', () {
+      final built = build(_fixture('rare_armour_es_boots_simple'));
+
+      expect(built.query.status, ListingStatus.securable);
+    });
+
+    test('applies the search options: roll share and listing status', () {
+      final built = build(
+        _fixture('rare_armour_es_boots_simple'),
+        options: const SearchOptions(
+          rollFraction: 1,
+          listingStatus: ListingStatus.online,
+        ),
+      );
+
+      expect(built.query.status, ListingStatus.online);
+      expect([for (final f in built.query.stats) f.min], [30, 40, 50, 33]);
+    });
   });
 
   group(TradeQueryBuilder, () {
@@ -139,6 +207,49 @@ void main() {
       final filter = rare([_match([])]).query.stats.single;
 
       expect((filter.min, filter.max, filter.itemValue), (null, null, null));
+    });
+
+    test('a desecrated stat gets an origin choice', () {
+      final built = rare([
+        _match([12], id: 'desecrated.stat_7'),
+      ]);
+
+      expect(
+        built.query.stats.single.origin,
+        const StatOrigin(
+          kind: ModifierOrigin.desecrated,
+          originId: 'desecrated.stat_7',
+          anyId: 'explicit.stat_7',
+        ),
+      );
+    });
+
+    test('no origin choice when the explicit stat does not exist', () {
+      final built = builder.build(
+        _item(ItemRarity.rare),
+        baseType: ring,
+        matches: StatMatchResult(
+          matched: [
+            _match([12], id: 'fractured.stat_7'),
+          ],
+          unmatched: const [],
+        ),
+        statIds: const {'fractured.stat_7'},
+      );
+
+      expect(built.query.stats.single.origin, isNull);
+      expect(built.query.stats.single.id, 'fractured.stat_7');
+    });
+
+    test('other stat groups get no origin choice', () {
+      for (final id in ['explicit.stat_7', 'crafted.stat_7', 'rune.stat_7']) {
+        expect(
+          rare([
+            _match([1], id: id),
+          ]).query.stats.single.origin,
+          isNull,
+        );
+      }
     });
 
     test('rune lines are switched off', () {

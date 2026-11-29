@@ -31,6 +31,22 @@ final class OverlayCapturing extends OverlayViewState {
   int get hashCode => (OverlayCapturing).hashCode;
 }
 
+/// The settings panel, opened from the tray.
+final class OverlaySettingsOpen extends OverlayViewState {
+  /// Creates the state; [id] tells one opening from the next.
+  const new({required this.id});
+
+  /// Which opening this is; the panel is rebuilt for each new one.
+  final int id;
+
+  @override
+  bool operator ==(Object other) =>
+      other is OverlaySettingsOpen && other.id == id;
+
+  @override
+  int get hashCode => Object.hash(OverlaySettingsOpen, id);
+}
+
 /// The editable search form for a captured item (Ctrl+Alt+D).
 final class OverlaySearchForm extends OverlayViewState {
   /// Creates the state.
@@ -102,6 +118,7 @@ final class OverlayPriceCheck extends OverlayViewState {
     required this.status,
     this.result,
     this.message,
+    this.form,
   });
 
   /// Which capture this is; the panel is rebuilt for each new one.
@@ -112,6 +129,10 @@ final class OverlayPriceCheck extends OverlayViewState {
 
   /// The search for the item.
   final BuiltTradeQuery built;
+
+  /// The search form this check was run from (Ctrl+Alt+D), with the user's
+  /// edits; null for a direct price check (Ctrl+D).
+  final OverlaySearchForm? form;
 
   /// The league searched.
   final String league;
@@ -135,6 +156,7 @@ final class OverlayPriceCheck extends OverlayViewState {
         status: result != null ? .done : .failed,
         result: result,
         message: message,
+        form: form,
       );
 
   @override
@@ -146,11 +168,20 @@ final class OverlayPriceCheck extends OverlayViewState {
       other.league == league &&
       other.status == status &&
       other.result == result &&
-      other.message == message;
+      other.message == message &&
+      other.form == form;
 
   @override
-  int get hashCode =>
-      Object.hash(captureId, item, built, league, status, result, message);
+  int get hashCode => Object.hash(
+    captureId,
+    item,
+    built,
+    league,
+    status,
+    result,
+    message,
+    form,
+  );
 }
 
 /// The overlay shows why there is nothing to price.

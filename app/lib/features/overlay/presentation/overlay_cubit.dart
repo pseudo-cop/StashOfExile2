@@ -4,29 +4,30 @@ import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
+import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';
 
 /// Captures the hovered item on a hotkey and shows its prices (Ctrl+D) or
-/// the editable search form (Ctrl+Alt+D). The prices hide themselves after
-/// [autoHide]; the form stays until it is submitted or closed.
+/// the editable search form (Ctrl+Alt+D), and shows the settings from the
+/// tray. The prices hide themselves after the preferred delay; the form and
+/// the settings stay until they are closed.
 class OverlayCubit extends Cubit<OverlayViewState> {
-  /// Creates the cubit. Prices are searched in [league].
+  /// Creates the cubit. `preferences` is read at each capture, so settings
+  /// changes apply to the next price check.
   new({
     required this._captureItemText,
     required this._preparePriceCheck,
     required this._searchListings,
     required this._window,
-    required this.league,
-    this.autoHide = const Duration(seconds: 10),
+    required this._preferences,
+    required this._linkOpener,
   }) : super(const OverlayHidden());
 
-  /// The trade league prices are searched in.
-  final String league;
+  final LinkOpener _linkOpener;
 
-  /// How long the overlay stays up after a capture.
-  final Duration autoHide;
-
+  final PriceCheckPreferences Function() _preferences;
   final CaptureItemText _captureItemText;
   final PreparePriceCheck _preparePriceCheck;
   final SearchListings _searchListings;
@@ -42,14 +43,15 @@ class OverlayCubit extends Cubit<OverlayViewState> {
   /// Captures the hovered item, shows the overlay and prices the item
   /// (Ctrl+D). Ignored while a capture is already running.
   Future<void> captureItem() async {
-    final captured = await _capture();
+    final preferences = _preferences();
+    final captured = await _capture(preferences);
     if (captured == null) return;
     final (captureId, prepared) = captured;
     final check = OverlayPriceCheck(
       captureId: captureId,
       item: prepared.item,
       built: prepared.built,
-      league: league,
+      league: preferences.league,
       status: .searching,
     );
     _show(check);
@@ -62,18 +64,32 @@ class OverlayCubit extends Cubit<OverlayViewState> {
   /// The form takes keyboard focus, so values can be typed, and does not
   /// hide itself; [submitSearch] or [hide] gives focus back to the game.
   Future<void> openSearchForm() async {
-    final captured = await _capture();
+    final preferences = _preferences();
+    final captured = await _capture(preferences);
     if (captured == null) return;
     final (captureId, prepared) = captured;
-    emit(
+    _showWithFocus(
       OverlaySearchForm(
         captureId: captureId,
         item: prepared.item,
         built: prepared.built,
         query: prepared.built.query,
-        league: league,
+        league: preferences.league,
       ),
     );
+  }
+
+  /// Shows the settings panel (from the tray). Like the form, it takes
+  /// keyboard focus and stays until it is closed. Ignored while an item is
+  /// being captured.
+  void openSettings() {
+    if (state is OverlayCapturing) return;
+    _hideTimer?.cancel();
+    _showWithFocus(OverlaySettingsOpen(id: ++_captureId));
+  }
+
+  void _showWithFocus(OverlayViewState state) {
+    emit(state);
     _window
       ..showNearCursor()
       ..takeFocus();
@@ -99,6 +115,15 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     (filter) =>
         filter.copyWith(max: max, disabled: max == null && filter.disabled),
   );
+
+  /// For a fractured or desecrated modifier: searches it only with that
+  /// origin ([required] true) or with any origin. Ignored for other stats.
+  void setStatOriginRequired(int index, {required bool required}) =>
+      _editStat(index, (filter) {
+        final origin = filter.origin;
+        if (origin == null) return filter;
+        return filter.copyWith(id: required ? origin.originId : origin.anyId);
+      });
 
   /// Switches the form's quality, item level or rune socket filter on
   /// ([enabled] true) or off.
@@ -141,12 +166,42 @@ class OverlayCubit extends Cubit<OverlayViewState> {
       captureId: form.captureId,
       item: form.item,
       built: form.built.copyWith(query: form.query),
-      league: league,
+      league: form.league,
       status: .searching,
+      form: form,
     );
     emit(check);
     _startHideTimerUnlessHovered();
     await _searchAndShow(check);
+  }
+
+  /// Goes back from a price check to the search form it was run from, with
+  /// the edits kept, so other filters can be picked. The form takes
+  /// keyboard focus again. A search still running is dropped.
+  void backToSearchForm() {
+    final check = state;
+    if (check is! OverlayPriceCheck) return;
+    final form = check.form;
+    if (form == null) return;
+    _hideTimer?.cancel();
+    emit(form);
+    _window.takeFocus();
+  }
+
+  /// Opens the finished price check's search on the trade website, where
+  /// all listings, the site's filters and whispers are, then hides the
+  /// overlay: the browser comes to the front.
+  void openOnTradeSite() {
+    final check = state;
+    if (check is! OverlayPriceCheck) return;
+    final result = check.result;
+    if (result == null) return;
+    final url = tradeSearchPageUrl(
+      league: result.league,
+      queryId: result.queryId,
+    );
+    _log.info('Opening the search on the trade site');
+    if (_linkOpener.open(url)) hide();
   }
 
   /// Edits one item filter; an item without one starts from a switched-off
@@ -184,7 +239,9 @@ class OverlayCubit extends Cubit<OverlayViewState> {
 
   /// Copies the hovered item and prepares its search. Returns null, after
   /// showing why, when that fails, and when a capture is already running.
-  Future<(int, PreparedPriceCheck)?> _capture() async {
+  Future<(int, PreparedPriceCheck)?> _capture(
+    PriceCheckPreferences preferences,
+  ) async {
     if (state is OverlayCapturing) return null;
     _hideTimer?.cancel();
     // An open form has focus: the game must have it back to receive the
@@ -196,7 +253,11 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     try {
       final text = await _captureItemText();
       _log.info('Captured item text (${text.length} characters)');
-      return (captureId, await _preparePriceCheck(text));
+      final prepared = await _preparePriceCheck(
+        text,
+        options: preferences.searchOptions,
+      );
+      return (captureId, prepared);
     } on ItemCaptureException catch (error) {
       _log.info('Item capture failed: $error');
       _show(OverlayFailure(_messageFor(error.reason), captureId: captureId));
@@ -234,6 +295,7 @@ class OverlayCubit extends Cubit<OverlayViewState> {
   /// Runs [check]'s search and returns the finished state.
   Future<OverlayPriceCheck> _search(OverlayPriceCheck check) async {
     try {
+      final league = check.league;
       final result = await _searchListings(check.built.query, league: league);
       _log.info('Price check: ${result.total} listings in $league');
       return check.finished(result: result);
@@ -287,11 +349,24 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     _window.setClickable(clickable: isOver);
     if (isOver) {
       _hideTimer?.cancel();
-    } else if (state is! OverlaySearchForm) {
-      // The form stays until it is submitted or closed.
+    } else if (state is! OverlaySearchForm && state is! OverlaySettingsOpen) {
+      // The form and the settings stay until they are closed.
       _startHideTimer();
     }
   }
+
+  /// Starts dragging the panel (and with it the window) with the mouse.
+  /// Ignored while the overlay is hidden.
+  void beginPanelMove() {
+    if (state is OverlayHidden || state is OverlayCapturing) return;
+    _window.beginMove();
+  }
+
+  /// Moves the panel with the mouse, during a drag.
+  void movePanel() => _window.moveWithCursor();
+
+  /// Ends the drag.
+  void endPanelMove() => _window.endMove();
 
   /// Hides the overlay, for example from its close button or Esc in the
   /// form. Gives focus back to the game if the form had it.
@@ -310,7 +385,7 @@ class OverlayCubit extends Cubit<OverlayViewState> {
 
   void _startHideTimer() {
     _hideTimer?.cancel();
-    _hideTimer = Timer(autoHide, hide);
+    _hideTimer = Timer(_preferences().autoHide, hide);
   }
 
   @override

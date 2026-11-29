@@ -1,8 +1,11 @@
 import 'dart:ui';
 
 import 'package:poe_core/poe_core.dart';
+import 'package:stashofexile2/features/overlay/platform/link_opener.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
+import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';
+import 'package:stashofexile2/features/settings/presentation/settings_cubit.dart';
 
 /// A rare ring as the game copies it (advanced copy).
 const sampleRingText = '''
@@ -15,6 +18,21 @@ Item Level: 80
 --------
 { Prefix Modifier "Stout" (Tier: 4) — Life }
 +68(60-69) to maximum Life
+''';
+
+/// The sample ring with its Life modifier fractured.
+const fracturedRingText = '''
+Item Class: Rings
+Rarity: Rare
+Storm Loop
+Gold Ring
+--------
+Item Level: 80
+--------
+{ Fractured Prefix Modifier "Stout" (Tier: 4) — Life }
++68(60-69) to maximum Life
+--------
+Fractured Item
 ''';
 
 /// The league the test cubits search in.
@@ -38,6 +56,9 @@ class FakeStatDataRepository implements StatDataRepository {
   /// What to throw instead of returning data.
   Exception? error;
 
+  /// The leagues the data lists.
+  List<TradeLeague> leagues = const [];
+
   @override
   Future<StatData> load({bool forceRefresh = false}) async {
     if (error case final error?) throw error;
@@ -48,9 +69,14 @@ class FakeStatDataRepository implements StatDataRepository {
           text: '# to maximum Life',
           category: 'explicit',
         ),
+        TradeStat(
+          id: 'fractured.stat_3299347043',
+          text: '# to maximum Life',
+          category: 'fractured',
+        ),
       ],
       items: const [TradeItemEntry(category: 'accessory', type: 'Gold Ring')],
-      leagues: const [],
+      leagues: leagues,
       fetchedAt: DateTime.now(),
     );
   }
@@ -123,6 +149,9 @@ class FakeOverlayWindow implements OverlayWindow {
   /// What [cursorInWindow] returns.
   Offset? cursor;
 
+  /// Every move call, in order: `begin`, `move`, `end`.
+  final moves = <String>[];
+
   @override
   void initialize() {}
 
@@ -153,10 +182,37 @@ class FakeOverlayWindow implements OverlayWindow {
 
   @override
   Offset? cursorInWindow() => cursor;
+
+  @override
+  void beginMove() => moves.add('begin');
+
+  @override
+  void moveWithCursor() => moves.add('move');
+
+  @override
+  void endMove() => moves.add('end');
+}
+
+/// A [LinkOpener] that records the links instead of opening a browser.
+class FakeLinkOpener implements LinkOpener {
+  /// Every opened link, in order.
+  final opened = <Uri>[];
+
+  /// What [open] answers.
+  bool succeeds = true;
+
+  @override
+  bool open(Uri url) {
+    opened.add(url);
+    return succeeds;
+  }
 }
 
 /// The fakes behind one test cubit, and a factory for it.
 class OverlayFakes {
+  /// The browser.
+  final links = FakeLinkOpener();
+
   /// The copied item text.
   final source = FakeItemTextSource();
 
@@ -169,16 +225,74 @@ class OverlayFakes {
   /// The overlay window.
   final window = FakeOverlayWindow();
 
-  /// A cubit on these fakes.
-  OverlayCubit cubit({Duration autoHide = const Duration(seconds: 10)}) =>
-      OverlayCubit(
-        captureItemText: CaptureItemText(source),
-        preparePriceCheck: PreparePriceCheck(
-          loadStatData: LoadStatData(statData),
-        ),
-        searchListings: SearchListings(trade),
-        window: window,
-        league: testLeague,
+  /// What the test cubits read as the user's settings; tests may change
+  /// it between captures.
+  PriceCheckPreferences preferences = const PriceCheckPreferences(
+    league: testLeague,
+  );
+
+  /// A cubit on these fakes. [autoHide], when given, replaces the
+  /// preferences' delay.
+  OverlayCubit cubit({Duration? autoHide}) {
+    if (autoHide != null) {
+      preferences = PriceCheckPreferences(
+        league: preferences.league,
+        searchOptions: preferences.searchOptions,
         autoHide: autoHide,
       );
+    }
+    return OverlayCubit(
+      captureItemText: CaptureItemText(source),
+      preparePriceCheck: PreparePriceCheck(
+        loadStatData: LoadStatData(statData),
+      ),
+      searchListings: SearchListings(trade),
+      window: window,
+      preferences: () => preferences,
+      linkOpener: links,
+    );
+  }
+}
+
+/// A [SettingsRepository] in memory, that counts saves, or throws [error]
+/// when set.
+class FakeSettingsRepository implements SettingsRepository {
+  /// The saved settings; null until something is saved.
+  AppSettings? saved;
+
+  /// How often [save] ran.
+  int saves = 0;
+
+  /// What to throw instead of loading or saving.
+  SettingsStorageException? error;
+
+  @override
+  Future<AppSettings> load() async {
+    if (error case final error?) throw error;
+    return saved ?? const AppSettings();
+  }
+
+  @override
+  Future<void> save(AppSettings settings) async {
+    if (error case final error?) throw error;
+    saves++;
+    saved = settings;
+  }
+}
+
+/// The fakes behind one test settings cubit, and a factory for it.
+class SettingsFakes {
+  /// Where the settings are stored.
+  final repository = FakeSettingsRepository();
+
+  /// The trade reference data, for the leagues.
+  final statData = FakeStatDataRepository();
+
+  /// A cubit on these fakes; [testLeague] is the default league.
+  SettingsCubit cubit() => SettingsCubit(
+    loadSettings: LoadSettings(repository),
+    saveSettings: SaveSettings(repository),
+    loadStatData: LoadStatData(statData),
+    defaultLeague: testLeague,
+  );
 }

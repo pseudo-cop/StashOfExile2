@@ -1,0 +1,22 @@
+Item Class: Sceptres
+Rarity: Rare
+Morbid Smasher
+Shrine Sceptre
+--------
+Spirit: 136 (augmented)
+--------
+Requires: Level 56, 16 (augmented) Str, 36 (augmented) Int
+--------
+Sockets: S
+--------
+Item Level: 82
+--------
+Grants Skill: Level 18 Purity of Lightning
+--------
+{ Fractured Prefix Modifier "Chancellor's" (Tier: 1) }
+36(35-38)% increased Spirit
++43(42-45) to maximum Mana
+{ Prefix Modifier "Humming" (Tier: 9) — Damage, Elemental, Lightning, Attack }
+Allies in your Presence deal 1 to 6(5-7) added Attack Lightning Damage
+--------
+Fractured Item

@@ -8,17 +8,24 @@ import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/core/di/service_locator.dart';
 import 'package:stashofexile2/core/logging/logging_setup.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
+import 'package:stashofexile2/core/theme/app_theme.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_hotkeys.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_page.dart';
+import 'package:stashofexile2/features/settings/presentation/settings_cubit.dart';
+import 'package:stashofexile2/features/settings/presentation/settings_view.dart';
 
-/// App entry point: sets up logging and services, turns the window into an
-/// overlay, registers the hotkeys, and adds the tray icon.
+/// App entry point: sets up logging and services, loads the settings, turns
+/// the window into an overlay, registers the hotkeys, and adds the tray
+/// icon.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   setUpLogging();
   configureDependencies();
+
+  final settings = getIt<SettingsCubit>();
+  await settings.load();
 
   getIt<OverlayWindow>().initialize();
   final cubit = getIt<OverlayCubit>();
@@ -26,11 +33,25 @@ Future<void> main() async {
     onPriceCheck: cubit.captureItem,
     onSearchForm: cubit.openSearchForm,
   );
-  getIt<AppTray>().show(onQuit: _quit);
+  getIt<AppTray>().show(
+    onSettings: () {
+      cubit.openSettings();
+      unawaited(settings.loadLeagues());
+    },
+    onQuit: _quit,
+  );
 
-  runApp(BlocProvider.value(value: cubit, child: const StashOfExileApp()));
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: cubit),
+        BlocProvider.value(value: settings),
+      ],
+      child: const StashOfExileApp(),
+    ),
+  );
 
-  unawaited(_warmStatData());
+  unawaited(_warmStatData().then((_) => settings.loadLeagues()));
 }
 
 final _log = Logger('app');
@@ -73,16 +94,13 @@ class StashOfExileApp extends StatelessWidget {
       title: 'Stash of Exile 2',
       debugShowCheckedModeBanner: false,
       color: Colors.transparent,
-      theme: ThemeData(
-        brightness: .dark,
-        colorScheme: .fromSeed(
-          seedColor: const Color(0xFFB08D57),
-          brightness: .dark,
-        ),
-      ),
+      theme: buildAppTheme(),
       home: const Scaffold(
         backgroundColor: Colors.transparent,
-        body: OverlayPage(),
+        body: OverlayPage(
+          settingsBody: SettingsView(),
+          settingsFooter: SettingsFooter(),
+        ),
       ),
     );
   }

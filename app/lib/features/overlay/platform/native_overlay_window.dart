@@ -28,6 +28,10 @@ class NativeOverlayWindow implements OverlayWindow {
   /// Whether [takeFocus] made the window focusable.
   bool _hasTakenFocus = false;
 
+  /// While moving: the cursor and the window's top-left corner when the
+  /// move began, in physical pixels.
+  ({int cursorX, int cursorY, int left, int top})? _moveStart;
+
   /// Window class of the top-level window that the Flutter runner creates
   /// (`app/windows/runner/win32_window.cpp`).
   static const _runnerWindowClass = 'FLUTTER_RUNNER_WIN32_WINDOW';
@@ -136,6 +140,44 @@ class NativeOverlayWindow implements OverlayWindow {
     if (scale <= 0) return null;
     return Offset(point.ref.x / scale, point.ref.y / scale);
   });
+
+  @override
+  void beginMove() => using((arena) {
+    final cursor = arena<POINT>();
+    final rect = arena<RECT>();
+    if (!GetCursorPos(cursor).value || !GetWindowRect(_hwnd, rect).value) {
+      _moveStart = null;
+      return;
+    }
+    _moveStart = (
+      cursorX: cursor.ref.x,
+      cursorY: cursor.ref.y,
+      left: rect.ref.left,
+      top: rect.ref.top,
+    );
+  });
+
+  @override
+  void moveWithCursor() {
+    final start = _moveStart;
+    if (start == null) return;
+    using((arena) {
+      final cursor = arena<POINT>();
+      if (!GetCursorPos(cursor).value) return;
+      SetWindowPos(
+        _hwnd,
+        HWND_TOPMOST,
+        start.left + cursor.ref.x - start.cursorX,
+        start.top + cursor.ref.y - start.cursorY,
+        0,
+        0,
+        SWP_NOSIZE | SWP_NOACTIVATE,
+      );
+    });
+  }
+
+  @override
+  void endMove() => _moveStart = null;
 
   @override
   void setClickable({required bool clickable}) {

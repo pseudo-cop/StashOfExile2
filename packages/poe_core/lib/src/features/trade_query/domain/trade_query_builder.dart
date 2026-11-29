@@ -1,5 +1,6 @@
 import 'package:poe_core/src/features/item_parser/domain/entities/parsed_item.dart';
 import 'package:poe_core/src/features/stat_data/domain/entities/stat_data.dart';
+import 'package:poe_core/src/features/trade_query/domain/entities/search_options.dart';
 import 'package:poe_core/src/features/trade_query/domain/entities/stat_match.dart';
 import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_query.dart';
 
@@ -19,7 +20,7 @@ import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_q
 class TradeQueryBuilder {
   /// Creates the builder. [rollFraction] is the share of each roll used as
   /// the filter bound, so similar items are found too.
-  const new({this.rollFraction = 0.9});
+  const new({this.rollFraction = SearchOptions.defaultRollFraction});
 
   /// The share of the item's roll used as the filter bound.
   final double rollFraction;
@@ -32,10 +33,16 @@ class TradeQueryBuilder {
 
   /// Builds the search for [item]. [baseType] is the item's resolved base
   /// type, and [matches] its matched modifier lines.
+  ///
+  /// A fractured or desecrated modifier's filter gets a [StatOrigin], so
+  /// the user can search it with or without that origin. [statIds] are the
+  /// trade site's stat ids; the choice is only offered when the explicit
+  /// stat is among them. Null skips that check.
   BuiltTradeQuery build(
     ParsedItem item, {
     required TradeItemEntry? baseType,
     required StatMatchResult matches,
+    Set<String>? statIds,
   }) {
     if (item.rarity == ItemRarity.unique) {
       return BuiltTradeQuery(
@@ -48,7 +55,8 @@ class TradeQueryBuilder {
           itemLevel: _atLeast(item.itemLevel),
           runeSockets: _atLeast(_socketCount(item)),
           stats: [
-            for (final match in matches.matched) _filter(match, disabled: true),
+            for (final match in matches.matched)
+              _filter(match, disabled: true, statIds: statIds),
           ],
         ),
         unmatched: matches.unmatched,
@@ -72,7 +80,11 @@ class TradeQueryBuilder {
           runeSockets: _atLeast(_socketCount(item)),
           stats: [
             for (final match in matches.matched)
-              _filter(match, disabled: match.modifier.kind == .rune),
+              _filter(
+                match,
+                disabled: match.modifier.kind == .rune,
+                statIds: statIds,
+              ),
           ],
         ),
         unmatched: matches.unmatched,
@@ -93,7 +105,11 @@ class TradeQueryBuilder {
   static int? _socketCount(ParsedItem item) =>
       item.sockets.isEmpty ? null : item.sockets.length;
 
-  StatFilter _filter(MatchedStat match, {required bool disabled}) {
+  StatFilter _filter(
+    MatchedStat match, {
+    required bool disabled,
+    required Set<String>? statIds,
+  }) {
     final value = _itemValue(match.values);
     final bound = value == null ? null : _bound(value);
     return StatFilter(
@@ -103,7 +119,20 @@ class TradeQueryBuilder {
       min: bound != null && value! >= 0 ? bound : null,
       max: bound != null && value! < 0 ? bound : null,
       disabled: disabled,
+      origin: _origin(match.stat.id, statIds),
     );
+  }
+
+  /// The origin choice for a stat matched as fractured or desecrated, such
+  /// as `fractured.stat_1` with `explicit.stat_1`; null for other stats.
+  static StatOrigin? _origin(String id, Set<String>? statIds) {
+    final dot = id.indexOf('.');
+    if (dot < 0) return null;
+    final kind = ModifierOrigin.values.asNameMap()[id.substring(0, dot)];
+    if (kind == null) return null;
+    final anyId = 'explicit${id.substring(dot)}';
+    if (statIds != null && !statIds.contains(anyId)) return null;
+    return StatOrigin(kind: kind, originId: id, anyId: anyId);
   }
 
   /// The value the trade site compares: the single number, or the average

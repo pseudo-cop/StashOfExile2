@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
+import 'package:stashofexile2/features/overlay/presentation/price_check_preferences.dart';
 
 import '../../../helpers/fakes.dart';
 
@@ -182,6 +183,107 @@ void main() {
       verify: (_) => expect(fakes.window.hidden, 1),
     );
 
+    group('preferences', () {
+      test('each capture uses the current league and search options', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+
+        fakes.preferences = const PriceCheckPreferences(
+          league: 'Standard',
+          searchOptions: SearchOptions(
+            rollFraction: 1,
+            listingStatus: ListingStatus.online,
+          ),
+        );
+        await cubit.captureItem();
+
+        final [(first, firstLeague), (second, secondLeague)] =
+            fakes.trade.searches;
+        expect(firstLeague, testLeague);
+        expect(first.stats.single.min, 61);
+        expect(first.status, ListingStatus.securable);
+        expect(secondLeague, 'Standard');
+        expect(second.stats.single.min, 68);
+        expect(second.status, ListingStatus.online);
+        expect((cubit.state as OverlayPriceCheck).league, 'Standard');
+      });
+
+      test('the form searches the league it was opened for', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.openSearchForm();
+
+        fakes.preferences = const PriceCheckPreferences(league: 'Standard');
+        await cubit.submitSearch();
+
+        expect(fakes.trade.searches.single.$2, testLeague);
+      });
+    });
+
+    group('settings', () {
+      blocTest<OverlayCubit, OverlayViewState>(
+        'openSettings shows the panel with keyboard focus',
+        build: () => fakes.cubit(),
+        act: (cubit) => cubit.openSettings(),
+        expect: () => [isA<OverlaySettingsOpen>()],
+        verify: (_) {
+          expect(fakes.window.shown, 1);
+          expect(fakes.window.hasFocus, isTrue);
+        },
+      );
+
+      test('stays open: no auto-hide, also after the mouse leaves', () async {
+        final cubit = fakes.cubit(autoHide: const Duration(milliseconds: 10));
+        addTearDown(cubit.close);
+
+        cubit
+          ..openSettings()
+          ..setPointerOverPanel(isOver: true)
+          ..setPointerOverPanel(isOver: false);
+        await Future<void>.delayed(const Duration(milliseconds: 40));
+
+        expect(cubit.state, isA<OverlaySettingsOpen>());
+      });
+
+      test('hide closes it and gives focus back', () {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+
+        cubit
+          ..openSettings()
+          ..hide();
+
+        expect(cubit.state, const OverlayHidden());
+        expect(fakes.window.hasFocus, isFalse);
+      });
+
+      test('a price check replaces it and gives focus back first', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        cubit.openSettings();
+
+        await cubit.captureItem();
+
+        expect(cubit.state, _check(.done));
+        expect(fakes.window.released, 1);
+      });
+
+      test('is ignored while capturing', () async {
+        final copy = Completer<String>();
+        fakes.source.next = () => copy.future;
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+
+        final capture = cubit.captureItem();
+        cubit.openSettings();
+        expect(cubit.state, const OverlayCapturing());
+
+        copy.complete(sampleRingText);
+        await capture;
+      });
+    });
+
     group('mouse over the panel', () {
       const panel = Rect.fromLTWH(0, 0, 300, 200);
 
@@ -245,6 +347,48 @@ void main() {
         cubit.setPointerOverPanel(isOver: false);
         await Future<void>.delayed(const Duration(milliseconds: 60));
         expect(cubit.state, const OverlayHidden());
+      });
+    });
+
+    group('open on trade site', () {
+      test('opens the search page and hides the overlay', () async {
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+
+        cubit.openOnTradeSite();
+
+        expect(
+          fakes.links.opened.single.toString(),
+          'https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/q1',
+        );
+        expect(cubit.state, const OverlayHidden());
+      });
+
+      test('stays up when the browser could not be started', () async {
+        fakes.links.succeeds = false;
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        await cubit.captureItem();
+
+        cubit.openOnTradeSite();
+
+        expect(cubit.state, _check(.done));
+      });
+
+      test('does nothing before the search has finished', () async {
+        final search = Completer<TradeSearchResult>();
+        fakes.trade.next = (_) => search.future;
+        final cubit = fakes.cubit();
+        addTearDown(cubit.close);
+        final capture = cubit.captureItem();
+        await pumpEventQueue();
+
+        cubit.openOnTradeSite();
+
+        expect(fakes.links.opened, isEmpty);
+        search.complete(FakeTradeSearchRepository.sampleResult);
+        await capture;
       });
     });
   });
