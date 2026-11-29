@@ -19,7 +19,18 @@ abstract interface class OverlayWindow {
   /// the game keeps keyboard focus.
   void showNearCursor();
 
-  /// Hides the window and makes it click-through again.
+  /// Lets the window take keyboard focus and brings it to the front, so the
+  /// search form can be typed into. Remembers the window that had focus
+  /// (the game) for [releaseFocus].
+  void takeFocus();
+
+  /// Gives keyboard focus back to the window that had it before
+  /// [takeFocus], and makes the window non-activating again. Does nothing
+  /// when the window did not take focus.
+  void releaseFocus();
+
+  /// Hides the window, gives back focus if it had taken it, and makes it
+  /// click-through again.
   void hide();
 
   /// The mouse cursor's position in the window, in logical pixels (the

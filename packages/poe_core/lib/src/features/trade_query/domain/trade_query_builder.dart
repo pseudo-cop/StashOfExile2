@@ -14,6 +14,8 @@ import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_q
 /// - Anything else (currency, gems, and so on): base type only.
 ///
 /// The corrupted state of equipment and uniques is copied from the item.
+/// Their quality, item level and rune socket count are added as switched-off
+/// minimums the user can turn on.
 class TradeQueryBuilder {
   /// Creates the builder. [rollFraction] is the share of each roll used as
   /// the filter bound, so similar items are found too.
@@ -42,9 +44,11 @@ class TradeQueryBuilder {
           type: baseType?.type ?? item.typeLine,
           rarity: .unique,
           corrupted: item.isCorrupted,
+          quality: _atLeast(item.quality?.percent),
+          itemLevel: _atLeast(item.itemLevel),
+          runeSockets: _atLeast(_socketCount(item)),
           stats: [
-            for (final match in matches.matched)
-              _filter(match, disabled: true),
+            for (final match in matches.matched) _filter(match, disabled: true),
           ],
         ),
         unmatched: matches.unmatched,
@@ -63,6 +67,9 @@ class TradeQueryBuilder {
           type: type,
           rarity: .nonUnique,
           corrupted: item.isCorrupted,
+          quality: _atLeast(item.quality?.percent),
+          itemLevel: _atLeast(item.itemLevel),
+          runeSockets: _atLeast(_socketCount(item)),
           stats: [
             for (final match in matches.matched)
               _filter(match, disabled: match.modifier.kind == .rune),
@@ -79,6 +86,13 @@ class TradeQueryBuilder {
     );
   }
 
+  /// A switched-off minimum of [value], or null when the item has none.
+  static RangeFilter? _atLeast(int? value) =>
+      value == null ? null : RangeFilter(min: value, disabled: true);
+
+  static int? _socketCount(ParsedItem item) =>
+      item.sockets.isEmpty ? null : item.sockets.length;
+
   StatFilter _filter(MatchedStat match, {required bool disabled}) {
     final value = _itemValue(match.values);
     final bound = value == null ? null : _bound(value);
@@ -94,9 +108,8 @@ class TradeQueryBuilder {
 
   /// The value the trade site compares: the single number, or the average
   /// of a range like `Adds 1 to 69`.
-  static double? _itemValue(List<double> values) => values.isEmpty
-      ? null
-      : values.reduce((a, b) => a + b) / values.length;
+  static double? _itemValue(List<double> values) =>
+      values.isEmpty ? null : values.reduce((a, b) => a + b) / values.length;
 
   /// [rollFraction] of [value], rounded toward zero so the bound never
   /// excludes the item itself: whole numbers stay whole, others keep one

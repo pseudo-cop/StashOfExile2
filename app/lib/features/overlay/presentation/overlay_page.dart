@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
+import 'package:stashofexile2/features/overlay/presentation/search_form_view.dart';
 
 /// The overlay's content: a panel in the window's top-left corner. The rest
 /// of the window is transparent.
@@ -16,9 +17,15 @@ class OverlayPage extends StatelessWidget {
       builder: (context, state) => switch (state) {
         OverlayHidden() || OverlayCapturing() => const SizedBox.shrink(),
         // A new panel per capture, so each one starts translucent; updates
-        // within a capture (searching, then prices) keep the same panel.
+        // within a capture (form, searching, then prices) keep the same
+        // panel, and with it the mouse-over state.
+        OverlaySearchForm() => _Panel(
+          key: ValueKey(('capture', state.captureId)),
+          scrollable: true,
+          child: SearchFormView(state: state),
+        ),
         OverlayPriceCheck() => _Panel(
-          key: ValueKey(('check', state.captureId)),
+          key: ValueKey(('capture', state.captureId)),
           child: PriceCheckView(state: state),
         ),
         OverlayFailure(:final message, :final captureId) => _Panel(
@@ -57,9 +64,7 @@ class PriceCheckView extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         ...switch (state.status) {
-          .searching => [
-            Text('Searching ${state.league}...', style: muted),
-          ],
+          .searching => [Text('Searching ${state.league}...', style: muted)],
           .failed => [Text(state.message ?? 'The price check failed.')],
           .done => _prices(state.result!, theme, muted),
         },
@@ -119,9 +124,13 @@ const overlayTranslucentOpacity = 0.6;
 /// while capturing), so each overlay starts translucent; the first time the
 /// mouse moves over it, it turns opaque and stays so until it hides.
 class _Panel extends StatefulWidget {
-  const new({required this.child, super.key});
+  const new({required this.child, this.scrollable = false, super.key});
 
   final Widget child;
+
+  /// Whether the mouse wheel scrolls the content: on for the search form,
+  /// which may be longer than the window.
+  final bool scrollable;
 
   @override
   State<_Panel> createState() => _PanelState();
@@ -173,10 +182,12 @@ class _PanelState extends State<_Panel> {
       children: [
         Padding(
           padding: const .fromLTRB(12, 12, 40, 12),
-          // Mouse wheel scrolling is not wired up yet: long items are
-          // clipped at the bottom.
+          // Only the form scrolls; long price checks are clipped at the
+          // bottom.
           child: SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(),
+            physics: widget.scrollable
+                ? null
+                : const NeverScrollableScrollPhysics(),
             child: DefaultTextStyle.merge(
               style: TextStyle(color: colors.onSurface),
               child: widget.child,

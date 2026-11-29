@@ -1,0 +1,58 @@
+{
+  "query": {
+    "status": {
+      "option": "securable"
+    },
+    "stats": [
+      {
+        "type": "and",
+        "filters": [
+          {
+            "id": "explicit.stat_3299347043",
+            "value": {
+              "min": 50,
+              "max": 120
+            },
+            "disabled": false
+          },
+          {
+            "id": "explicit.stat_3489782002",
+            "disabled": true
+          }
+        ]
+      }
+    ],
+    "filters": {
+      "type_filters": {
+        "filters": {
+          "rarity": {
+            "option": "nonunique"
+          },
+          "ilvl": {
+            "min": 75
+          },
+          "quality": {
+            "min": 10
+          }
+        }
+      },
+      "equipment_filters": {
+        "filters": {
+          "rune_sockets": {
+            "min": 2
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          }
+        }
+      }
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}

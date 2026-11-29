@@ -8,13 +8,13 @@ import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/core/di/service_locator.dart';
 import 'package:stashofexile2/core/logging/logging_setup.dart';
 import 'package:stashofexile2/core/platform/app_tray.dart';
+import 'package:stashofexile2/features/overlay/platform/overlay_hotkeys.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
-import 'package:stashofexile2/features/overlay/platform/price_check_hotkey.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_cubit.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_page.dart';
 
 /// App entry point: sets up logging and services, turns the window into an
-/// overlay, registers the price check hotkey, and adds the tray icon.
+/// overlay, registers the hotkeys, and adds the tray icon.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   setUpLogging();
@@ -22,7 +22,10 @@ Future<void> main() async {
 
   getIt<OverlayWindow>().initialize();
   final cubit = getIt<OverlayCubit>();
-  await getIt<PriceCheckHotkey>().register(cubit.captureItem);
+  await getIt<OverlayHotkeys>().register(
+    onPriceCheck: cubit.captureItem,
+    onSearchForm: cubit.openSearchForm,
+  );
   getIt<AppTray>().show(onQuit: _quit);
 
   runApp(BlocProvider.value(value: cubit, child: const StashOfExileApp()));
@@ -53,7 +56,7 @@ Future<void> _warmStatData() async {
 Future<void> _quit() async {
   _log.info('Quit from the tray');
   getIt<AppTray>().dispose();
-  await getIt<PriceCheckHotkey>().dispose();
+  await getIt<OverlayHotkeys>().dispose();
   await getIt<OverlayCubit>().close();
   await getIt.reset();
   exit(0);

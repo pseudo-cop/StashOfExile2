@@ -7,8 +7,9 @@ import 'package:poe_core/poe_core.dart';
 import 'package:stashofexile2/features/overlay/platform/overlay_window.dart';
 import 'package:stashofexile2/features/overlay/presentation/overlay_state.dart';
 
-/// Captures the hovered item on the hotkey and shows it in the overlay,
-/// which hides itself after [autoHide].
+/// Captures the hovered item on a hotkey and shows its prices (Ctrl+D) or
+/// the editable search form (Ctrl+Alt+D). The prices hide themselves after
+/// [autoHide]; the form stays until it is submitted or closed.
 class OverlayCubit extends Cubit<OverlayViewState> {
   /// Creates the cubit. Prices are searched in [league].
   new({
@@ -38,30 +39,167 @@ class OverlayCubit extends Cubit<OverlayViewState> {
 
   static final _log = Logger('overlay');
 
-  /// Captures the hovered item, shows the overlay and prices the item.
-  /// Ignored while a capture is already running.
+  /// Captures the hovered item, shows the overlay and prices the item
+  /// (Ctrl+D). Ignored while a capture is already running.
   Future<void> captureItem() async {
-    if (state is OverlayCapturing) return;
-    _hideTimer?.cancel();
-    final captureId = ++_captureId;
-    emit(const OverlayCapturing());
+    final captured = await _capture();
+    if (captured == null) return;
+    final (captureId, prepared) = captured;
+    final check = OverlayPriceCheck(
+      captureId: captureId,
+      item: prepared.item,
+      built: prepared.built,
+      league: league,
+      status: .searching,
+    );
+    _show(check);
+    await _searchAndShow(check);
+  }
 
-    final OverlayPriceCheck check;
-    try {
-      final text = await _captureItemText();
-      _log.info('Captured item text (${text.length} characters)');
-      final prepared = await _preparePriceCheck(text);
-      check = OverlayPriceCheck(
+  /// Captures the hovered item and shows the editable search form, prefilled
+  /// from it (Ctrl+Alt+D). Ignored while a capture is already running.
+  ///
+  /// The form takes keyboard focus, so values can be typed, and does not
+  /// hide itself; [submitSearch] or [hide] gives focus back to the game.
+  Future<void> openSearchForm() async {
+    final captured = await _capture();
+    if (captured == null) return;
+    final (captureId, prepared) = captured;
+    emit(
+      OverlaySearchForm(
         captureId: captureId,
         item: prepared.item,
         built: prepared.built,
+        query: prepared.built.query,
         league: league,
-        status: .searching,
-      );
+      ),
+    );
+    _window
+      ..showNearCursor()
+      ..takeFocus();
+    _isPointerOverPanel = false;
+  }
+
+  /// Switches the form's stat filter at [index] on ([enabled] true) or off.
+  void setStatEnabled(int index, {required bool enabled}) =>
+      _editStat(index, (filter) => filter.copyWith(disabled: !enabled));
+
+  /// Sets the lower bound of the form's stat filter at [index]; null is no
+  /// bound. Setting a bound switches the filter on.
+  void setStatMin(int index, double? min) => _editStat(
+    index,
+    (filter) =>
+        filter.copyWith(min: min, disabled: min == null && filter.disabled),
+  );
+
+  /// Sets the upper bound of the form's stat filter at [index]; null is no
+  /// bound. Setting a bound switches the filter on.
+  void setStatMax(int index, double? max) => _editStat(
+    index,
+    (filter) =>
+        filter.copyWith(max: max, disabled: max == null && filter.disabled),
+  );
+
+  /// Switches the form's quality, item level or rune socket filter on
+  /// ([enabled] true) or off.
+  void setItemFilterEnabled(ItemFilterField field, {required bool enabled}) =>
+      _editItemFilter(field, (filter) => filter.copyWith(disabled: !enabled));
+
+  /// Sets the minimum of the form's quality, item level or rune socket
+  /// filter; null is no minimum. Setting one switches the filter on.
+  void setItemFilterMin(ItemFilterField field, int? min) => _editItemFilter(
+    field,
+    (filter) =>
+        filter.copyWith(min: min, disabled: min == null && filter.disabled),
+  );
+
+  /// Sets whether the item must be corrupted (true), must not be (false), or
+  /// either (null).
+  void setCorrupted({required bool? corrupted}) =>
+      _editQuery((query) => query.copyWith(corrupted: corrupted));
+
+  /// Sets the rarity filter; null searches any rarity.
+  void setRarity(RarityFilter? rarity) =>
+      _editQuery((query) => query.copyWith(rarity: rarity));
+
+  /// Searches the item's base type ([enabled] true) or any base.
+  void setBaseTypeEnabled({required bool enabled}) {
+    final form = state;
+    if (form is! OverlaySearchForm) return;
+    _editQuery(
+      (query) => query.copyWith(type: enabled ? form.built.query.type : null),
+    );
+  }
+
+  /// Runs the form's search and shows the prices as Ctrl+D does. Focus goes
+  /// back to the game right away; the results do not take it.
+  Future<void> submitSearch() async {
+    final form = state;
+    if (form is! OverlaySearchForm) return;
+    _window.releaseFocus();
+    final check = OverlayPriceCheck(
+      captureId: form.captureId,
+      item: form.item,
+      built: form.built.copyWith(query: form.query),
+      league: league,
+      status: .searching,
+    );
+    emit(check);
+    _startHideTimerUnlessHovered();
+    await _searchAndShow(check);
+  }
+
+  /// Edits one item filter; an item without one starts from a switched-off
+  /// filter with no bounds.
+  void _editItemFilter(
+    ItemFilterField field,
+    RangeFilter Function(RangeFilter) edit,
+  ) => _editQuery((query) {
+    const off = RangeFilter(disabled: true);
+    return switch (field) {
+      .quality => query.copyWith(quality: edit(query.quality ?? off)),
+      .itemLevel => query.copyWith(itemLevel: edit(query.itemLevel ?? off)),
+      .runeSockets => query.copyWith(
+        runeSockets: edit(query.runeSockets ?? off),
+      ),
+    };
+  });
+
+  void _editStat(int index, StatFilter Function(StatFilter) edit) =>
+      _editQuery((query) {
+        if (index < 0 || index >= query.stats.length) return query;
+        return query.copyWith(
+          stats: [
+            for (final (i, filter) in query.stats.indexed)
+              if (i == index) edit(filter) else filter,
+          ],
+        );
+      });
+
+  void _editQuery(TradeSearchQuery Function(TradeSearchQuery) edit) {
+    final form = state;
+    if (form is! OverlaySearchForm) return;
+    emit(form.withQuery(edit(form.query)));
+  }
+
+  /// Copies the hovered item and prepares its search. Returns null, after
+  /// showing why, when that fails, and when a capture is already running.
+  Future<(int, PreparedPriceCheck)?> _capture() async {
+    if (state is OverlayCapturing) return null;
+    _hideTimer?.cancel();
+    // An open form has focus: the game must have it back to receive the
+    // copy shortcut.
+    _window.releaseFocus();
+    final captureId = ++_captureId;
+    emit(const OverlayCapturing());
+
+    try {
+      final text = await _captureItemText();
+      _log.info('Captured item text (${text.length} characters)');
+      return (captureId, await _preparePriceCheck(text));
     } on ItemCaptureException catch (error) {
       _log.info('Item capture failed: $error');
       _show(OverlayFailure(_messageFor(error.reason), captureId: captureId));
-      return;
     } on ItemParseException catch (error) {
       _log.info('Not an item: $error');
       _show(
@@ -71,7 +209,6 @@ class OverlayCubit extends Cubit<OverlayViewState> {
           captureId: captureId,
         ),
       );
-      return;
     } on StatDataUnavailableException catch (error) {
       _log.warning('No trade data', error);
       _show(
@@ -81,15 +218,17 @@ class OverlayCubit extends Cubit<OverlayViewState> {
           captureId: captureId,
         ),
       );
-      return;
     }
+    return null;
+  }
 
-    _show(check);
+  /// Runs [check]'s search and shows the result, unless a newer capture, or
+  /// closing the overlay, made it stale.
+  Future<void> _searchAndShow(OverlayPriceCheck check) async {
     final finished = await _search(check);
-    // A newer capture, or closing the overlay, makes this result stale.
-    if (captureId != _captureId || state != check) return;
+    if (check.captureId != _captureId || state != check) return;
     emit(finished);
-    if (!_isPointerOverPanel) _startHideTimer();
+    _startHideTimerUnlessHovered();
   }
 
   /// Runs [check]'s search and returns the finished state.
@@ -148,12 +287,14 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     _window.setClickable(clickable: isOver);
     if (isOver) {
       _hideTimer?.cancel();
-    } else {
+    } else if (state is! OverlaySearchForm) {
+      // The form stays until it is submitted or closed.
       _startHideTimer();
     }
   }
 
-  /// Hides the overlay, for example from its close button.
+  /// Hides the overlay, for example from its close button or Esc in the
+  /// form. Gives focus back to the game if the form had it.
   void hide() {
     _captureId++;
     _hideTimer?.cancel();
@@ -161,6 +302,10 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     _isPointerOverPanel = false;
     _window.hide();
     emit(const OverlayHidden());
+  }
+
+  void _startHideTimerUnlessHovered() {
+    if (!_isPointerOverPanel) _startHideTimer();
   }
 
   void _startHideTimer() {
@@ -181,4 +326,16 @@ class OverlayCubit extends Cubit<OverlayViewState> {
     .clipboardUnavailable =>
       'The clipboard is in use by another app. Try again.',
   };
+}
+
+/// The whole-number item filters the search form can set.
+enum ItemFilterField {
+  /// Item quality.
+  quality,
+
+  /// Item level.
+  itemLevel,
+
+  /// Augmentable (rune) sockets.
+  runeSockets,
 }

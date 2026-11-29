@@ -3,11 +3,16 @@ import 'package:poe_core/src/features/trade_query/domain/entities/trade_search_q
 
 /// Maps a [TradeSearchQuery] to the trade site's search request body.
 SearchRequestDto toSearchRequestDto(TradeSearchQuery query) {
-  final filters = <String, FilterGroupDto>{
+  final typeFilters = <String, FilterValueDto>{
     if (query.rarity case final rarity?)
-      'type_filters': FilterGroupDto({
-        'rarity': FilterValueDto(option: _rarityOption(rarity)),
-      }),
+      'rarity': FilterValueDto(option: _rarityOption(rarity)),
+    'quality': ?_range(query.quality),
+    'ilvl': ?_range(query.itemLevel),
+  };
+  final filters = <String, FilterGroupDto>{
+    if (typeFilters.isNotEmpty) 'type_filters': FilterGroupDto(typeFilters),
+    if (_range(query.runeSockets) case final sockets?)
+      'equipment_filters': FilterGroupDto({'rune_sockets': sockets}),
     if (query.corrupted case final corrupted?)
       'misc_filters': FilterGroupDto({
         'corrupted': FilterValueDto(option: '$corrupted'),
@@ -39,6 +44,15 @@ SearchRequestDto toSearchRequestDto(TradeSearchQuery query) {
     ),
   );
 }
+
+/// The bounds of [filter], or null when it is unset, switched off or has no
+/// bound: the trade site then applies no filter.
+FilterValueDto? _range(RangeFilter? filter) => switch (filter) {
+  RangeFilter(disabled: false, :final min, :final max)
+      when min != null || max != null =>
+    FilterValueDto(min: min, max: max),
+  _ => null,
+};
 
 String _statusOption(ListingStatus status) => switch (status) {
   .securable => 'securable',

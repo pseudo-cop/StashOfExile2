@@ -200,6 +200,34 @@ void main() {
       expect(built.query, const TradeSearchQuery(type: 'Vaal Orb'));
     });
 
+    test('quality, item level and sockets are switched-off minimums', () {
+      final built = builder.build(
+        _fixture('normal_exceptional_30pct_qual_3_socket_staff'),
+        baseType: null,
+        matches: const StatMatchResult(matched: [], unmatched: []),
+      );
+
+      expect(built.query.quality, const RangeFilter(min: 30, disabled: true));
+      expect(built.query.itemLevel, const RangeFilter(min: 79, disabled: true));
+      expect(
+        built.query.runeSockets,
+        const RangeFilter(min: 3, disabled: true),
+      );
+      // Switched off, so the Ctrl+D search does not send them.
+      expect(toSearchRequestDto(built.query).query.filters.keys, [
+        'type_filters',
+        'misc_filters',
+      ]);
+    });
+
+    test('an item without quality or sockets has no such filters', () {
+      final built = rare(const []);
+
+      expect(built.query.quality, isNull);
+      expect(built.query.itemLevel, isNull);
+      expect(built.query.runeSockets, isNull);
+    });
+
     test('a custom roll fraction', () {
       final built = const TradeQueryBuilder(rollFraction: 1).build(
         _item(ItemRarity.rare),

@@ -25,6 +25,9 @@ class NativeOverlayWindow implements OverlayWindow {
   late final Window _window;
   late final HWND _hwnd;
 
+  /// Whether [takeFocus] made the window focusable.
+  bool _hasTakenFocus = false;
+
   /// Window class of the top-level window that the Flutter runner creates
   /// (`app/windows/runner/win32_window.cpp`).
   static const _runnerWindowClass = 'FLUTTER_RUNNER_WIN32_WINDOW';
@@ -90,7 +93,35 @@ class NativeOverlayWindow implements OverlayWindow {
   }
 
   @override
+  void takeFocus() {
+    _log.fine('Overlay takes keyboard focus');
+    _hasTakenFocus = true;
+    // nativeapi drops WS_EX_NOACTIVATE once neither flag is set. focus()
+    // remembers the foreground window (the game) for blur(), and works
+    // around the foreground lock if needed.
+    _window
+      ..isNonActivating = false
+      ..isFocusable = true
+      ..focus();
+    if (!_window.isFocused) _log.warning('The overlay did not get focus');
+  }
+
+  @override
+  void releaseFocus() {
+    if (!_hasTakenFocus) return;
+    _hasTakenFocus = false;
+    _log.fine('Overlay gives keyboard focus back');
+    // blur() hands the foreground back to the window remembered by focus(),
+    // so it must run while the overlay is still in front.
+    _window
+      ..blur()
+      ..isFocusable = false
+      ..isNonActivating = true;
+  }
+
+  @override
   void hide() {
+    releaseFocus();
     _window.hide();
     setClickable(clickable: false);
   }
