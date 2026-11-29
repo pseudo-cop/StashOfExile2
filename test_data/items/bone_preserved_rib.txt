@@ -1,0 +1,10 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Preserved Rib
+--------
+Stack Size: 28/20
+--------
+Desecrates a Rare Armour
+--------
+Right click this item then left click a Rare item to apply it.
+Shift click to unstack.

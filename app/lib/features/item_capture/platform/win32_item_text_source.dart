@@ -6,8 +6,11 @@ import 'package:logging/logging.dart';
 import 'package:poe_core/poe_core.dart';
 import 'package:win32/win32.dart';
 
-/// Captures the hovered item by sending the game's own copy shortcut
-/// (Ctrl+C) once, then reading the clipboard once.
+/// Captures the hovered item by sending the game's own advanced copy shortcut
+/// (Ctrl+Alt+C) once, then reading the clipboard once.
+///
+/// The advanced copy adds each modifier's kind, tier, tags and roll range,
+/// which the parser relies on.
 ///
 /// Nothing watches the clipboard: the sequence number polled while waiting is
 /// a counter Windows bumps on every change, not the clipboard's contents.
@@ -42,7 +45,8 @@ class Win32ItemTextSource implements ItemTextSource {
       if (waited.elapsed >= copyTimeout) {
         throw ItemCaptureException(
           .nothingCopied,
-          'Clipboard unchanged ${copyTimeout.inMilliseconds} ms after Ctrl+C.',
+          'Clipboard unchanged ${copyTimeout.inMilliseconds} ms after '
+          'Ctrl+Alt+C.',
         );
       }
       await Future<void>.delayed(pollInterval);
@@ -69,18 +73,23 @@ class Win32ItemTextSource implements ItemTextSource {
     return text;
   }
 
-  /// Sends Ctrl+C to the focused window.
+  /// Sends Ctrl+Alt+C to the focused window.
   ///
-  /// The hotkey's own Ctrl is usually still held. Then only C is tapped, so
-  /// the user's physical Ctrl stays down as far as Windows is concerned.
-  /// Otherwise Ctrl is pressed and released around it.
+  /// The hotkey's own Ctrl is usually still held. A modifier that is already
+  /// down is left alone, so the user's physical key stays down as far as
+  /// Windows is concerned; any other modifier is pressed before C and
+  /// released after it.
   void _sendCopyShortcut() {
-    final ctrlHeld = GetAsyncKeyState(VK_CONTROL) & 0x8000 != 0;
+    bool isDown(VIRTUAL_KEY key) => GetAsyncKeyState(key) & 0x8000 != 0;
+    final modifiers = [
+      for (final key in [VK_CONTROL, VK_MENU])
+        if (!isDown(key)) key,
+    ];
     final keys = <(VIRTUAL_KEY, bool)>[
-      if (!ctrlHeld) (VK_CONTROL, false),
+      for (final key in modifiers) (key, false),
       (VK_C, false),
       (VK_C, true),
-      if (!ctrlHeld) (VK_CONTROL, true),
+      for (final key in modifiers.reversed) (key, true),
     ];
 
     using((arena) {

@@ -1,0 +1,11 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Gnawed Collarbone
+--------
+Stack Size: 2/20
+Maximum Item Level: 64
+--------
+Desecrates a Rare Amulet, Ring or Belt
+--------
+Right click this item then left click a Rare item to apply it.
+Shift click to unstack.

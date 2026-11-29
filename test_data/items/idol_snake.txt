@@ -1,0 +1,12 @@
+Item Class: Augment
+Rarity: Currency
+Snake Idol
+--------
+Stack Size: 8/10
+Idol
+--------
+Gloves: 8% increased Curse Magnitudes
+Sceptres: Allies in your Presence have 10% increased Attack Speed
+--------
+Place into an empty Augment Socket in Gloves or a Sceptre to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other Augment items.
+Shift click to unstack.

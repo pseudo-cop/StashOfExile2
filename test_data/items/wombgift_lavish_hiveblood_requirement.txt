@@ -1,0 +1,10 @@
+Item Class: Wombgifts
+Rarity: Currency
+Lavish Wombgift
+--------
+Item Level: 80
+Requires 852 Hiveblood
+--------
+Can grow into a Currency item on the Genesis Tree
+--------
+Place this item into the currency womb on the Genesis Tree. Right click to retrieve from the Genesis Tree.

@@ -1,0 +1,11 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Ancient Jawbone
+--------
+Stack Size: 4/20
+Minimum Modifier Level: 40
+--------
+Desecrates a Rare Weapon or Quiver
+--------
+Right click this item then left click a Rare item to apply it.
+Shift click to unstack.
